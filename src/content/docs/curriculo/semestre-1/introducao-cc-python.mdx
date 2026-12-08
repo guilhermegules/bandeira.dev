@@ -1,0 +1,101 @@
+---
+title: Introdução à CC com Python
+description: Fundamentos de Ciência da Computação com Python 3, cobrindo decomposição, abstração, recursão, testes automatizados e noções iniciais de complexidade.
+course:
+  track: curriculo
+  stageOrSemester: Semestre 1
+  stack:
+    - Python 3
+    - Recursão
+    - Abstração
+    - Testes
+    - Complexidade Inicial
+  university: MIT OCW / Harvard / IME-USP
+  originalTitle: MIT 6.0001 Introduction to Computer Science and Programming in Python
+  language: Inglês (com legendas PT-BR)
+  estimatedHours: 45
+  prerequisites:
+    - Pensamento Computacional
+  optional: false
+---
+
+import CourseMeta from '../../../../components/CourseMeta.astro';
+import StudyChecklist from '../../../../components/StudyChecklist.astro';
+
+<CourseMeta />
+
+## 1. Por que isso importa na vida real?
+
+Aprender a sintaxe de uma linguagem é apenas o primeiro passo. Na engenharia de software, o desafio real consiste em decompor problemas abertos em funções coesas, modelar dados sem ambiguidade, testar hipóteses com rigor e antecipar como o tempo de execução cresce quando o volume de entradas aumenta.
+
+Esta disciplina usa Python 3 como ferramenta de pensamento computacional em nível universitário. Em vez de focar em frameworks ou bibliotecas prontas, ela constrói a base que você vai reutilizar em qualquer linguagem: controle de fluxo claro, abstração de dados, recursão, depuração sistemática, testes unitários e análise inicial de eficiência.
+
+## 2. Fonte Oficial Gratuita
+
+- <span class="bandeira-lang-tag">EN</span> [MIT OCW 6.0001: Introduction to Computer Science and Programming in Python](https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/): aulas gravadas, slides, listas de exercícios (Problem Sets) e provas oficiais do MIT.
+- <span class="bandeira-lang-tag">EN</span> [Harvard CS50P: Introduction to Programming with Python](https://cs50.harvard.edu/python/): curso complementar focado em boas práticas de Python, testes com `pytest`, expressões regulares e programação orientada a objetos.
+
+### Alternativas Gratuitas em Português (Brasil)
+
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> [Curso em Vídeo: Python 3 (Mundo 1)](https://www.youtube.com/playlist?list=PLHz_AreHm4dlKP6QQCekuIPky1CiwmdI6): playlist introdutória em português para praticar sintaxe, tipos básicos e condicionais antes ou em paralelo às aulas do MIT.
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> [IME-USP: Introdução à Ciência da Computação com Python](https://www.coursera.org/learn/ciencia-computacao-python-conceitos): curso aberto da Universidade de São Paulo (auditoria gratuita) com foco acadêmico em decomposição, funções, listas e testes.
+
+## 3. Glossário Essencial EN → PT-BR
+
+| Termo em Inglês | Equivalente em PT-BR | Contexto de Uso |
+| --- | --- | --- |
+| Abstraction | Abstração | Esconder detalhes internos de implementação atrás de uma interface clara (como uma função ou classe). |
+| Decomposition | Decomposição | Quebrar um problema grande em módulos independentes e reutilizáveis. |
+| Recursion | Recursão | Técnica em que uma função chama a si mesma para resolver subproblemas menores até atingir o caso base. |
+| Aliasing | Apelidamento (referência compartilhada) | Quando duas variáveis apontam para o mesmo objeto mutável na memória, fazendo alterações em uma refletirem na outra. |
+| Mutation | Mutação | Alteração direta do estado interno de um objeto existente (como listas e dicionários em Python). |
+| Unit Test | Teste unitário | Código automatizado que verifica se uma função se comporta conforme o esperado em cenários normais e de borda. |
+| Time Complexity | Complexidade de tempo | Medida de como o número de operações de um algoritmo cresce em função do tamanho da entrada. |
+
+## 4. Roteiro de Estudo Acompanhado
+
+<StudyChecklist
+  courseId="curriculo/semestre-1/introducao-cc-python"
+  items={[
+    {
+      id: 'python-fundamentos-controle',
+      label: 'Aulas 1 a 3: Tipos, ramificações, laços e aproximação numérica',
+      note: 'Pratique busca exaustiva e bisseção (bisection search) sem copiar soluções prontas.',
+    },
+    {
+      id: 'python-funcoes-escopo',
+      label: 'Aulas 4 e 5: Decomposição, escopo, tuplas, listas e aliasing',
+      note: 'Entenda a diferença prática entre clonar uma lista e criar uma nova referência para o mesmo objeto.',
+    },
+    {
+      id: 'python-recursao-dicionarios',
+      label: 'Aula 6: Recursão e dicionários',
+      note: 'Identifique sempre o caso base e o passo indutivo; implemente memoização com dicionário para Fibonacci.',
+    },
+    {
+      id: 'python-testes-excecoes',
+      label: 'Aulas 7 e 8: Depuração, exceções, testes e classes',
+      note: 'Escreva testes de caixa preta e caixa branca e trate entradas inválidas com exceções explícitas.',
+    },
+    {
+      id: 'python-heranca-complexidade',
+      label: 'Aulas 9 a 12: Programação orientada a objetos e análise de eficiência',
+      note: 'Compare algoritmos O(1), O(log n), O(n), O(n log n) e O(n^2) medindo operações em entradas crescentes.',
+    },
+    {
+      id: 'python-desafio-final',
+      label: 'Concluir o Desafio Prático de Validação com testes automatizados',
+      note: 'Valide todos os requisitos no terminal antes de marcar a disciplina como concluída.',
+    },
+  ]}
+/>
+
+## 5. Desafio Prático de Validação
+
+Construa em Python 3 puro (usando apenas a biblioteca padrão) um **Analisador de Texto e Motor de Busca por Frequência** via linha de comando (`cli.py`) com os seguintes requisitos:
+
+1. **Leitura e normalização:** ler um ou mais arquivos `.txt`, removendo pontuação, convertendo para minúsculas e ignorando palavras vazias (stopwords) definidas em um arquivo de configuração.
+2. **Estruturas de dados:** montar um índice invertido (`dict[str, dict[str, int]]`) que mapeia cada palavra para os arquivos onde ela aparece e sua frequência em cada um.
+3. **Busca e ordenação:** implementar um comando que recebe uma consulta com uma ou mais palavras e retorna os arquivos ordenados por relevância (soma das frequências), usando busca binária em uma lista ordenada de termos para validar existência.
+4. **Recursão:** incluir uma função recursiva que percorre subdiretórios aninhados para localizar todos os arquivos `.txt` elegíveis sem usar `os.walk`.
+5. **Testes automatizados:** criar um arquivo `test_cli.py` usando `unittest` ou `pytest` cobrindo pelo menos 6 cenários (arquivo vazio, acentuação, palavra inexistente, empate de relevância, diretório sem arquivos e erro de caminho inválido).
