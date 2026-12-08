@@ -1,0 +1,101 @@
+---
+title: Bancos de Dados Internals
+description: Guia de acompanhamento sobre a arquitetura interna de bancos de dados relacionais, incluindo armazenamento em páginas, B+ Trees, buffer pool, planejador de consultas, MVCC e WAL.
+course:
+  track: curriculo
+  stageOrSemester: Semestre 2
+  stack:
+    - B+ Trees
+    - Buffer Pool
+    - Query Planner
+    - MVCC
+    - WAL
+    - ACID
+  university: CMU / PostgreSQL / UNIVESP
+  originalTitle: "CMU 15-445 Intro to Database Systems"
+  language: Inglês (com legendas PT-BR)
+  estimatedHours: 65
+  prerequisites:
+    - Algoritmos e Estruturas de Dados I
+    - Arquitetura de Computadores e SO
+  optional: false
+---
+
+import CourseMeta from '../../../../components/CourseMeta.astro';
+import StudyChecklist from '../../../../components/StudyChecklist.astro';
+
+<CourseMeta />
+
+## 1. Por que isso importa na vida real?
+
+Saber escrever `SELECT` e `JOIN` é apenas a superfície do trabalho com bancos de dados. Em sistemas com alto volume de leituras e escritas, decisões como escolher um índice composto, interpretar um `EXPLAIN ANALYZE`, configurar níveis de isolamento ou evitar bloqueios de tabela exigem entender o que acontece abaixo da camada SQL.
+
+Estudar os internals de um SGBD (Sistema Gerenciador de Banco de Dados) revela como páginas são organizadas em disco, por que árvores B+ minimizam leituras aleatórias, como o Buffer Pool gerencia memória RAM e como mecanismos como MVCC (Controle de Concorrência Multiversão) e WAL (Write-Ahead Logging) garantem as propriedades ACID mesmo diante de falhas abruptas de hardware.
+
+## 2. Fonte Oficial Gratuita
+
+- <span class="bandeira-lang-tag">EN</span> **[CMU 15-445: Intro to Database Systems](https://15445.courses.cs.cmu.edu/)**: curso aberto da Carnegie Mellon University (Prof. Andy Pavlo) com aulas gravadas, notas de aula detalhadas e projetos práticos de implementação de um motor de banco de dados.
+- <span class="bandeira-lang-tag">EN</span> **[PostgreSQL Internals Documentation](https://www.postgresql.org/docs/current/internals.html)**: documentação técnica oficial do PostgreSQL detalhando o formato de páginas, protocolo de comunicação, catálogo de sistema, planejador e WAL.
+
+### Alternativas Gratuitas em Português (Brasil)
+
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> **[UNIVESP: Bancos de Dados](https://www.youtube.com/playlist?list=PLxI8Can9yAHetA6V5wWlFhT6oPj7cZz8Y)**: playlist de graduação cobrindo modelo relacional, álgebra relacional, normalização, SQL, transações e controle de concorrência.
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> **[UNIVESP TV: Aulas de Modelagem, SQL e Armazenamento](https://www.youtube.com/@univesptv)**: canal oficial da UNIVESP com aulas abertas complementares sobre projeto de bancos de dados e estruturas de armazenamento.
+
+## 3. Glossário Essencial EN → PT-BR
+
+| Termo em Inglês | Equivalente / Explicação em PT-BR |
+| --- | --- |
+| **Slotted Page** | Página com slots: layout interno de página em disco que separa metadados de deslocamento (slots) dos registros reais para facilitar inserções e remoções. |
+| **Buffer Pool** | Pool de buffers: área de memória gerenciada pelo SGBD que mantém páginas de disco frequentemente acessadas em RAM com políticas de substituição como LRU-K. |
+| **B+ Tree** | Árvore B+: estrutura de índice balanceada de alto fator de ramificação onde todos os ponteiros de dados ficam nas folhas encadeadas, otimizada para blocos de disco. |
+| **Query Planner / Optimizer** | Planejador e otimizador de consultas: componente que converte SQL em planos físicos de execução escolhendo entre scans sequenciais, índices e algoritmos de join. |
+| **MVCC (Multi-Version Concurrency Control)** | Controle de concorrência multiversão: técnica que mantém múltiplas versões de uma tupla para que leituras não bloqueiem escritas e escritas não bloqueiem leituras. |
+| **WAL (Write-Ahead Logging)** | Registro antecipado em log: regra que exige gravar as modificações em um log sequencial persistente antes de aplicá-las às páginas de dados em disco. |
+| **Write Amplification** | Amplificação de escrita: fenômeno em que uma pequena atualização lógica exige gravar muito mais bytes no disco devido a páginas, índices ou compactação. |
+
+## 4. Roteiro de Estudo Acompanhado
+
+Combine a teoria de CMU 15-445 com experimentos práticos em uma instância local de PostgreSQL ou SQLite, inspecionando planos de consulta e arquivos de dados reais.
+
+<StudyChecklist
+  courseId="curriculo/semestre-2/bancos-de-dados-internals"
+  items={[
+    {
+      id: 'armazenamento-e-buffer-pool',
+      label: 'Armazenamento em páginas, slotted pages e Buffer Pool',
+      note: 'Entenda como tuplas são gravadas em páginas de tamanho fixo (ex.: 8 KB) e como o gerenciador de buffer evita leituras repetidas em disco.',
+    },
+    {
+      id: 'indices-bplus-e-hash',
+      label: 'Estruturas de índice: B+ Trees e Hash Tables em disco',
+      note: 'Acompanhe inserções, divisões de nós (splits), buscas por intervalo e o custo de manter múltiplos índices em tabelas com muita escrita.',
+    },
+    {
+      id: 'execucao-e-otimizacao',
+      label: 'Execução de consultas, algoritmos de Join e Query Optimizer',
+      note: 'Compare Nested Loop Join, Hash Join e Sort-Merge Join e leia saídas reais de EXPLAIN (ANALYZE, BUFFERS) no PostgreSQL.',
+    },
+    {
+      id: 'transacoes-e-isolamento',
+      label: 'Transações ACID, níveis de isolamento e MVCC',
+      note: 'Diferencie Read Committed, Repeatable Read e Serializable, observando anomalias como dirty read, non-repeatable read e write skew.',
+    },
+    {
+      id: 'recuperacao-e-wal',
+      label: 'Recuperação após falhas, WAL e protocolo ARIES',
+      note: 'Compreenda checkpoints, fases de Analysis, Redo e Undo e por que escritas sequenciais no log aceleram commits duráveis.',
+    },
+  ]}
+/>
+
+## 5. Desafio Prático de Validação
+
+Implemente um **armazenamento chave-valor persistente simples** (em C, Python, Go ou Rust) apoiado por **Write-Ahead Log (WAL)** e um índice em memória reconstruído na inicialização, além de um relatório prático com `EXPLAIN (ANALYZE, BUFFERS)` no PostgreSQL.
+
+### Requisitos mínimos de validação
+
+1. **Motor append-only com WAL:** implemente operações `PUT(key, value)`, `GET(key)` e `DELETE(key)` gravando cada mutação em um arquivo de log sequencial com chamada explícita de `fsync` antes de confirmar a escrita.
+2. **Recuperação após reinício:** ao reiniciar o processo, seu programa deve reler o arquivo de log e restaurar exatamente o estado mais recente das chaves, ignorando registros corrompidos ou truncados no final do arquivo.
+3. **Compactação básica:** adicione uma rotina de compactação que gere um novo arquivo de log contendo apenas a versão ativa de cada chave.
+4. **Experimento no PostgreSQL:** popule uma tabela com pelo menos 200.000 linhas, capture `EXPLAIN (ANALYZE, BUFFERS)` antes e depois de criar um índice B-Tree composto e documente a diferença de páginas lidas (`shared hit` e `shared read`) e de tempo total.

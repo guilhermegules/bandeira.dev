@@ -1,0 +1,100 @@
+---
+title: Arquitetura de Computadores e SO
+description: Guia de acompanhamento em sistemas operacionais e arquitetura, cobrindo processos, escalonamento, memória virtual, threads, sincronização e sistemas de arquivos.
+course:
+  track: curriculo
+  stageOrSemester: Semestre 2
+  stack:
+    - Processos
+    - Threads
+    - Escalonamento
+    - Paginação
+    - Sistemas de Arquivos
+    - Syscalls
+  university: UW-Madison (OSTEP) / MIT / UNIVESP
+  originalTitle: "Operating Systems: Three Easy Pieces (OSTEP) & MIT xv6"
+  language: Inglês
+  estimatedHours: 70
+  prerequisites:
+    - C e Assembly
+  optional: false
+---
+
+import CourseMeta from '../../../../components/CourseMeta.astro';
+import StudyChecklist from '../../../../components/StudyChecklist.astro';
+
+<CourseMeta />
+
+## 1. Por que isso importa na vida real?
+
+Todo container Docker, servidor web, banco de dados ou aplicativo mobile depende diretamente das abstrações fornecidas pelo sistema operacional. Quando uma API sofre picos de latência por contenção de locks, quando um processo é encerrado pelo OOM Killer do Linux ou quando operações de disco travam uma fila de requisições, a causa raiz quase sempre está no escalonador de CPU, na paginação de memória ou no subsistema de I/O.
+
+Compreender como o kernel virtualiza a CPU, isola espaços de endereçamento e garante persistência em disco transforma sua capacidade de diagnosticar gargalos reais. Em vez de tratar o sistema operacional como uma caixa preta, você passa a interpretar métricas de `top`, `strace`, `vmstat` e perfis de execução com clareza técnica.
+
+## 2. Fonte Oficial Gratuita
+
+- <span class="bandeira-lang-tag">EN</span> **[OSTEP: Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/)**: livro-texto completo e gratuito da University of Wisconsin-Madison, organizado nos três pilares fundamentais: Virtualização, Concorrência e Persistência.
+- <span class="bandeira-lang-tag">EN</span> **[MIT 6.1810 / xv6 Operating System Engineering](https://pdos.csail.mit.edu/6.828/2023/xv6.html)**: curso oficial do MIT baseado no kernel educacional xv6 (inspirado no Unix), com código-fonte aberto, livro de apoio e laboratórios práticos.
+
+### Alternativas Gratuitas em Português (Brasil)
+
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> **[UNIVESP: Sistemas Operacionais](https://www.youtube.com/playlist?list=PLxI8Can9yAHc6pS61jV0t2O3XbW6lF4vN)**: disciplina completa em vídeo cobrindo processos, escalonamento, comunicação entre processos, gerência de memória e arquivos.
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> **[UFPR: Sistemas Operacionais (Prof. Carlos Maziero)](https://wiki.inf.ufpr.br/maziero/doku.php?id=socm:start)**: livro aberto em português, amplamente utilizado em universidades brasileiras, com explicações detalhadas e exercícios práticos.
+
+## 3. Glossário Essencial EN → PT-BR
+
+| Termo em Inglês | Equivalente / Explicação em PT-BR |
+| --- | --- |
+| **System Call (Syscall)** | Chamada de sistema: interface controlada pela qual um programa em modo usuário solicita serviços privilegiados ao kernel (como `read`, `fork` e `exec`). |
+| **Context Switch** | Troca de contexto: operação em que o kernel salva o estado dos registradores de um processo ou thread e restaura o estado de outro na CPU. |
+| **Virtual Memory** | Memória virtual: abstração que dá a cada processo a ilusão de um espaço de endereçamento privado e contínuo, mapeado em páginas físicas pelo hardware (MMU). |
+| **Page Fault** | Falha de página: interrupção disparada quando um processo acessa uma página virtual que não está mapeada ou carregada na RAM. |
+| **TLB (Translation Lookaside Buffer)** | Cache de tradução de endereços dentro da CPU que acelera a conversão de endereços virtuais em físicos. |
+| **Deadlock** | Impasse: situação em que duas ou mais threads ficam bloqueadas indefinidamente esperando recursos mantidos umas pelas outras. |
+| **Inode** | Nó de índice: estrutura de dados em sistemas de arquivos Unix que armazena os metadados de um arquivo (permissões, tamanho e ponteiros para blocos de dados). |
+
+## 4. Roteiro de Estudo Acompanhado
+
+Siga os três grandes blocos do OSTEP (Virtualização, Concorrência e Persistência), escrevendo programas curtos em C usando a API POSIX para testar cada mecanismo na prática.
+
+<StudyChecklist
+  courseId="curriculo/semestre-2/arquitetura-e-so"
+  items={[
+    {
+      id: 'processos-e-syscalls',
+      label: 'Processos, chamadas de sistema e execução limitada direta',
+      note: 'Pratique fork, exec, wait e pipes em C, observando a transição entre user mode e kernel mode.',
+    },
+    {
+      id: 'escalonamento-cpu',
+      label: 'Políticas de escalonamento de CPU (FIFO, SJF, RR, MLFQ)',
+      note: 'Compare métricas de turnaround time e response time em diferentes cargas de trabalho.',
+    },
+    {
+      id: 'memoria-virtual-paginacao',
+      label: 'Memória virtual, paginação multinível e TLB',
+      note: 'Entenda tradução de endereços virtuais, page tables, políticas de substituição (LRU/Clock) e swapping.',
+    },
+    {
+      id: 'threads-e-sincronizacao',
+      label: 'Threads POSIX, mutexes, variáveis de condição e semáforos',
+      note: 'Resolva problemas clássicos (produtor-consumidor e leitores-escritores) evitando condições de corrida e deadlocks.',
+    },
+    {
+      id: 'io-e-sistemas-arquivos',
+      label: 'Dispositivos de I/O, sistemas de arquivos e journaling',
+      note: 'Estude inodes, diretórios, cache de páginas e como o journaling (WAL) protege a integridade contra quedas de energia.',
+    },
+  ]}
+/>
+
+## 5. Desafio Prático de Validação
+
+Construa um **mini shell POSIX em C (`bandeira-sh`)** capaz de executar comandos externos, redirecionar entrada/saída e encadear processos com pipes, utilizando apenas chamadas de sistema padrão do sistema operacional (`fork`, `execvp`, `waitpid`, `pipe`, `dup2` e `chdir`).
+
+### Requisitos mínimos de validação
+
+1. **Loop de leitura e execução:** o shell deve ler linhas do usuário, separar argumentos, executar comandos como `ls -la` e aguardar a conclusão do processo filho sem gerar processos zumbis.
+2. **Comandos internos (built-ins):** implemente `cd` e `exit` diretamente no processo do shell, explicando em um `README.md` curto por que `cd` não funciona se executado em um processo filho.
+3. **Pipes e redirecionamento:** suporte ao menos um operador de pipe (`cmd1 | cmd2`) e redirecionamento de saída (`cmd > arquivo.txt`).
+4. **Inspeção com `strace`:** execute seu shell sob `strace -f` e verifique no log as syscalls `clone`/`fork`, `execve`, `pipe2`, `dup2` e `wait4` sendo disparadas na ordem esperada.
