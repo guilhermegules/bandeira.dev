@@ -1,0 +1,101 @@
+---
+title: Confiabilidade, Testes e Observabilidade
+description: Guia de acompanhamento em Português sobre engenharia de confiabilidade (SRE), SLIs e SLOs, estratégia de testes automatizados, OpenTelemetry e postmortems sem culpa.
+course:
+  track: curriculo
+  stageOrSemester: Semestre 4
+  stack:
+    - SRE
+    - SLIs/SLOs
+    - OpenTelemetry
+    - Testes de Integração
+    - Chaos & Postmortems
+  university: Google SRE / CNCF / UFMG
+  originalTitle: Site Reliability Engineering (Google SRE Book) & OpenTelemetry
+  language: Inglês (com referências em PT-BR)
+  estimatedHours: 45
+  prerequisites:
+    - Redes de Computadores
+    - Sistemas Distribuídos
+  optional: false
+---
+
+import CourseMeta from '../../../../components/CourseMeta.astro';
+import StudyChecklist from '../../../../components/StudyChecklist.astro';
+
+<CourseMeta />
+
+## 1. Por que isso importa na vida real?
+
+Em produção, falhas não são exceções raras: discos enchem, conexões de rede oscilam, deploys introduzem regressões sutis e dependências externas ficam lentas em horários de pico. Um sistema que só foi validado manualmente na máquina de desenvolvimento não oferece previsibilidade quando centenas ou milhares de requisições chegam simultaneamente.
+
+Confiabilidade, Testes e Observabilidade formam o tripé que permite operar software com segurança e velocidade. Com uma suíte de testes bem distribuída (análise estática, testes unitários, testes de integração e poucos testes ponta a ponta críticos), você evita regressões antes do deploy. Com SLIs, SLOs e orçamentos de erro (Error Budgets), a equipe decide com base em dados quando priorizar novas funcionalidades ou estabilidade. E com logs estruturados, métricas e traces distribuídos via OpenTelemetry, você diagnostica a causa raiz de incidentes em minutos em vez de horas.
+
+## 2. Fonte Oficial Gratuita
+
+- <span class="bandeira-lang-tag">EN</span> **[Google SRE Book (Leitura Gratuita Oficial)](https://sre.google/sre-book/table-of-contents/)**: livro completo mantido pelo Google sobre indicadores de nível de serviço (SLIs/SLOs), monitoramento, resposta a incidentes, eliminação de toil e cultura de postmortems sem culpa.
+- <span class="bandeira-lang-tag">EN</span> **[OpenTelemetry Official Documentation](https://opentelemetry.io/docs/)**: documentação oficial da CNCF para instrumentação padronizada de traces, métricas e logs independentes de fornecedor.
+
+### Alternativas Gratuitas em Português (Brasil)
+
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> **[UFMG: Engenharia de Software Moderna, Capítulo 8: Testes](https://engsoftmoderna.info/cap8.html)**: material aberto em português do Prof. Marco Tulio Valente detalhando testes de unidade, dublês de teste, cobertura, testes de integração e testes de sistema.
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> **[The Twelve-Factor App em Português: Logs e Observabilidade](https://12factor.net/pt_br/logs)**: guia conciso em português sobre tratamento de logs como fluxos de eventos estruturados desacoplados do armazenamento local.
+
+## 3. Glossário Essencial EN → PT-BR
+
+| Termo em Inglês | Equivalente em Português | Contexto Prático |
+| --- | --- | --- |
+| SLI (Service Level Indicator) | Indicador de Nível de Serviço | Medida quantitativa de um aspecto do serviço, como proporção de requisições HTTP bem-sucedidas ou latência no percentil p99. |
+| SLO (Service Level Objective) | Objetivo de Nível de Serviço | Meta numérica definida para um SLI em uma janela de tempo (por exemplo, 99,9% de requisições abaixo de 300 ms em 30 dias). |
+| Error Budget | Orçamento de Erro | Margem aceitável de indisponibilidade ou erro (100% menos o SLO) usada para equilibrar velocidade de entrega e estabilidade. |
+| Distributed Tracing | Rastreamento Distribuído | Acompanhamento ponta a ponta de uma requisição através de múltiplos serviços e consultas por meio de um identificador de trace e spans encadeados. |
+| Structured Logging | Logs Estruturados | Emissão de registros em formato legível por máquina (como JSON) com campos consistentes como `trace_id`, `service` e `latency_ms`. |
+| Blameless Postmortem | Postmortem Sem Culpa | Análise escrita após um incidente focada em falhas de processo, arquitetura e detecção, nunca em punir indivíduos. |
+| Chaos Engineering | Engenharia do Caos | Experimentação controlada com injeção de falhas (latência, queda de nó, timeout) para verificar se o sistema degrada com segurança. |
+
+## 4. Roteiro de Estudo Acompanhado
+
+<StudyChecklist
+  courseId="curriculo/semestre-4/confiabilidade-testes-observabilidade"
+  items={[
+    {
+      id: 'slis-slos-error-budget',
+      label: 'Definir SLIs, SLOs e Error Budgets com base no Google SRE Book',
+      note: 'Estude os capítulos Embracing Risk e Service Level Objectives e calcule o orçamento de erro mensal para metas de 99%, 99,9% e 99,95%.',
+    },
+    {
+      id: 'estrategia-de-testes',
+      label: 'Aplicar o Troféu de Testes (Estático, Unitário, Integração e E2E)',
+      note: 'Leia o Capítulo 8 do Engenharia de Software Moderna e pratique testes de integração com banco real em container ou ambiente isolado.',
+    },
+    {
+      id: 'logs-estruturados-metricas',
+      label: 'Instrumentar logs estruturados e métricas dos Quatro Sinais de Ouro',
+      note: 'Colete latência (histogramas p50/p95/p99), tráfego, taxa de erros e saturação de recursos (CPU, memória, pool de conexões).',
+    },
+    {
+      id: 'tracing-opentelemetry',
+      label: 'Configurar rastreamento distribuído com OpenTelemetry',
+      note: 'Propague o contexto W3C Trace Context entre dois serviços HTTP e visualize spans encadeados em um coletor local.',
+    },
+    {
+      id: 'resiliencia-timeouts-retries',
+      label: 'Implementar timeouts, retries com backoff exponencial e circuit breakers',
+      note: 'Evite tempestades de retentativas adicionando jitter e protegendo dependências degradadas.',
+    },
+    {
+      id: 'incidentes-postmortem',
+      label: 'Praticar resposta a incidentes e redação de postmortem sem culpa',
+      note: 'Documente linha do tempo, impacto no usuário, causa raiz técnica e ações corretivas mensuráveis com responsável e prazo.',
+    },
+  ]}
+/>
+
+## 5. Desafio Prático de Validação
+
+Para comprovar domínio prático dos conceitos deste guia, instrumente e valide um **par de serviços HTTP (API Gateway + Serviço de Catálogo com banco de dados)** rodando localmente via Docker Compose:
+
+1. **Suíte de testes em camadas:** implemente testes unitários para regras de validação, testes de integração executando chamadas HTTP reais contra um banco de testes isolado e verificação estática de tipos sem erros.
+2. **Observabilidade completa com OpenTelemetry:** configure logs estruturados em JSON contendo `trace_id`, exponha métricas de latência e taxa de erro, e envie traces distribuídos dos dois serviços para um backend local (como Jaeger ou Grafana Tempo).
+3. **Injeção controlada de falha:** introduza um atraso artificial ou falha temporária no Serviço de Catálogo e valide que a API aplica timeout explícito, retry limitado com backoff e retorna resposta degradada controlada sem esgotar o pool de conexões.
+4. **Documento de SLO e Postmortem:** escreva um arquivo `docs/sre/slo-e-postmortem.md` definindo 2 SLIs, 2 SLOs mensuráveis e um postmortem sem culpa completo relatando o experimento de falha injetada e as melhorias aplicadas.

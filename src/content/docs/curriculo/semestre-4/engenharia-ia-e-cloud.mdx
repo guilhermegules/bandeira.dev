@@ -1,0 +1,102 @@
+---
+title: Engenharia de Software com IA e Cloud
+description: Guia de acompanhamento em Português para empacotamento em containers, orquestração em Kubernetes, infraestrutura como código e integração confiável de LLMs com RAG e avaliações (Evals).
+course:
+  track: curriculo
+  stageOrSemester: Semestre 4
+  stack:
+    - Containers
+    - Kubernetes
+    - IaC
+    - LLMs em Produção
+    - RAG
+    - Avaliações (Evals)
+  university: Full Stack Deep Learning / CNCF / UNIVESP
+  originalTitle: Full Stack Deep Learning & Cloud-Native Production Engineering
+  language: Inglês (com documentação PT-BR)
+  estimatedHours: 55
+  prerequisites:
+    - Arquitetura de Software
+    - "Confiabilidade, Testes e Observabilidade"
+  optional: false
+---
+
+import CourseMeta from '../../../../components/CourseMeta.astro';
+import StudyChecklist from '../../../../components/StudyChecklist.astro';
+
+<CourseMeta />
+
+## 1. Por que isso importa na vida real?
+
+Projetar sistemas modernos exige dominar dois mundos que hoje operam lado a lado: a infraestrutura em nuvem declarativa (containers, orquestração e infraestrutura como código) e a integração responsável de modelos de linguagem (LLMs) em produtos reais. Colocar uma aplicação em produção não significa mais configurar servidores manualmente via SSH, assim como construir uma funcionalidade com IA não se resume a enviar um prompt solto para uma API.
+
+Neste guia de encerramento do Currículo de Computação, você aprende a empacotar serviços de forma reproduzível, orquestrar cargas de trabalho com sondas de saúde e limites de recursos no Kubernetes, versionar infraestrutura como código (IaC) e projetar fluxos com LLMs apoiados em Retrieval-Augmented Generation (RAG), validação estruturada de saídas, controle de custo/latência e suítes automatizadas de avaliação (Evals) para medir qualidade de forma objetiva.
+
+## 2. Fonte Oficial Gratuita
+
+- <span class="bandeira-lang-tag">EN</span> **[Full Stack Deep Learning: LLM & Production AI Engineering](https://fullstackdeeplearning.com/)**: curso aberto com aulas, leituras e laboratórios focados em engenharia de sistemas de IA em produção, avaliação contínua, RAG, monitoramento e operação de modelos.
+- <span class="bandeira-lang-tag">EN</span> **[Kubernetes Official Interactive Tutorials](https://kubernetes.io/docs/tutorials/)**: tutoriais oficiais da CNCF cobrindo clusters, Pods, Deployments, Services, escalonamento e atualizações sem indisponibilidade.
+
+### Alternativas Gratuitas em Português (Brasil)
+
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> **[Documentação Oficial do Kubernetes em Português](https://kubernetes.io/pt-br/docs/home/)**: referência oficial traduzida para português com conceitos fundamentais, arquitetura de cluster, configuração de workloads e boas práticas operacionais.
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> **[UNIVESP TV: Inteligência Artificial e Computação em Nuvem](https://www.youtube.com/@univesptv)**: canal oficial da Universidade Virtual do Estado de São Paulo com aulas abertas de graduação sobre inteligência artificial, aprendizado de máquina e computação em nuvem.
+
+## 3. Glossário Essencial EN → PT-BR
+
+| Termo em Inglês | Equivalente em Português | Contexto Prático |
+| --- | --- | --- |
+| Infrastructure as Code (IaC) | Infraestrutura como Código | Definição declarativa e versionada de redes, bancos e clusters em arquivos revisáveis por Pull Request, eliminando configuração manual. |
+| Container Image | Imagem de Container | Pacote imutável que agrupa aplicação, runtime e dependências de sistema para execução consistente entre desenvolvimento e produção. |
+| Liveness & Readiness Probes | Sondas de Vivacidade e Prontidão | Verificações periódicas do orquestrador para reiniciar processos travados (liveness) e rotear tráfego apenas para réplicas prontas (readiness). |
+| Retrieval-Augmented Generation (RAG) | Geração Aumentada por Recuperação | Arquitetura que consulta documentos relevantes em uma base indexada antes de gerar a resposta com um LLM, reduzindo alucinações e atualizando o contexto sem retreinar o modelo. |
+| Evaluations (Evals) | Avaliações Automatizadas | Conjunto versionado de casos de teste e métricas (fidelidade, precisão de recuperação, formato JSON válido) executado continuamente sobre prompts e modelos. |
+| Guardrails | Barreiras de Segurança e Validação | Camadas determinísticas de validação de entrada e saída (esquemas estritos, filtros de PII, limites de tokens e proteção contra prompt injection). |
+| FinOps / Cost Attribution | Gestão Financeira de Nuvem | Prática de medir e controlar custos de computação, armazenamento e consumo de tokens por funcionalidade ou equipe. |
+
+## 4. Roteiro de Estudo Acompanhado
+
+<StudyChecklist
+  courseId="curriculo/semestre-4/engenharia-ia-e-cloud"
+  items={[
+    {
+      id: 'containers-multi-stage',
+      label: 'Construir imagens de container enxutas e seguras (multi-stage builds)',
+      note: 'Crie Dockerfiles com usuário não-root, cache eficiente de camadas, imagem final mínima e variáveis de ambiente injetadas em tempo de execução.',
+    },
+    {
+      id: 'kubernetes-workloads-probes',
+      label: 'Orquestrar serviços no Kubernetes com Deployments, Services e Probes',
+      note: 'Configure requests e limits de CPU/memória, readinessProbe, livenessProbe e rollout gradual em um cluster local (kind ou minikube).',
+    },
+    {
+      id: 'infraestrutura-como-codigo',
+      label: 'Versionar ambientes com Infraestrutura como Código (IaC)',
+      note: 'Modele recursos de rede, armazenamento e segredos de forma declarativa, validando planos de mudança antes da aplicação.',
+    },
+    {
+      id: 'arquitetura-rag-embeddings',
+      label: 'Implementar um pipeline RAG com chunking, indexação e citações',
+      note: 'Separe ingestão de documentos, recuperação híbrida (léxica e vetorial) e geração condicionada exclusivamente às fontes recuperadas.',
+    },
+    {
+      id: 'evals-automatizadas-guardrails',
+      label: 'Criar suíte de Evals automatizadas e guardrails de entrada/saída',
+      note: 'Valide saídas estruturadas contra esquemas tipados, meça taxa de recuperação correta e bloqueie regressões de prompt em CI.',
+    },
+    {
+      id: 'observabilidade-custo-latencia-ia',
+      label: 'Monitorar latência, tokens, taxa de fallback e custo em produção',
+      note: 'Registre latência por etapa (recuperação vs. geração), consumo de tokens por requisição e estratégias de cache ou fallback quando o provedor falhar.',
+    },
+  ]}
+/>
+
+## 5. Desafio Prático de Validação
+
+Para encerrar o currículo integrando engenharia de nuvem e IA aplicada, construa e publique localmente em um cluster Kubernetes (usando `kind` ou `minikube`) um **Assistente de Busca Técnica com RAG e Evals**:
+
+1. **Empacotamento e Orquestração Cloud-Native:** crie um `Dockerfile` multi-stage rodando como usuário não-root e manifestos Kubernetes (`Deployment`, `Service`, `ConfigMap`) com `requests`/`limits`, `readinessProbe` e `livenessProbe` validados em cluster local.
+2. **Pipeline RAG auditável:** indexe um conjunto pequeno de documentos técnicos (por exemplo, 10 a 20 páginas de documentação em Markdown) e exponha um endpoint HTTP que responda perguntas retornando obrigatoriamente a resposta estruturada e a lista de trechos/fontes citados.
+3. **Guardrails determinísticos:** imponha validação de esquema na resposta, limite de tamanho de entrada, timeout explícito nas chamadas de modelo e resposta segura de recusa quando nenhum documento relevante for encontrado.
+4. **Suíte de Evals versionada:** crie um dataset com pelo menos 15 pares pergunta/resposta esperada (incluindo 3 perguntas fora do escopo que devem gerar recusa) e um script executável em linha de comando que gere um relatório com taxa de acerto na recuperação, validade do esquema JSON e latência mediana.
