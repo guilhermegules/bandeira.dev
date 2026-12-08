@@ -1,0 +1,240 @@
+---
+export interface ChecklistItem {
+  id: string;
+  label: string;
+  note?: string;
+}
+
+interface Props {
+  courseId: string;
+  items: ChecklistItem[];
+}
+
+const { courseId, items } = Astro.props;
+---
+
+<section
+  class="bandeira-card study-checklist not-content"
+  data-study-checklist
+  data-course-id={courseId}
+  data-total={items.length}
+  aria-label="Lista de progresso do roteiro de estudo"
+>
+  <div class="study-checklist__header">
+    <div>
+      <h3 class="study-checklist__title">Acompanhamento de Progresso</h3>
+      <p class="study-checklist__counter" data-checklist-counter>
+        0 de {items.length} concluídos
+      </p>
+    </div>
+    <span class="study-checklist__percentage" data-checklist-percentage>0%</span>
+  </div>
+
+  <div
+    class="bandeira-progress-track study-checklist__track"
+    role="progressbar"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    aria-valuenow="0"
+    aria-label="Progresso nesta disciplina"
+    data-checklist-bar-track
+  >
+    <div class="bandeira-progress-fill" style="width: 0%" data-checklist-bar-fill></div>
+  </div>
+
+  <ul class="study-checklist__list">
+    {
+      items.map((item) => (
+        <li class="study-checklist__item">
+          <label class="study-checklist__label">
+            <input
+              type="checkbox"
+              class="study-checklist__checkbox"
+              value={item.id}
+              data-checklist-input
+            />
+            <span class="study-checklist__content">
+              <span class="study-checklist__item-title">{item.label}</span>
+              {item.note && <span class="study-checklist__item-note">{item.note}</span>}
+            </span>
+          </label>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<script>
+  import {
+    calculateCoursePercentage,
+    readCourseProgress,
+    writeCourseProgress,
+  } from '../lib/progress';
+
+  function updateChecklistUi(container: HTMLElement, checkedCount: number, total: number): void {
+    const percentage = calculateCoursePercentage(checkedCount, total);
+    const counter = container.querySelector<HTMLElement>('[data-checklist-counter]');
+    const percentageEl = container.querySelector<HTMLElement>('[data-checklist-percentage]');
+    const track = container.querySelector<HTMLElement>('[data-checklist-bar-track]');
+    const fill = container.querySelector<HTMLElement>('[data-checklist-bar-fill]');
+
+    if (counter) {
+      counter.textContent = `${checkedCount} de ${total} concluídos`;
+    }
+    if (percentageEl) {
+      percentageEl.textContent = `${percentage}%`;
+    }
+    if (track) {
+      track.setAttribute('aria-valuenow', String(percentage));
+    }
+    if (fill) {
+      fill.style.width = `${percentage}%`;
+    }
+  }
+
+  function syncFromStorage(container: HTMLElement): void {
+    const courseId = container.dataset.courseId ?? '';
+    const total = Number(container.dataset.total ?? '0');
+    const inputs = Array.from(
+      container.querySelectorAll<HTMLInputElement>('[data-checklist-input]'),
+    );
+    const stored = readCourseProgress(window.localStorage, courseId);
+    const checkedSet = new Set(stored?.checked ?? []);
+
+    let checkedCount = 0;
+    for (const input of inputs) {
+      const isChecked = checkedSet.has(input.value);
+      input.checked = isChecked;
+      if (isChecked) {
+        checkedCount += 1;
+      }
+    }
+
+    updateChecklistUi(container, checkedCount, total);
+  }
+
+  function initStudyChecklists(): void {
+    const containers = document.querySelectorAll<HTMLElement>('[data-study-checklist]');
+
+    for (const container of containers) {
+      syncFromStorage(container);
+
+      if (container.dataset.initialized === 'true') {
+        continue;
+      }
+      container.dataset.initialized = 'true';
+
+      const courseId = container.dataset.courseId ?? '';
+      const total = Number(container.dataset.total ?? '0');
+
+      container.addEventListener('change', (event) => {
+        const target = event.target;
+        if (!(target instanceof HTMLInputElement) || !target.matches('[data-checklist-input]')) {
+          return;
+        }
+
+        const inputs = Array.from(
+          container.querySelectorAll<HTMLInputElement>('[data-checklist-input]'),
+        );
+        const checkedIds = inputs.filter((input) => input.checked).map((input) => input.value);
+
+        writeCourseProgress(window.localStorage, courseId, checkedIds, total);
+        updateChecklistUi(container, checkedIds.length, total);
+      });
+    }
+  }
+
+  initStudyChecklists();
+  document.addEventListener('astro:page-load', initStudyChecklists);
+</script>
+
+<style>
+  .study-checklist__header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .study-checklist__title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--sl-color-white);
+  }
+
+  .study-checklist__counter {
+    margin: 0.2rem 0 0;
+    font-size: 0.85rem;
+    color: var(--sl-color-gray-3);
+  }
+
+  .study-checklist__percentage {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--sl-color-accent-high);
+    white-space: nowrap;
+  }
+
+  .study-checklist__track {
+    margin-bottom: 1rem;
+  }
+
+  .study-checklist__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .study-checklist__item {
+    margin: 0;
+  }
+
+  .study-checklist__label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 0.65rem 0.75rem;
+    border-radius: 0.5rem;
+    background: var(--bandeira-surface-elevated);
+    border: 1px solid var(--bandeira-border);
+    cursor: pointer;
+    transition: border-color 150ms ease;
+  }
+
+  .study-checklist__label:hover {
+    border-color: var(--sl-color-accent);
+  }
+
+  .study-checklist__checkbox {
+    margin-top: 0.2rem;
+    width: 1.05rem;
+    height: 1.05rem;
+    accent-color: var(--sl-color-accent);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .study-checklist__content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .study-checklist__item-title {
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--sl-color-white);
+    line-height: 1.4;
+  }
+
+  .study-checklist__item-note {
+    font-size: 0.84rem;
+    color: var(--sl-color-gray-3);
+    line-height: 1.4;
+  }
+</style>

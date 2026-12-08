@@ -1,0 +1,51 @@
+---
+title: Como Estudar no Bandeira
+description: Método prático para aproveitar os Guias de Acompanhamento, estudar cursos em inglês sem travar e manter backup local do seu progresso.
+---
+
+O **Bandeira** é um projeto aberto criado para dar visibilidade e estrutura a cursos, aulas e materiais gratuitos de Ciência da Computação disponíveis online. Em vez de tentar reescrever livros ou cursos inteiros, cada página funciona como um **Guia de Acompanhamento** em Português (Brasil) que conecta você diretamente às fontes oficiais gratuitas.
+
+## 1. Como cada Guia de Acompanhamento funciona
+
+Todos os guias seguem sempre as mesmas 5 seções, para que você saiba exatamente o que esperar ao abrir uma disciplina nova:
+
+1. **Por que isso importa na vida real?**: explica onde aquele assunto aparece no trabalho diário de engenharia e por que vale investir tempo nele.
+2. **Fonte Oficial Gratuita**: lista links diretos para o curso principal e, logo abaixo, **Alternativas Gratuitas em Português (Brasil)** (playlists de universidades públicas brasileiras e canais técnicos). Cada link exibe uma etiqueta `EN` ou `PT-BR`.
+3. **Glossário Essencial EN → PT-BR**: reúne os termos técnicos em inglês que aparecem com mais frequência nas aulas, com tradução e explicação curta.
+4. **Roteiro de Estudo Acompanhado**: apresenta um checklist interativo em ordem sugerida. Cada item marcado fica salvo automaticamente no seu navegador.
+5. **Desafio Prático de Validação**: propõe um exercício concreto para testar se você realmente consolidou o conteúdo antes de passar adiante.
+
+## 2. Como escolher sua trilha
+
+Você não precisa seguir tudo linearmente se já tiver experiência prévia, mas escolher um ponto de partida claro evita dispersão:
+
+- **Comece pela [Trilha de Introdução](/introducao/etapa-1/como-computadores-funcionam/)** se você nunca programou, sente insegurança no terminal ou ainda não domina Git e fundamentos de hardware e lógica.
+- **Comece pelo [Currículo de Computação](/curriculo/semestre-1/introducao-cc-python/)** se você já escreve programas pequenos, usa terminal e Git no dia a dia e quer construir base sólida em algoritmos, sistemas, redes, bancos de dados e engenharia de software.
+- **Disciplinas opcionais** (como [Cálculo I](/curriculo/opcionais/calculo-1/)) ficam separadas e não entram na conta obrigatória da barra de progresso global, para você estudar no momento em que fizer sentido para seus objetivos.
+
+## 3. Como lidar com cursos em inglês sem travar
+
+Grande parte da literatura técnica e das aulas abertas de computação está em inglês. Encarar esse idioma desde cedo abre acesso direto a documentações, artigos e cursos públicos internacionais, mas você não precisa ser fluente para começar:
+
+- **Leia o Glossário EN → PT-BR antes da aula**: cinco minutos lendo os termos-chave reduzem drasticamente a fricção durante os vídeos e leituras.
+- **Use legendas de forma progressiva**: comece com legendas em português quando disponíveis, passe para legendas em inglês assim que reconhecer o vocabulário técnico e pause o vídeo para anotar termos novos.
+- **Combine com as alternativas em PT-BR**: sempre que um conceito abstrato ficar difícil em inglês, assista primeiro à aula equivalente de universidades brasileiras (como UNIVESP, USP, UFRGS, UNICAMP ou UFMG) listada na Seção 2 e depois retorne ao material original.
+- **Pratique leitura técnica ativa**: prefira ler trechos curtos da documentação oficial e testar comandos no terminal em vez de traduzir páginas inteiras automaticamente.
+
+## 4. Ritmo semanal, prática ativa e validação por projetos
+
+Assistir a dezenas de horas de vídeo sem escrever código gera a ilusão de aprendizado. Para transformar estudo em habilidade real, adote quatro hábitos simples:
+
+- **Ritmo semanal sustentável**: defina blocos fixos e realistas (por exemplo, 4 a 6 sessões de 60 a 90 minutos por semana). Constância supera maratonas esporádicas de fim de semana.
+- **Recordação ativa (Active Recall)**: ao terminar uma aula ou capítulo, feche o material e escreva com suas próprias palavras (em papel ou em um arquivo Markdown) os 3 conceitos centrais e um exemplo prático.
+- **Revisão espaçada**: antes de iniciar um tópico novo, gaste 10 minutos revisando anotações e exercícios feitos há 3 dias e há 2 semanas.
+- **Regra do desafio prático antes dos 100%**: considere um guia realmente concluído somente depois de implementar e testar o **Desafio Prático de Validação** da Seção 5. Publique seus exercícios em repositórios públicos para acompanhar sua própria evolução ao longo dos meses.
+
+## 5. Progresso local e backup em JSON
+
+O Bandeira não exige cadastro, login nem envia seus dados para servidores externos. Todo o progresso marcado nos checklists fica armazenado apenas no `localStorage` do seu navegador, sob chaves no formato `progress:<id-do-guia>`.
+
+Na [página inicial](/), o painel **Seu Progresso Local** oferece dois botões:
+
+- **Exportar Progresso (JSON)**: baixa um arquivo `bandeira-progresso-AAAA-MM-DD.json` com todo o seu histórico de checklists. Faça uma cópia de segurança periodicamente ou antes de limpar os dados do navegador.
+- **Importar Progresso (JSON)**: restaura um arquivo exportado anteriormente em outro computador ou navegador, validando o formato antes de aplicar as alterações.

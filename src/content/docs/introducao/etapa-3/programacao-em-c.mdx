@@ -1,0 +1,104 @@
+---
+title: Programação em C
+description: Construa sua base de programação imperativa entendendo compilação, tipos, ponteiros, memória stack vs heap, alocação dinâmica e depuração com Valgrind.
+course:
+  track: introducao
+  stageOrSemester: Etapa 3
+  stack:
+    - C
+    - GCC/Clang
+    - Ponteiros
+    - Alocação Dinâmica
+    - Valgrind
+  university: Harvard / IME-USP
+  originalTitle: "CS50x (Weeks 1 to 5: C, Memory & Data Structures)"
+  language: Inglês (com legendas PT-BR)
+  estimatedHours: 35
+  prerequisites:
+    - Pensamento Computacional
+    - Terminal Linux e Windows
+  optional: false
+---
+
+import CourseMeta from '../../../../components/CourseMeta.astro';
+import StudyChecklist from '../../../../components/StudyChecklist.astro';
+
+<CourseMeta />
+
+## 1. Por que isso importa na vida real?
+
+Linguagens de alto nível escondem detalhes importantes como layout de memória, custo de cópias de strings e liberação de recursos. Aprender C logo na base da formação remove essa cortina: você vê diretamente como arrays ocupam endereços contíguos, o que um ponteiro realmente armazena e por que vazamentos de memória acontecem.
+
+Além de ser a linguagem em que kernels de sistemas operacionais, compiladores e bancos de dados são escritos, C dá clareza imediata para qualquer outra linguagem que você usar depois. Quando você voltar a Python, JavaScript ou Rust, saberá exatamente o que significa passar por valor ou por referência, o que vive na stack e o que vive na heap.
+
+## 2. Fonte Oficial Gratuita
+
+- <span class="bandeira-lang-tag">EN</span> [Harvard CS50x (Weeks 1 a 5: C, Arrays, Algoritmos, Memória e Estruturas de Dados)](https://cs50.harvard.edu/x/): Sequência completa de aulas e laboratórios práticos introduzindo C, ponteiros, alocação dinâmica e listas ligadas.
+- <span class="bandeira-lang-tag">EN</span> [Beej's Guide to C Programming](https://beej.us/guide/bgc/): Livro online gratuito, atualizado para C moderno, com explicações diretas sobre ponteiros, structs e gerenciamento de memória.
+
+### Alternativas Gratuitas em Português (Brasil)
+
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> [Prof. Pietro Martins: Curso de Linguagem C](https://www.youtube.com/playlist?list=PLqJK4jdBa_SpbbfUj6b9A8H15X9nNqT_M): Playlist universitária em português cobrindo sintaxe, vetores, funções, structs e ponteiros passo a passo.
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> [IME-USP: Projeto de Algoritmos em C (Prof. Paulo Feofiloff)](https://www.ime.usp.br/~pf/algoritmos/): Material didático aberto da USP reconhecido pela clareza no ensino de ponteiros, vetores, strings e listas encadeadas em C.
+
+## 3. Glossário Essencial EN → PT-BR
+
+| Termo em Inglês | Significado em PT-BR | Contexto prático |
+| --- | --- | --- |
+| Compiler | Compilador (`gcc` / `clang`) | Programa que traduz código-fonte C em código de máquina executável. |
+| Pointer | Ponteiro | Variável que armazena o endereço de memória de outro dado em vez do dado em si. |
+| Stack | Pilha de chamadas | Região de memória gerenciada automaticamente para variáveis locais e chamadas de função. |
+| Heap | Memória dinâmica | Região de memória alocada manualmente pelo programador com `malloc`/`calloc` e liberada com `free`. |
+| Segmentation Fault (Segfault) | Falha de segmentação | Erro gerado pelo sistema operacional quando o programa tenta ler ou escrever em memória inválida. |
+| Memory Leak | Vazamento de memória | Memória alocada na heap que nunca é liberada com `free`, consumindo RAM progressivamente. |
+| Undefined Behavior (UB) | Comportamento indefinido | Situação fora das garantias da linguagem (como acessar fora dos limites de um array) cujo resultado é imprevisível. |
+
+## 4. Roteiro de Estudo Acompanhado
+
+Compile sempre com alertas ativados (`gcc -Wall -Wextra -Werror -g`) e trate cada aviso do compilador como um bug real a corrigir.
+
+<StudyChecklist
+  courseId="introducao/etapa-3/programacao-em-c"
+  items={[
+    {
+      id: 'sintaxe-compilacao-funcoes',
+      label: 'Compilar programas em C com GCC/Clang e dominar tipos, laços e funções',
+      note: 'Assista ao CS50 Week 1 e pratique compilar no terminal com flags -Wall -Wextra.',
+    },
+    {
+      id: 'arrays-strings-depuracao',
+      label: 'Entender arrays, strings terminadas em \\0 e argumentos de linha de comando (argc/argv)',
+      note: 'Assista ao CS50 Week 2 e leia o capítulo de strings do material do Prof. Paulo Feofiloff.',
+    },
+    {
+      id: 'ponteiros-e-enderecos',
+      label: 'Dominar operadores & e *, aritmética de ponteiros e passagem por referência',
+      note: 'Assista ao CS50 Week 4 (Memory) e desenhe diagramas de endereços de memória no papel.',
+    },
+    {
+      id: 'alocacao-dinamica-valgrind',
+      label: 'Alocar e liberar memória com malloc, realloc e free validando com Valgrind',
+      note: 'Execute valgrind --leak-check=full nos seus programas até obter 0 bytes vazados e 0 erros.',
+    },
+    {
+      id: 'structs-e-estruturas-dinamicas',
+      label: 'Implementar structs e uma lista ligada simples do zero em C',
+      note: 'Assista ao CS50 Week 5 e implemente inserção, busca, impressão e liberação completa de nós.',
+    },
+  ]}
+/>
+
+## 5. Desafio Prático de Validação
+
+Implemente em C padrão (`C11`) um **Gerenciador de Tarefas em Linha de Comando com Lista Ligada Dinâmica**:
+
+1. **Estrutura de dados:** Defina uma `struct Tarefa` contendo `id` (inteiro), `descricao` (string alocada dinamicamente), `concluida` (inteiro `0` ou `1`) e ponteiro `proxima` para o próximo nó da lista ligada.
+2. **Operações obrigatórias:**
+   - Adicionar nova tarefa (alocando nó e string com `malloc` e verificando retorno `NULL`);
+   - Listar todas as tarefas com status;
+   - Marcar tarefa como concluída pelo `id`;
+   - Remover tarefa pelo `id` liberando corretamente a memória do nó e da descrição;
+   - Encerrar liberando toda a lista restante.
+3. **Verificação de qualidade:** Compile com `gcc -std=c11 -Wall -Wextra -Werror -g` e execute um fluxo completo (inserir, concluir, remover, sair) sob o `valgrind --leak-check=full` (ou AddressSanitizer `-fsanitize=address` no Windows/macOS).
+
+**Critério de conclusão:** Compilação limpa sem nenhum warning e relatório de memória confirmando zero leaks (`All heap blocks were freed`) e zero acessos inválidos.

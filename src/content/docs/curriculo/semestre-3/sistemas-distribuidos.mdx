@@ -1,0 +1,101 @@
+---
+title: Programação Concorrente e Sistemas Distribuídos
+description: Guia de acompanhamento em sistemas distribuídos e concorrência, cobrindo RPC, relógios lógicos, replicação, consenso com Raft, sharding, tolerância a falhas e modelos de consistência.
+course:
+  track: curriculo
+  stageOrSemester: Semestre 3
+  stack:
+    - RPC
+    - Raft
+    - Replicação
+    - Tolerância a Falhas
+    - Sharding
+    - Consistência
+  university: MIT CSAIL / UNIVESP
+  originalTitle: "MIT 6.5840 Distributed Systems"
+  language: Inglês (com legendas PT-BR)
+  estimatedHours: 75
+  prerequisites:
+    - Redes de Computadores
+    - Bancos de Dados Internals
+  optional: false
+---
+
+import CourseMeta from '../../../../components/CourseMeta.astro';
+import StudyChecklist from '../../../../components/StudyChecklist.astro';
+
+<CourseMeta />
+
+## 1. Por que isso importa na vida real?
+
+Quando um sistema cresce além de uma única máquina, suposições simples deixam de valer: mensagens chegam fora de ordem ou duplicadas, relógios físicos derivam entre servidores e uma partição de rede torna impossível distinguir um nó morto de um nó apenas lento. Serviços modernos como bancos de dados distribuídos, filas de mensagens, sistemas de coordenação (etcd, ZooKeeper) e arquiteturas em nuvem precisam operar corretamente nesse cenário adverso.
+
+Estudar programação concorrente e sistemas distribuídos fornece vocabulário preciso e padrões comprovados para lidar com falhas parciais. Você aprende a projetar operações idempotentes, raciocinar sobre trade-offs entre consistência e disponibilidade, entender como o algoritmo Raft alcança consenso tolerante a falhas e evitar armadilhas clássicas de transações distribuídas.
+
+## 2. Fonte Oficial Gratuita
+
+- <span class="bandeira-lang-tag">EN</span> **[MIT 6.5840: Distributed Systems](https://pdos.csail.mit.edu/6.5840/)**: curso oficial do MIT CSAIL (anteriormente 6.824) com cronograma, artigos clássicos (MapReduce, GFS, Raft, Spanner), notas de aula e laboratórios práticos.
+- <span class="bandeira-lang-tag">EN</span> **[The Raft Consensus Algorithm](https://raft.github.io/)**: página oficial do algoritmo Raft, incluindo o artigo original, visualizações interativas de eleição de líder e replicação de log e referências de implementação.
+
+### Alternativas Gratuitas em Português (Brasil)
+
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> **[UNIVESP: Sistemas Distribuídos](https://www.youtube.com/playlist?list=PLxI8Can9yAHdAU8zIvJTKcbhgRyzwjII2)**: disciplina de graduação completa em português cobrindo comunicação remota, sincronização de relógios, replicação, consistência e tolerância a falhas.
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> **[UNIVESP TV: Concorrência e Sistemas Distribuídos](https://www.youtube.com/@univesptv)**: canal oficial da UNIVESP com aulas complementares sobre programação concorrente, arquiteturas distribuídas e computação em nuvem.
+
+## 3. Glossário Essencial EN → PT-BR
+
+| Termo em Inglês | Equivalente / Explicação em PT-BR |
+| --- | --- |
+| **RPC (Remote Procedure Call)** | Chamada de procedimento remoto: abstração que permite invocar uma função em outra máquina pela rede, exigindo tratamento explícito de timeouts e retentativas. |
+| **Idempotency** | Idempotência: propriedade de uma operação que pode ser aplicada múltiplas vezes (por exemplo, após uma retentativa de rede) produzindo o mesmo efeito de aplicá-la uma única vez. |
+| **Quorum** | Quórum: número mínimo de nós (geralmente maioria estrita, `N/2 + 1`) que precisam concordar em uma leitura ou escrita para garantir interseção entre operações. |
+| **Consensus** | Consenso: problema de fazer múltiplos processos distribuídos concordarem sobre um único valor ou sequência de comandos mesmo diante de quedas de nós e atrasos de rede. |
+| **Linearizability** | Linearizabilidade: modelo forte de consistência em que o sistema distribuído se comporta como se existisse uma única cópia dos dados atualizada de forma atômica em tempo real. |
+| **Split-Brain** | Cérebro dividido: falha grave em que uma partição de rede faz dois subconjuntos de nós acreditarem simultaneamente que são o líder ativo, causando divergência de estado. |
+| **Sharding** | Particionamento horizontal: divisão de um conjunto de dados em fragmentos independentes (shards) distribuídos por diferentes máquinas para escalar armazenamento e throughput. |
+
+## 4. Roteiro de Estudo Acompanhado
+
+Leia os artigos clássicos indicados no cronograma do MIT 6.5840 junto com as aulas e pratique simulando falhas reais (atrasos, perda de pacotes e queda de processos).
+
+<StudyChecklist
+  courseId="curriculo/semestre-3/sistemas-distribuidos"
+  items={[
+    {
+      id: 'rpc-e-falhas-parciais',
+      label: 'RPC, falhas parciais, timeouts e semântica at-least-once / idempotência',
+      note: 'Entenda por que exatamente-uma-vez (exactly-once) na rede é impossível sem deduplicação no servidor.',
+    },
+    {
+      id: 'tempo-e-ordem',
+      label: 'Relógios físicos, relógios lógicos de Lamport e Vector Clocks',
+      note: 'Aprenda a ordenar eventos causalmente sem depender de relógios perfeitamente sincronizados entre máquinas.',
+    },
+    {
+      id: 'replicacao-primario-backup',
+      label: 'Replicação primário-backup e detecção de falhas',
+      note: 'Compare replicação síncrona e assíncrona e analise o risco de split-brain em partições de rede.',
+    },
+    {
+      id: 'consenso-raft',
+      label: 'Consenso distribuído com Raft: eleição de líder, log e snapshots',
+      note: 'Estude termos (terms), AppendEntries, RequestVote, regra de compromisso de entradas e compactação de log.',
+    },
+    {
+      id: 'consistencia-e-sharding',
+      label: 'Modelos de consistência, transações distribuídas (2PC) e sharding',
+      note: 'Compare consistência eventual e linearizável e estude como reequilibrar shards sem interromper o serviço.',
+    },
+  ]}
+/>
+
+## 5. Desafio Prático de Validação
+
+Implemente um **serviço chave-valor replicado com eleição de líder simplificada (inspirado nos Labs de Raft do MIT 6.5840)** usando Go, Rust ou Python, com testes automatizados que injetam falhas de rede e queda de nós.
+
+### Requisitos mínimos de validação
+
+1. **Cluster de 3 ou 5 nós via RPC/HTTP:** implemente `RequestVote` e `AppendEntries` (incluindo heartbeats) para eleição de líder com termos monotônicos e timeouts aleatórios.
+2. **Replicação de log por maioria (quórum):** toda escrita `PUT(key, value)` recebida pelo líder deve ser replicada no log da maioria dos nós antes de ser aplicada à máquina de estados e confirmada ao cliente.
+3. **Deduplicação de retentativas:** associe um identificador `(clientId, sequenceNumber)` às requisições de escrita para garantir idempotência caso o cliente reenvie um comando após timeout.
+4. **Testes de tolerância a falhas:** escreva testes determinísticos que derrubem o líder atual, comprovem que um novo líder é eleito em tempo limitado, verifiquem que todas as escritas confirmadas permanecem intactas após o nó derrubado retornar e validem que nenhum nó em minoria isolada confirma novas escritas.

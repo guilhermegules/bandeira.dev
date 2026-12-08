@@ -1,0 +1,100 @@
+---
+title: Cálculo I
+description: Fundamentos de limites, derivadas, regras de diferenciação, otimização e integrais em uma variável aplicados a computação e modelagem.
+course:
+  track: curriculo
+  stageOrSemester: Opcional
+  stack:
+    - Limites
+    - Derivadas
+    - Integrais
+    - Otimização
+    - Taxas de Variação
+  university: MIT OCW / 3Blue1Brown / UNIVESP
+  originalTitle: MIT 18.01SC Single Variable Calculus
+  language: Inglês (com legendas PT-BR)
+  estimatedHours: 50
+  prerequisites:
+    - Pré-Cálculo e Funções
+  optional: true
+---
+
+import CourseMeta from '../../../../components/CourseMeta.astro';
+import StudyChecklist from '../../../../components/StudyChecklist.astro';
+
+<CourseMeta />
+
+## 1. Por que isso importa na vida real?
+
+Esta disciplina é **opcional** no Currículo de Computação do Bandeira porque você consegue construir excelente engenharia de sistemas, web e backend sem derivadas e integrais no dia a dia. Ainda assim, Cálculo I se torna indispensável quando você decide avançar para áreas como Machine Learning, computação gráfica, simulações físicas, processamento de sinais ou otimização numérica.
+
+Entender limites e taxas de variação esclarece o que acontece por baixo de algoritmos como *Gradient Descent* (descida de gradiente), análise de convergência de modelos, interpolação de curvas em renderização 3D e aproximações assintóticas contínuas usadas em análise avançada de algoritmos.
+
+## 2. Fonte Oficial Gratuita
+
+- <span class="bandeira-lang-tag">EN</span> [MIT OCW 18.01SC: Single Variable Calculus](https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/): curso autoguiado completo do MIT com aulas gravadas, notas, exercícios resolvidos e exames.
+- <span class="bandeira-lang-tag">EN</span> [3Blue1Brown: Essence of Calculus](https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr): série visual concisa que constrói intuição geométrica sólida sobre derivadas, regra da cadeia e integrais.
+
+### Alternativas Gratuitas em Português (Brasil)
+
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> [UNIVESP TV: Aulas de Cálculo I (Prof. Cláudio Possani)](https://www.youtube.com/@univesptv): canal oficial da UNIVESP com aulas universitárias completas de Cálculo I em português.
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> [Khan Academy em Português: Cálculo Diferencial](https://pt.khanacademy.org/math/differential-calculus): lições interativas e baterias de exercícios graduados em português com correção imediata.
+
+## 3. Glossário Essencial EN → PT-BR
+
+| Termo em Inglês | Equivalente em PT-BR | Contexto de Uso |
+| --- | --- | --- |
+| Limit | Limite | Valor para o qual uma função se aproxima conforme a variável de entrada tende a um ponto específico ou ao infinito. |
+| Derivative | Derivada | Taxa de variação instantânea de uma função em um ponto; geometricamente, a inclinação da reta tangente. |
+| Chain Rule | Regra da cadeia | Regra para derivar funções compostas, fundamento matemático do algoritmo de backpropagation em redes neurais. |
+| Critical Point | Ponto crítico | Ponto do domínio em que a derivada é zero ou não existe, candidato a máximo ou mínimo local. |
+| Definite Integral | Integral definida | Acumulação contínua de uma grandeza em um intervalo, interpretada como área líquida sob a curva. |
+| Fundamental Theorem of Calculus | Teorema Fundamental do Cálculo | Teorema que conecta derivação e integração como operações inversas entre si. |
+| Taylor Series | Série de Taylor | Aproximação de funções suaves por polinômios ao redor de um ponto, usada em bibliotecas matemáticas numéricas. |
+
+## 4. Roteiro de Estudo Acompanhado
+
+<StudyChecklist
+  courseId="curriculo/opcionais/calculo-1"
+  items={[
+    {
+      id: 'calc1-limites-continuidade',
+      label: 'Unidade 1: Limites, continuidade e taxa de variação',
+      note: 'Assista aos primeiros vídeos do 3Blue1Brown antes de resolver os exercícios algébricos de limites.',
+    },
+    {
+      id: 'calc1-derivadas-regras',
+      label: 'Unidade 2: Derivadas, regra do produto, quociente e regra da cadeia',
+      note: 'Pratique derivação implícita e derivadas de funções exponenciais e logarítmicas.',
+    },
+    {
+      id: 'calc1-otimizacao-graficos',
+      label: 'Unidade 3: Aplicações de derivadas, pontos críticos e otimização',
+      note: 'Resolva problemas de minimização de custo e esboço de curvas usando primeira e segunda derivadas.',
+    },
+    {
+      id: 'calc1-integrais-tfc',
+      label: 'Unidade 4: Integrais definidas, somas de Riemann e Teorema Fundamental',
+      note: 'Compare somas de Riemann numéricas com o resultado analítico da integral.',
+    },
+    {
+      id: 'calc1-tecnicas-series',
+      label: 'Unidade 5: Integração por substituição, por partes e aproximações de Taylor',
+      note: 'Explore como polinômios de Taylor aproximam sin(x), cos(x) e exp(x) em ponto flutuante.',
+    },
+    {
+      id: 'calc1-desafio-final',
+      label: 'Concluir o Desafio Prático de Validação em Python',
+      note: 'Compare os valores numéricos obtidos pelo código com as soluções analíticas feitas à mão.',
+    },
+  ]}
+/>
+
+## 5. Desafio Prático de Validação
+
+Crie um pequeno laboratório numérico em Python (`calculo_lab.py`) conectando teoria de Cálculo I a computação prática:
+
+1. **Derivada numérica e erro:** implemente a aproximação por diferenças finitas centradas `f'(x) ~= (f(x + h) - f(x - h)) / (2 * h)` para `f(x) = x^3 - 4x + 1` e `g(x) = sin(x)`, comparando o resultado com a derivada analítica para valores decrescentes de `h` (`1e-1` até `1e-12`) e observando quando o erro de ponto flutuante começa a crescer.
+2. **Otimização via Descida de Gradiente 1D:** implemente um algoritmo iterativo `x_novo = x - taxa * f'(x)` que encontra o mínimo local de uma função convexa (como `f(x) = (x - 3)^2 + 5`) e testa o efeito de escolher uma taxa de aprendizado muito pequena versus grande demais.
+3. **Integração numérica:** implemente a **Regra do Trapézio** para aproximar a integral definida de `sin(x)` no intervalo `[0, pi]` com `n = 10, 100, 1000` subintervalos e verifique a convergência em relação ao valor exato (`2`).
+4. **Testes:** inclua testes automatizados garantindo que o erro absoluto da integral e do mínimo encontrado fique abaixo de `1e-4` nos cenários configurados.

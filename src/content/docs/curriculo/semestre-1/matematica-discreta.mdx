@@ -1,0 +1,106 @@
+---
+title: Matemática Discreta
+description: Base matemática da Computação com foco em lógica proposicional, técnicas de prova, indução matemática, conjuntos, grafos e combinatória.
+course:
+  track: curriculo
+  stageOrSemester: Semestre 1
+  stack:
+    - Lógica Proposicional
+    - Provas
+    - Indução
+    - Conjuntos
+    - Grafos
+    - Combinatória
+  university: MIT OCW / UNIVESP
+  originalTitle: MIT 6.042J Mathematics for Computer Science
+  language: Inglês (com legendas PT-BR)
+  estimatedHours: 55
+  prerequisites:
+    - Ensino Médio em Matemática
+  optional: false
+---
+
+import CourseMeta from '../../../../components/CourseMeta.astro';
+import StudyChecklist from '../../../../components/StudyChecklist.astro';
+
+<CourseMeta />
+
+## 1. Por que isso importa na vida real?
+
+Diferente da matemática contínua usada em física clássica, computadores operam sobre estados discretos: bits, tabelas, permissões, grafos de dependências, chaves criptográficas e consultas SQL. A Matemática Discreta é a linguagem formal por trás de todas essas estruturas.
+
+Dominar lógica proposicional e técnicas de prova ajuda a evitar bugs sutis em condições booleanas complexas, provar que um algoritmo recursivo realmente termina com a resposta correta (por indução) e modelar relacionamentos em bancos de dados, redes sociais e sistemas de permissões usando teoria de conjuntos e grafos.
+
+## 2. Fonte Oficial Gratuita
+
+- <span class="bandeira-lang-tag">EN</span> [MIT OCW 6.042J: Mathematics for Computer Science](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/): aulas completas em vídeo, listas de problemas e provas resolvidas do MIT.
+- <span class="bandeira-lang-tag">EN</span> [Livro gratuito: Mathematics for Computer Science (Lehman, Leighton e Meyer)](https://courses.csail.mit.edu/6.042/spring18/mcs.pdf): texto completo oficial do curso em PDF, com exemplos detalhados e exercícios graduados.
+
+### Alternativas Gratuitas em Português (Brasil)
+
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> [UNIVESP: Lógica e Matemática Discreta (Profa. Deborah M. Raphael)](https://www.youtube.com/playlist?list=PLxI8Can9yAHf6oB0nf8FwLhqSOcBLqOxH): playlist universitária completa em português cobrindo lógica, demonstrações, conjuntos, relações e combinatória.
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> [IME-USP: Notas sobre Indução Matemática (Prof. Paulo Feofiloff)](https://www.ime.usp.br/~pf/algoritmos/aulas/inducao.html): material direto e conciso conectando indução matemática à corretude de algoritmos.
+
+## 3. Glossário Essencial EN → PT-BR
+
+| Termo em Inglês | Equivalente em PT-BR | Contexto de Uso |
+| --- | --- | --- |
+| Proposition | Proposição | Afirmação declarativa que pode ser classificada como verdadeira ou falsa, sem ambiguidade. |
+| Contrapositive | Contrapositiva | Equivalência lógica de "Se P então Q" escrita como "Se não Q então não P", muito usada em demonstrações. |
+| Proof by Contradiction | Prova por contradição (redução ao absurdo) | Assumir que a afirmação é falsa e derivar uma contradição lógica para provar que ela precisa ser verdadeira. |
+| Mathematical Induction | Indução matemática | Técnica de prova em duas etapas (caso base e passo indutivo) para validar propriedades em todos os naturais. |
+| Bijection | Bijeção | Função que associa cada elemento de um conjunto a exatamente um elemento de outro, garantindo mesma cardinalidade. |
+| Invariant | Invariante | Propriedade que permanece verdadeira antes e depois de cada transição de estado ou iteração de um algoritmo. |
+| Directed Acyclic Graph (DAG) | Grafo Acíclico Direcionado | Grafo com arestas orientadas e sem ciclos, usado para modelar dependências de tarefas e builds. |
+
+## 4. Roteiro de Estudo Acompanhado
+
+<StudyChecklist
+  courseId="curriculo/semestre-1/matematica-discreta"
+  items={[
+    {
+      id: 'md-provas-logica',
+      label: 'Módulo 1: Proposições, quantificadores e técnicas de prova',
+      note: 'Escreva provas completas por implicação direta, contrapositiva e contradição usando papel e caneta.',
+    },
+    {
+      id: 'md-inducao-invariantes',
+      label: 'Módulo 2: Indução simples, indução forte e invariantes de estado',
+      note: 'Conecte invariantes de máquina de estados à verificação de laços e algoritmos iterativos.',
+    },
+    {
+      id: 'md-conjuntos-relacoes',
+      label: 'Módulo 3: Conjuntos, funções, relações de equivalência e ordens parciais',
+      note: 'Entenda ordenação topológica como aplicação direta de ordens parciais em grafos sem ciclos.',
+    },
+    {
+      id: 'md-grafos-arvores',
+      label: 'Módulo 4: Teoria dos grafos, conectividade, coloração e árvores',
+      note: 'Resolva exercícios de árvores geradoras, emparelhamento e detecção de ciclos.',
+    },
+    {
+      id: 'md-contagem-probabilidade',
+      label: 'Módulo 5: Combinatória, princípio da casa dos pombos e probabilidade discreta',
+      note: 'Pratique contagem com permutações, combinações e probabilidade condicional (Teorema de Bayes).',
+    },
+    {
+      id: 'md-desafio-final',
+      label: 'Concluir o Desafio Prático de Validação com provas escritas e código',
+      note: 'Verifique tanto a consistência formal das provas quanto a execução correta do verificador em código.',
+    },
+  ]}
+/>
+
+## 5. Desafio Prático de Validação
+
+Combine formalismo matemático e programação em um repositório com duas entregas integradas:
+
+1. **Caderno de Provas em Markdown (`provas.md`):** redija do zero, sem pular passos, quatro demonstrações formais:
+   - Uma prova por contradição (por exemplo, a irracionalidade de `sqrt(2)` ou a infinitude dos números primos).
+   - Uma prova por indução matemática (por exemplo, a soma dos `n` primeiros inteiros ou a soma de potências de 2).
+   - A prova de uma invariante de laço para um algoritmo de busca binária ou cálculo de potência rápida.
+   - Uma aplicação do Princípio da Casa dos Pombos em um cenário de colisões de hash.
+2. **Verificador de Relações e DAG em Código (`discrete_lab.py`):** implemente um script que recebe um conjunto finito e uma lista de pares ordenados `(a, b)` e verifica automaticamente:
+   - Se a relação é reflexiva, simétrica, antissimétrica e transitiva.
+   - Se o grafo direcionado formado pelos pares é um DAG (sem ciclos) e, em caso afirmativo, imprime uma ordenação topológica válida.
+   - Um gerador de tabela-verdade para expressões booleanas com `AND`, `OR`, `NOT` e implicação (`->`), validando tautologias e contradições com testes automatizados.

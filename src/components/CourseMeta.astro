@@ -1,0 +1,152 @@
+---
+import { isEnglishCourse, type CourseFrontmatter } from '../lib/course';
+
+interface Props {
+  course?: CourseFrontmatter;
+}
+
+const course = Astro.props.course ?? Astro.locals.starlightRoute?.entry?.data?.course;
+const trackLabel =
+  course?.track === 'introducao' ? 'Trilha de Introdução' : 'Currículo de Computação';
+const showEnglishTag = course ? isEnglishCourse(course.language) : false;
+---
+
+{
+  course && (
+    <section class="bandeira-card course-meta not-content" aria-label="Metadados da disciplina">
+      <div class="course-meta__header">
+        <span class="bandeira-badge">{trackLabel}</span>
+        <span class="course-meta__stage">{course.stageOrSemester}</span>
+        {showEnglishTag && (
+          <span class="bandeira-lang-tag" title="Conteúdo original em inglês">
+            EN
+          </span>
+        )}
+        {course.optional && <span class="course-meta__optional">Opcional</span>}
+      </div>
+
+      <dl class="course-meta__grid">
+        <div class="course-meta__item">
+          <dt>Universidade / Fonte</dt>
+          <dd>{course.university}</dd>
+        </div>
+
+        <div class="course-meta__item">
+          <dt>Título Original</dt>
+          <dd>{course.originalTitle}</dd>
+        </div>
+
+        <div class="course-meta__item">
+          <dt>Carga Horária Estimada</dt>
+          <dd>{course.estimatedHours} horas</dd>
+        </div>
+
+        <div class="course-meta__item">
+          <dt>Idioma Original</dt>
+          <dd>{course.language}</dd>
+        </div>
+
+        <div class="course-meta__item course-meta__item--full">
+          <dt>Stack &amp; Ferramentas</dt>
+          <dd class="course-meta__chips">
+            {course.stack.map((tech) => (
+              <span class="course-meta__chip">{tech}</span>
+            ))}
+          </dd>
+        </div>
+
+        <div class="course-meta__item course-meta__item--full">
+          <dt>Pré-requisitos</dt>
+          <dd>
+            {course.prerequisites.length > 0
+              ? course.prerequisites.join(', ')
+              : 'Nenhum (ponto de partida)'}
+          </dd>
+        </div>
+      </dl>
+    </section>
+  )
+}
+
+<style>
+  .course-meta__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .course-meta__stage {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--sl-color-gray-2);
+  }
+
+  .course-meta__optional {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.12rem 0.5rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: var(--bandeira-surface-elevated);
+    color: var(--sl-color-gray-2);
+    border: 1px solid var(--bandeira-border);
+  }
+
+  .course-meta__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem 1.25rem;
+    margin: 0;
+  }
+
+  .course-meta__item {
+    margin: 0;
+  }
+
+  .course-meta__item--full {
+    grid-column: 1 / -1;
+  }
+
+  .course-meta__item dt {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--sl-color-gray-3);
+    margin: 0 0 0.25rem;
+  }
+
+  .course-meta__item dd {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--sl-color-white);
+    line-height: 1.45;
+  }
+
+  .course-meta__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .course-meta__chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.15rem 0.55rem;
+    border-radius: 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    background: var(--bandeira-surface-elevated);
+    border: 1px solid var(--bandeira-border);
+    color: var(--sl-color-gray-1);
+  }
+
+  @media (max-width: 640px) {
+    .course-meta__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

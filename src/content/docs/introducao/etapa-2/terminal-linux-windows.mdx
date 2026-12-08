@@ -1,0 +1,101 @@
+---
+title: Terminal Linux e Windows
+description: Domine a linha de comando no Bash e no PowerShell para navegar em diretórios, manipular arquivos, encadear comandos, gerenciar permissões e acessar servidores via SSH.
+course:
+  track: introducao
+  stageOrSemester: Etapa 2
+  stack:
+    - Bash
+    - PowerShell
+    - Linux CLI
+    - SSH
+    - Permissões
+  university: MIT CSAIL / Linux Journey
+  originalTitle: The Missing Semester of Your CS Education (Shell & Tools)
+  language: Inglês (com legendas PT-BR)
+  estimatedHours: 16
+  prerequisites:
+    - Pensamento Computacional
+  optional: false
+---
+
+import CourseMeta from '../../../../components/CourseMeta.astro';
+import StudyChecklist from '../../../../components/StudyChecklist.astro';
+
+<CourseMeta />
+
+## 1. Por que isso importa na vida real?
+
+Interfaces gráficas são convenientes para tarefas esporádicas, mas o trabalho diário em engenharia de software acontece no terminal. Compiladores, gerenciadores de pacotes, containers, bancos de dados, pipelines de CI e servidores em nuvem são operados via linha de comando porque texto pode ser automatizado, repetido e versionado.
+
+Aprender a usar o shell com segurança elimina o medo da tela preta. Você passa a inspecionar logs gigantes em segundos, automatizar tarefas repetitivas com scripts curtos, diagnosticar processos travados e navegar entre ambientes Linux, WSL e Windows PowerShell sem depender de menus visuais.
+
+## 2. Fonte Oficial Gratuita
+
+- <span class="bandeira-lang-tag">EN</span> [MIT CSAIL: The Missing Semester of Your CS Education](https://missing.csail.mit.edu/): Aulas práticas do MIT dedicadas especificamente ao shell, ferramentas de linha de comando, manipulação de dados e SSH.
+- <span class="bandeira-lang-tag">EN</span> [Linux Journey](https://linuxjourney.com/): Guia interativo organizado em módulos curtos sobre sistema de arquivos, permissões, processos e fluxo de texto no Linux.
+
+### Alternativas Gratuitas em Português (Brasil)
+
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> [Curso em Vídeo: Curso de Linux](https://www.youtube.com/playlist?list=PLHz_AreHm4dlIXleu20uwPWFOSswqLYbV): Playlist gratuita em português apresentando a estrutura de diretórios, comandos essenciais e administração básica no Linux.
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> [Guia Foca Linux](https://guiafoca.org/): Referência brasileira clássica e gratuita sobre comandos, permissões, redirecionamento e administração de sistemas GNU/Linux.
+
+## 3. Glossário Essencial EN → PT-BR
+
+| Termo em Inglês | Significado em PT-BR | Contexto prático |
+| --- | --- | --- |
+| Shell | Interpretador de comandos | Programa (como Bash, Zsh ou PowerShell) que lê seus comandos e aciona o sistema operacional. |
+| Working Directory | Diretório de trabalho atual | Pasta em que o terminal está posicionado no momento (`pwd` ou `Get-Location`). |
+| Path (Absolute / Relative) | Caminho absoluto ou relativo | Endereço de um arquivo a partir da raiz (`/home/user`) ou a partir da pasta atual (`./src`). |
+| Standard Streams (`stdin`, `stdout`, `stderr`) | Fluxos padrão de entrada, saída e erro | Canais pelos quais programas recebem dados, imprimem resultados e reportam falhas. |
+| Pipe (`|`) | Encadeamento de saída em entrada | Conecta o `stdout` de um comando diretamente ao `stdin` do comando seguinte. |
+| Environment Variable | Variável de ambiente | Par de chave e valor herdado por processos, como `PATH`, usado pelo shell para localizar executáveis. |
+| SSH (Secure Shell) | Protocolo de acesso remoto criptografado | Ferramenta padrão para abrir um terminal seguro em outra máquina ou autenticar no GitHub com chaves. |
+
+## 4. Roteiro de Estudo Acompanhado
+
+Se você usa Windows, instale o WSL (Ubuntu) para praticar Bash ao lado do PowerShell. Execute cada comando no seu próprio terminal em vez de apenas ler os exemplos.
+
+<StudyChecklist
+  courseId="introducao/etapa-2/terminal-linux-windows"
+  items={[
+    {
+      id: 'navegacao-e-arquivos',
+      label: 'Navegar e manipular arquivos e diretórios sem usar interface gráfica',
+      note: 'Pratique pwd, ls, cd, mkdir, cp, mv, rm e seus equivalentes no PowerShell (Get-ChildItem, Set-Location, New-Item).',
+    },
+    {
+      id: 'fluxos-redirecionamento-pipes',
+      label: 'Usar redirecionamento (>, >>, 2>) e pipes (|) com filtros de texto',
+      note: 'Combine cat, head, tail, grep, sort, uniq e wc para extrair informações de arquivos de texto.',
+    },
+    {
+      id: 'permissoes-e-processos',
+      label: 'Entender permissões Unix (chmod, chown) e gerenciar processos (ps, top, kill)',
+      note: 'Complete os módulos Permissions e Processes no Linux Journey e teste scripts com permissão +x.',
+    },
+    {
+      id: 'variaveis-ambiente-path',
+      label: 'Configurar variáveis de ambiente, PATH e aliases no shell',
+      note: 'Inspecione echo $PATH (ou $env:PATH no PowerShell) e entenda como o sistema encontra compiladores e ferramentas.',
+    },
+    {
+      id: 'scripts-e-ssh',
+      label: 'Escrever um script simples de automação e gerar um par de chaves SSH',
+      note: 'Assista às aulas 1, 2 e 4 do MIT Missing Semester e gere uma chave Ed25519 com ssh-keygen.',
+    },
+  ]}
+/>
+
+## 5. Desafio Prático de Validação
+
+Construa um **Script de Organização e Análise de Logs** diretamente pelo terminal (em Bash no Linux/WSL ou em PowerShell no Windows):
+
+1. **Preparação via CLI:** Crie uma pasta `lab-terminal` contendo um arquivo `acessos.log` com pelo menos 20 linhas simulando requisições (misturando códigos `200`, `404` e `500` e diferentes caminhos como `/api/users`, `/login`, `/health`).
+2. **Pipeline de análise em uma linha:** Escreva um comando encadeado com pipes que:
+   - Filtre apenas as linhas com erro (`404` ou `500`);
+   - Conte quantas vezes cada rota com erro apareceu;
+   - Ordene o resultado do maior para o menor e salve em `relatorio-erros.txt`.
+3. **Automação com script executável:** Coloque esse fluxo em um script (`analisar-logs.sh` com permissão `chmod +x` ou `analisar-logs.ps1`) que receba o nome do arquivo de log como argumento e valide se o arquivo existe antes de processar.
+
+**Critério de conclusão:** Executar o script no terminal gera `relatorio-erros.txt` corretamente para qualquer arquivo de log informado como parâmetro, e retorna mensagem clara com código de saída diferente de zero quando o arquivo não existe.

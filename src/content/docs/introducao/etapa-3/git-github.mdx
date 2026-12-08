@@ -1,0 +1,98 @@
+---
+title: Git e GitHub
+description: Aprenda controle de versão distribuído na prática com commits atômicos, branches, merge, rebase, resolução de conflitos e fluxo de Pull Requests no GitHub.
+course:
+  track: introducao
+  stageOrSemester: Etapa 3
+  stack:
+    - Git
+    - GitHub
+    - Branches
+    - Merge & Rebase
+    - Pull Requests
+  university: Pro Git / MIT Missing Semester
+  originalTitle: Pro Git Book (2nd Edition) & Version Control
+  language: Inglês (com versão PT-BR oficial)
+  estimatedHours: 12
+  prerequisites:
+    - Terminal Linux e Windows
+  optional: false
+---
+
+import CourseMeta from '../../../../components/CourseMeta.astro';
+import StudyChecklist from '../../../../components/StudyChecklist.astro';
+
+<CourseMeta />
+
+## 1. Por que isso importa na vida real?
+
+Trabalhar em software sem controle de versão é como editar um livro inteiro sem histórico de revisões: uma alteração errada pode destruir dias de trabalho e impedir que duas pessoas colaborem no mesmo arquivo. O Git resolve esse problema mantendo um grafo completo de snapshots do projeto, permitindo experimentar ideias em paralelo e reverter falhas com precisão cirúrgica.
+
+Entender o modelo interno do Git (área de staging, commits como snapshots e branches como ponteiros leves) transforma o modo como você desenvolve. Em vez de decorar comandos soltos e temer conflitos de merge, você passa a usar o histórico como ferramenta de depuração (`git diff`, `git log`, `git bisect`) e a colaborar com segurança via Pull Requests.
+
+## 2. Fonte Oficial Gratuita
+
+- <span class="bandeira-lang-tag">EN</span> [Pro Git Book (2nd Edition)](https://git-scm.com/book/en/v2): Livro oficial e gratuito do projeto Git, cobrindo desde o fluxo básico até branching, rebase e funcionamento interno.
+- <span class="bandeira-lang-tag">EN</span> [Learn Git Branching](https://learngitbranching.js.org/): Simulador visual interativo no navegador para treinar branches, merge, rebase, cherry-pick e repositórios remotos.
+
+### Alternativas Gratuitas em Português (Brasil)
+
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> [Curso em Vídeo: Git e GitHub](https://www.youtube.com/playlist?list=PLHz_AreHm4dm7ZULPAmadvNhH6vk9oNZA): Playlist em português cobrindo criação de repositórios, commits, branches, issues e colaboração no GitHub.
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> [Pro Git em Português (Tradução Oficial)](https://git-scm.com/book/pt-br/v2): Versão oficial traduzida para português brasileiro dos capítulos principais do livro Pro Git.
+
+## 3. Glossário Essencial EN → PT-BR
+
+| Termo em Inglês | Significado em PT-BR | Contexto prático |
+| --- | --- | --- |
+| Repository (Repo) | Repositório | Diretório do projeto junto com a pasta oculta `.git` que guarda todo o histórico de versões. |
+| Staging Area (Index) | Área de preparação | Espaço intermediário onde você seleciona exatamente quais mudanças entrarão no próximo commit (`git add`). |
+| Commit | Registro imutável de estado | Snapshot do projeto identificado por um hash SHA-1, acompanhado de autor, data e mensagem. |
+| Branch | Ramificação | Ponteiro móvel para um commit específico, permitindo desenvolver recursos sem alterar `main`. |
+| Merge Conflict | Conflito de mesclagem | Situação em que duas branches editaram as mesmas linhas de um arquivo e o Git pede decisão humana. |
+| Rebase | Reaplicação de histórico | Move uma sequência de commits para cima de outra base, mantendo um histórico mais linear. |
+| Pull Request (PR) | Solicitação de integração | Proposta no GitHub para revisar, discutir e integrar commits de uma branch em outra. |
+
+## 4. Roteiro de Estudo Acompanhado
+
+Evite depender apenas de botões na interface gráfica no início. Executar os comandos no terminal deixa claro o que muda no diretório de trabalho, no staging e no repositório local.
+
+<StudyChecklist
+  courseId="introducao/etapa-3/git-github"
+  items={[
+    {
+      id: 'ciclo-basico-commits',
+      label: 'Dominar init, status, diff, add, commit e log',
+      note: 'Leia os capítulos 1 e 2 do Pro Git e pratique fazer commits pequenos e descritivos.',
+    },
+    {
+      id: 'branches-e-merge',
+      label: 'Criar branches, alternar com switch e realizar merges fast-forward e three-way',
+      note: 'Complete a primeira trilha do Learn Git Branching (Main: Introduction Sequence).',
+    },
+    {
+      id: 'conflitos-e-correcoes',
+      label: 'Provocar e resolver conflitos de merge e desfazer alterações com restore e revert',
+      note: 'Entenda a diferença entre git restore, git revert (seguro em histórico compartilhado) e git reset.',
+    },
+    {
+      id: 'remotos-e-ssh',
+      label: 'Conectar repositório local ao GitHub via SSH e usar fetch, pull e push',
+      note: 'Configure sua chave SSH no GitHub e observe a diferença entre git fetch e git pull.',
+    },
+    {
+      id: 'pull-request-e-rebase',
+      label: 'Abrir um Pull Request limpo com revisão de diff e histórico organizado',
+      note: 'Pratique atualizar uma branch de feature com git rebase main antes de abrir o PR.',
+    },
+  ]}
+/>
+
+## 5. Desafio Prático de Validação
+
+Execute um **Simulado Completo de Fluxo Colaborativo com Conflito Real** em um repositório público no GitHub:
+
+1. **Inicialização e `.gitignore`:** Crie um repositório local, adicione um arquivo `README.md`, um `.gitignore` funcional e faça o primeiro commit em `main`. Envie para o GitHub via SSH.
+2. **Duas branches concorrentes:** Crie `feature/cabecalho` e `feature/rodape` a partir do mesmo commit de `main`. Em ambas, edite propositalmente a mesma linha de `README.md` além das alterações próprias de cada branch.
+3. **Integração e resolução de conflito:** Faça merge de `feature/cabecalho` em `main` via Pull Request no GitHub. Em seguida, atualize `main` localmente, faça merge ou rebase de `main` em `feature/rodape`, resolva o conflito preservando ambas as informações, valide com `git diff` e conclua o segundo Pull Request.
+
+**Critério de conclusão:** O histórico (`git log --oneline --graph --all`) mostra commits claros, zero marcadores de conflito (`<<<<<<<`) permanecem nos arquivos e ambos os Pull Requests foram integrados com sucesso em `main`.

@@ -1,0 +1,100 @@
+---
+title: Redes de Computadores
+description: Guia de acompanhamento em redes de computadores, cobrindo arquitetura em camadas, DNS, HTTP/TLS, sockets, controle de congestionamento TCP, roteamento IP e análise de pacotes.
+course:
+  track: curriculo
+  stageOrSemester: Semestre 3
+  stack:
+    - TCP/IP
+    - HTTP/TLS
+    - DNS
+    - Sockets
+    - Roteamento
+    - Controle de Congestionamento
+  university: Stanford / UMass / UNIVESP
+  originalTitle: "Stanford CS144 Introduction to Computer Networking"
+  language: Inglês (com legendas PT-BR)
+  estimatedHours: 60
+  prerequisites:
+    - Arquitetura de Computadores e SO
+  optional: false
+---
+
+import CourseMeta from '../../../../components/CourseMeta.astro';
+import StudyChecklist from '../../../../components/StudyChecklist.astro';
+
+<CourseMeta />
+
+## 1. Por que isso importa na vida real?
+
+Sempre que um navegador carrega uma página, um microsserviço consulta outro via HTTP ou um aplicativo perde conexão no 4G, dezenas de protocolos colaboram silenciosamente para entregar bytes entre máquinas separadas por milhares de quilômetros. Quando surgem problemas de produção como timeouts intermitentes, esgotamento de conexões em `TIME_WAIT`, erros de certificado TLS ou quedas de throughput em links instáveis, quem entende a pilha de redes diagnostica a causa em minutos.
+
+Estudar redes de computadores de ponta a ponta (da camada de aplicação até enlaces físicos e roteamento) esclarece como o TCP constrói confiabilidade sobre um protocolo IP não confiável, como o controle de congestionamento evita o colapso da Internet e como ferramentas como `dig`, `curl -v`, `ss` e `Wireshark` expõem exatamente o que trafega na rede.
+
+## 2. Fonte Oficial Gratuita
+
+- <span class="bandeira-lang-tag">EN</span> **[Stanford CS144: Introduction to Computer Networking](https://cs144.github.io/)**: curso oficial da Stanford University com aulas, notas de estudo e laboratórios práticos onde estudantes implementam componentes reais da pilha TCP/IP.
+- <span class="bandeira-lang-tag">EN</span> **[Kurose & Ross: Computer Networking Lectures](https://gaia.cs.umass.edu/kurose_ross/online_lectures.htm)**: videoaulas oficiais e materiais abertos dos autores do livro-texto clássico *Computer Networking: A Top-Down Approach*.
+
+### Alternativas Gratuitas em Português (Brasil)
+
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> **[UNIVESP: Redes de Computadores](https://www.youtube.com/playlist?list=PLxI8Can9yAHc-_dZ6nsfoon08i2-4OvEk)**: playlist completa de graduação cobrindo camadas de aplicação, transporte, rede, enlace e segurança em redes.
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> **[NIC.br / CGI.br: Publicações Técnicas sobre Internet e IPv6](https://www.nic.br/publicacoes/)**: manuais, guias e materiais abertos em português sobre infraestrutura da Internet no Brasil, DNS, BGP e IPv6.
+
+## 3. Glossário Essencial EN → PT-BR
+
+| Termo em Inglês | Equivalente / Explicação em PT-BR |
+| --- | --- |
+| **Three-Way Handshake** | Aperto de mão em três vias: sequência `SYN`, `SYN-ACK` e `ACK` usada pelo TCP para estabelecer uma conexão e sincronizar números de sequência. |
+| **RTT (Round-Trip Time)** | Tempo de ida e volta: intervalo medido entre o envio de um pacote e o recebimento da confirmação (ACK) correspondente. |
+| **Congestion Control** | Controle de congestionamento: conjunto de mecanismos do TCP (Slow Start, AIMD, Fast Recovery) que ajusta a taxa de envio para evitar sobrecarga nos roteadores da rede. |
+| **NAT (Network Address Translation)** | Tradução de endereços de rede: técnica usada por roteadores domésticos e corporativos para mapear múltiplos IPs privados para um ou poucos IPs públicos. |
+| **DNS Resolution** | Resolução de nomes: processo hierárquico que traduz um domínio legível (como `example.org`) em endereços IPv4 (`A`) ou IPv6 (`AAAA`). |
+| **TLS Handshake** | Negociação TLS: etapa inicial sobre TCP (ou QUIC) que autentica o servidor via certificados X.509 e estabelece chaves simétricas para criptografar o tráfego. |
+| **BGP (Border Gateway Protocol)** | Protocolo de roteamento externo usado entre Sistemas Autônomos (provedores, universidades e datacenters) para anunciar rotas globais na Internet. |
+
+## 4. Roteiro de Estudo Acompanhado
+
+Combine cada tópico teórico com capturas reais de tráfego usando `Wireshark` ou `tcpdump` e testes locais com `curl -v`, `dig` e sockets programados por você.
+
+<StudyChecklist
+  courseId="curriculo/semestre-3/redes-de-computadores"
+  items={[
+    {
+      id: 'camada-aplicacao-dns-http',
+      label: 'Camada de aplicação: HTTP/1.1, HTTP/2, DNS e sockets',
+      note: 'Inspecione cabeçalhos HTTP, conexões persistentes (keep-alive) e consultas DNS recursivas e autoritativas com dig.',
+    },
+    {
+      id: 'transporte-tcp-udp',
+      label: 'Camada de transporte: UDP, TCP, entrega confiável e controle de fluxo',
+      note: 'Acompanhe números de sequência, ACKs cumulativos, janela deslizante (rwnd) e estados de conexão TCP.',
+    },
+    {
+      id: 'controle-congestionamento',
+      label: 'Controle de congestionamento (Slow Start, AIMD, CUBIC e BBR)',
+      note: 'Entenda como a janela de congestionamento (cwnd) reage a perda de pacotes e aumento de latência.',
+    },
+    {
+      id: 'camada-rede-ip-roteamento',
+      label: 'Camada de rede: IPv4/IPv6, CIDR, NAT e algoritmos de roteamento',
+      note: 'Pratique cálculo de sub-redes (CIDR) e diferencie roteamento intra-domínio (OSPF) de inter-domínio (BGP).',
+    },
+    {
+      id: 'enlace-e-seguranca-tls',
+      label: 'Camada de enlace (Ethernet, ARP) e segurança de transporte (TLS)',
+      note: 'Observe a resolução ARP em rede local e o estabelecimento de uma sessão HTTPS com cadeia de certificados.',
+    },
+  ]}
+/>
+
+## 5. Desafio Prático de Validação
+
+Implemente um **servidor HTTP/1.1 mínimo a partir de sockets TCP puros** (sem frameworks web, utilizando apenas a API de sockets de C, Rust, Go ou Python) e produza uma análise de pacotes capturados.
+
+### Requisitos mínimos de validação
+
+1. **Parsing de requisições HTTP/1.1:** aceite conexões TCP concorrentes, interprete linha de requisição (`GET /caminho HTTP/1.1`), cabeçalhos principais (`Host`, `Connection`) e retorne respostas válidas com `Status-Line`, `Content-Type` e `Content-Length`.
+2. **Servir arquivos estáticos e erros:** sirva arquivos de um diretório local com proteção contra path traversal (`..`), retornando `200 OK`, `404 Not Found` e `405 Method Not Allowed` corretamente.
+3. **Suporte a conexões persistentes (`keep-alive`):** permita que um mesmo cliente envie múltiplas requisições sequenciais sobre a mesma conexão TCP.
+4. **Prova em captura de rede:** capture o tráfego de uma requisição feita com `curl -v` usando `tcpdump` ou `Wireshark` e documente em um relatório curto os pacotes do Three-Way Handshake, o envio do HTTP GET/200 e o encerramento da conexão (`FIN`/`ACK`).

@@ -1,0 +1,354 @@
+---
+import { getCollection } from 'astro:content';
+import type { CourseCatalogEntry } from '../lib/progress';
+
+const docs = await getCollection('docs');
+
+const catalog: CourseCatalogEntry[] = docs
+  .filter((entry) => entry.data.course !== undefined)
+  .map((entry) => {
+    const course = entry.data.course!;
+    return {
+      courseId: entry.id,
+      title: entry.data.title,
+      track: course.track,
+      stageOrSemester: course.stageOrSemester,
+      optional: course.optional,
+    };
+  });
+
+const serializedCatalog = JSON.stringify(catalog);
+---
+
+<section
+  class="bandeira-card global-progress not-content"
+  data-global-progress
+  data-catalog={serializedCatalog}
+  aria-label="Progresso Global de Estudos"
+>
+  <div class="global-progress__header">
+    <div>
+      <h2 class="global-progress__title">Seu Progresso Local</h2>
+      <p class="global-progress__subtitle">
+        Salvo automaticamente no seu navegador. Exporte em JSON para manter backup ou trocar de
+        dispositivo.
+      </p>
+    </div>
+
+    <div class="global-progress__actions">
+      <button type="button" class="bandeira-btn bandeira-btn-primary" data-export-progress>
+        Exportar Progresso (JSON)
+      </button>
+      <label class="bandeira-btn global-progress__import-label">
+        Importar Progresso (JSON)
+        <input
+          type="file"
+          accept="application/json,.json"
+          class="global-progress__file-input"
+          data-import-progress
+        />
+      </label>
+    </div>
+  </div>
+
+  <p class="global-progress__feedback" role="status" aria-live="polite" data-progress-feedback></p>
+
+  <div class="global-progress__tracks">
+    <article class="global-progress__track-card" data-track-card="introducao">
+      <div class="global-progress__track-top">
+        <h3 class="global-progress__track-title">Trilha de Introdução</h3>
+        <span class="global-progress__track-percentage" data-track-percentage="introducao">0%</span>
+      </div>
+      <div
+        class="bandeira-progress-track"
+        role="progressbar"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+        aria-label="Progresso na Trilha de Introdução"
+        data-track-bar="introducao"
+      >
+        <div class="bandeira-progress-fill" style="width: 0%" data-track-fill="introducao"></div>
+      </div>
+      <p class="global-progress__track-meta" data-track-meta="introducao">
+        0 de 0 guias obrigatórios concluídos
+      </p>
+    </article>
+
+    <article class="global-progress__track-card" data-track-card="curriculo">
+      <div class="global-progress__track-top">
+        <h3 class="global-progress__track-title">Currículo de Computação</h3>
+        <span class="global-progress__track-percentage" data-track-percentage="curriculo">0%</span>
+      </div>
+      <div
+        class="bandeira-progress-track"
+        role="progressbar"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+        aria-label="Progresso no Currículo de Computação"
+        data-track-bar="curriculo"
+      >
+        <div class="bandeira-progress-fill" style="width: 0%" data-track-fill="curriculo"></div>
+      </div>
+      <p class="global-progress__track-meta" data-track-meta="curriculo">
+        0 de 0 guias obrigatórios concluídos
+      </p>
+    </article>
+  </div>
+</section>
+
+<script>
+  import {
+    applyImportedProgress,
+    parseProgressImport,
+    readAllProgress,
+    serializeProgressExport,
+    summarizeTrackProgress,
+    type CourseCatalogEntry,
+    type CourseTrack,
+  } from '../lib/progress';
+
+  const TRACKS: CourseTrack[] = ['introducao', 'curriculo'];
+
+  function parseCatalog(rawCatalog: string | undefined): CourseCatalogEntry[] {
+    if (!rawCatalog) {
+      return [];
+    }
+    try {
+      const parsed: unknown = JSON.parse(rawCatalog);
+      return Array.isArray(parsed) ? (parsed as CourseCatalogEntry[]) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function setFeedback(
+    container: HTMLElement,
+    message: string,
+    state: 'success' | 'error' | '',
+  ): void {
+    const feedbackEl = container.querySelector<HTMLElement>('[data-progress-feedback]');
+    if (!feedbackEl) {
+      return;
+    }
+    feedbackEl.textContent = message;
+    if (state) {
+      feedbackEl.dataset.state = state;
+    } else {
+      delete feedbackEl.dataset.state;
+    }
+  }
+
+  function renderGlobalProgress(container: HTMLElement, catalog: CourseCatalogEntry[]): void {
+    const progressByCourse = readAllProgress(window.localStorage);
+
+    for (const track of TRACKS) {
+      const summary = summarizeTrackProgress(catalog, progressByCourse, track);
+      const percentageEl = container.querySelector<HTMLElement>(
+        `[data-track-percentage="${track}"]`,
+      );
+      const barEl = container.querySelector<HTMLElement>(`[data-track-bar="${track}"]`);
+      const fillEl = container.querySelector<HTMLElement>(`[data-track-fill="${track}"]`);
+      const metaEl = container.querySelector<HTMLElement>(`[data-track-meta="${track}"]`);
+
+      if (percentageEl) {
+        percentageEl.textContent = `${summary.percentage}%`;
+      }
+      if (barEl) {
+        barEl.setAttribute('aria-valuenow', String(summary.percentage));
+      }
+      if (fillEl) {
+        fillEl.style.width = `${summary.percentage}%`;
+      }
+      if (metaEl) {
+        metaEl.textContent = `${summary.completedCourses} de ${summary.totalCourses} guias obrigatórios concluídos (${summary.startedCourses} iniciados)`;
+      }
+    }
+  }
+
+  function triggerJsonDownload(jsonContent: string): void {
+    const blob = new Blob([jsonContent], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `bandeira-progresso-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  }
+
+  function initGlobalProgress(): void {
+    const containers = document.querySelectorAll<HTMLElement>('[data-global-progress]');
+
+    for (const container of containers) {
+      const catalog = parseCatalog(container.dataset.catalog);
+      renderGlobalProgress(container, catalog);
+
+      if (container.dataset.initialized === 'true') {
+        continue;
+      }
+      container.dataset.initialized = 'true';
+
+      const exportBtn = container.querySelector<HTMLButtonElement>('[data-export-progress]');
+      const importInput = container.querySelector<HTMLInputElement>('[data-import-progress]');
+
+      exportBtn?.addEventListener('click', () => {
+        const progress = readAllProgress(window.localStorage);
+        const serialized = serializeProgressExport(progress);
+        triggerJsonDownload(serialized);
+        setFeedback(container, 'Progresso exportado em JSON com sucesso.', 'success');
+      });
+
+      importInput?.addEventListener('change', async () => {
+        const file = importInput.files?.[0];
+        if (!file) {
+          return;
+        }
+
+        try {
+          const rawJson = await file.text();
+          const payload = parseProgressImport(rawJson);
+          const count = applyImportedProgress(window.localStorage, payload);
+          renderGlobalProgress(container, catalog);
+          setFeedback(
+            container,
+            `Progresso importado com sucesso (${count} guias restaurados).`,
+            'success',
+          );
+        } catch (error) {
+          const message =
+            error instanceof Error ? error.message : 'Falha ao importar o arquivo JSON.';
+          setFeedback(container, message, 'error');
+        } finally {
+          importInput.value = '';
+        }
+      });
+    }
+  }
+
+  initGlobalProgress();
+  document.addEventListener('astro:page-load', initGlobalProgress);
+</script>
+
+<style>
+  .global-progress__header {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .global-progress__title {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--sl-color-white);
+  }
+
+  .global-progress__subtitle {
+    margin: 0.35rem 0 0;
+    font-size: 0.9rem;
+    color: var(--sl-color-gray-3);
+    line-height: 1.45;
+  }
+
+  .global-progress__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .global-progress__actions > .bandeira-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .global-progress__import-label {
+    position: relative;
+  }
+
+  .global-progress__file-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .global-progress__feedback {
+    margin: 0 0 0.85rem;
+    min-height: 1.25rem;
+    font-size: 0.88rem;
+    font-weight: 500;
+  }
+
+  .global-progress__feedback:empty {
+    display: none;
+  }
+
+  .global-progress__feedback[data-state='success'] {
+    color: #86efac;
+  }
+
+  .global-progress__feedback[data-state='error'] {
+    color: #fca5a5;
+  }
+
+  .global-progress__tracks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+
+  .global-progress__track-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.7rem;
+    min-height: 7.25rem;
+    padding: 1rem;
+    border-radius: 0.6rem;
+    background: var(--bandeira-surface-elevated);
+    border: 1px solid var(--bandeira-border);
+  }
+
+  .global-progress__track-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .global-progress__track-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--sl-color-white);
+  }
+
+  .global-progress__track-percentage {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--sl-color-accent-high);
+  }
+
+  .global-progress__track-meta {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--sl-color-gray-3);
+    line-height: 1.4;
+  }
+
+  @media (max-width: 640px) {
+    .global-progress__actions,
+    .global-progress__tracks {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Bandeira Logo">
+  <rect width="64" height="64" rx="14" fill="#12161f" />
+  <path d="M10 48L44 14H54L20 48H10Z" fill="#f3f4f6" />
+  <path d="M16 54L50 20H54V28L24 54H16Z" fill="#d97736" />
+  <path d="M10 38L34 14H40L10 44V38Z" fill="#090b10" stroke="#f3f4f6" stroke-width="1.5" />
+</svg>

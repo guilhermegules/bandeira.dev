@@ -1,0 +1,101 @@
+---
+title: Arquitetura de Software
+description: Guia de acompanhamento em Português para decisões arquiteturais, limites de domínio, arquitetura hexagonal, eventos e ADRs em sistemas de produção.
+course:
+  track: curriculo
+  stageOrSemester: Semestre 4
+  stack:
+    - Clean Architecture
+    - Hexagonal
+    - DDD
+    - Event-Driven Architecture
+    - ADRs
+  university: UFMG / UNIVESP / Martin Fowler
+  originalTitle: Software Architecture Guide & Engenharia de Software Moderna
+  language: Inglês (com referências completas em PT-BR)
+  estimatedHours: 50
+  prerequisites:
+    - Bancos de Dados Internals
+    - Sistemas Distribuídos
+  optional: false
+---
+
+import CourseMeta from '../../../../components/CourseMeta.astro';
+import StudyChecklist from '../../../../components/StudyChecklist.astro';
+
+<CourseMeta />
+
+## 1. Por que isso importa na vida real?
+
+Escrever código que funciona hoje é apenas a primeira parte do trabalho em engenharia de software. O desafio real aparece quando o sistema precisa crescer com várias pessoas desenvolvendo em paralelo, regras de negócio que mudam a cada trimestre, integrações externas instáveis e requisitos de desempenho que não existiam na primeira versão. Sem fronteiras claras entre domínio, infraestrutura e transporte, cada mudança simples gera efeitos colaterais imprevisíveis e desacelera toda a equipe.
+
+Estudar Arquitetura de Software no Semestre 4 conecta tudo o que você aprendeu em bancos de dados, redes e sistemas distribuídos para tomar decisões estruturais conscientes. Em vez de aplicar padrões por moda, você aprende a avaliar trade-offs reais: quando um monólito modular resolve o problema com menos custo operacional do que microsserviços, como isolar regras de negócio de frameworks e drivers de banco de dados, como modelar contextos delimitados (Bounded Contexts) e como registrar o contexto de cada decisão técnica em Architecture Decision Records (ADRs).
+
+## 2. Fonte Oficial Gratuita
+
+- <span class="bandeira-lang-tag">EN</span> **[Martin Fowler: Software Architecture Guide](https://martinfowler.com/architecture/)**: coleção aberta de ensaios técnicos sobre limites de módulos, arquitetura em camadas, eventos, microsserviços, monólitos modulares e acoplamento.
+- <span class="bandeira-lang-tag">EN</span> **[The Twelve-Factor App](https://12factor.net/)**: especificação aberta com 12 princípios práticos para projetar aplicações portáteis, configuráveis por ambiente, sem estado compartilhado em memória e prontas para operação contínua.
+
+### Alternativas Gratuitas em Português (Brasil)
+
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> **[UFMG: Engenharia de Software Moderna (Prof. Marco Tulio Valente)](https://engsoftmoderna.info/)**: livro aberto completo em português cobrindo princípios de projeto, padrões arquiteturais, microsserviços, mensageria e evolução de software.
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> **[UNIVESP: Engenharia de Software (Playlist Oficial)](https://www.youtube.com/playlist?list=PLxI8Can9yAHfeoA_yMm9iKJVxQprljmL9)**: videoaulas universitárias gratuitas em português sobre modelagem, arquitetura, requisitos e manutenção de sistemas.
+
+## 3. Glossário Essencial EN → PT-BR
+
+| Termo em Inglês | Equivalente em Português | Contexto Prático |
+| --- | --- | --- |
+| Bounded Context | Contexto Delimitado | Fronteira explícita dentro da qual um modelo de domínio e sua terminologia têm significado consistente. |
+| Ports and Adapters (Hexagonal) | Portas e Adaptadores (Arquitetura Hexagonal) | Estilo arquitetural que isola a lógica de negócio atrás de interfaces (portas), delegando HTTP, banco e filas a adaptadores externos. |
+| Coupling & Cohesion | Acoplamento e Coesão | Mede o grau de dependência entre módulos diferentes (acoplamento) e o foco interno das responsabilidades de um mesmo módulo (coesão). |
+| Event-Driven Architecture | Arquitetura Orientada a Eventos | Coordenação assíncrona entre componentes por meio da publicação e consumo de eventos de domínio ou integração. |
+| Architecture Decision Record (ADR) | Registro de Decisão Arquitetural | Documento curto e versionado no repositório que registra o contexto, as alternativas avaliadas, a decisão tomada e suas consequências. |
+| Modular Monolith | Monólito Modular | Aplicação implantada em uma única unidade executável, mas estruturada internamente em módulos desacoplados com contratos claros. |
+| Idempotency | Idempotência | Propriedade que garante que reprocessar a mesma mensagem ou requisição múltiplas vezes produz o mesmo efeito final no estado do sistema. |
+
+## 4. Roteiro de Estudo Acompanhado
+
+<StudyChecklist
+  courseId="curriculo/semestre-4/arquitetura-de-software"
+  items={[
+    {
+      id: 'fundamentos-acoplamento-coesao',
+      label: 'Revisar coesão, acoplamento e decomposição modular',
+      note: 'Leia os capítulos iniciais do Software Architecture Guide e do Engenharia de Software Moderna (UFMG), identificando dependências cíclicas e fronteiras de módulo.',
+    },
+    {
+      id: 'hexagonal-clean-architecture',
+      label: 'Dominar Arquitetura Hexagonal (Ports & Adapters) e inversão de dependência',
+      note: 'Separe entidades e casos de uso de controladores HTTP e repositórios SQL, garantindo que o núcleo de domínio não importe frameworks externos.',
+    },
+    {
+      id: 'ddd-bounded-contexts',
+      label: 'Estudar Domain-Driven Design (DDD): linguagem ubíqua e Bounded Contexts',
+      note: 'Mapeie como dois contextos distintos (por exemplo, Faturamento e Estoque) modelam o mesmo conceito de produto com atributos diferentes.',
+    },
+    {
+      id: 'monolito-modular-vs-microsservicos',
+      label: 'Comparar Monólito Modular, Microsserviços e os 12 Fatores',
+      note: 'Analise custos de rede, consistência distribuída, deploy independente e configurações externalizadas segundo o The Twelve-Factor App.',
+    },
+    {
+      id: 'arquitetura-orientada-a-eventos',
+      label: 'Projetar comunicação assíncrona com filas, outbox pattern e idempotência',
+      note: 'Entenda entrega ao menos uma vez (at-least-once), chaves de idempotência e como evitar perda de eventos entre banco de dados e broker.',
+    },
+    {
+      id: 'adrs-tradeoffs',
+      label: 'Escrever ADRs e avaliar atributos de qualidade (trade-offs)',
+      note: 'Documente decisões comparando latência, consistência, custo de manutenção e facilidade de reversão.',
+    },
+  ]}
+/>
+
+## 5. Desafio Prático de Validação
+
+Para validar este guia na prática, projete e implemente o núcleo arquitetural de um **Serviço de Pedidos e Pagamentos** como um **Monólito Modular** com fronteiras prontas para evolução:
+
+1. **Separação em dois Contextos Delimitados:** crie os módulos `pedidos` e `pagamentos` sem importações diretas entre suas tabelas ou modelos internos; toda comunicação entre módulos deve passar por contratos explícitos ou eventos internos.
+2. **Arquitetura Hexagonal no núcleo:** implemente as regras de transição de estado de um pedido (`CRIADO`, `PAGO`, `CANCELADO`) isoladas de framework web e de driver de banco de dados, fornecendo um adaptador em memória para testes e um adaptador persistente (SQLite ou PostgreSQL).
+3. **Processamento idempotente de eventos:** simule a entrega duplicada de um evento de confirmação de pagamento e comprove via teste automatizado que o pedido não é cobrado nem confirmado duas vezes.
+4. **Documentação em ADRs:** adicione pelo menos 3 arquivos em `docs/adr/` explicando: (a) escolha por monólito modular em vez de microsserviços iniciais, (b) estratégia de isolamento entre domínio e banco, e (c) mecanismo escolhido para garantir idempotência nos eventos.

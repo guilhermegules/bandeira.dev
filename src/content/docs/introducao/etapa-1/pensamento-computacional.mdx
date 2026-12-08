@@ -1,0 +1,100 @@
+---
+title: Pensamento Computacional
+description: Aprenda a quebrar problemas complexos em passos claros usando decomposição, padrões, abstração, pseudocódigo e fluxogramas.
+course:
+  track: introducao
+  stageOrSemester: Etapa 1
+  stack:
+    - Decomposição
+    - Lógica de Programação
+    - Pseudocódigo
+    - Fluxogramas
+  university: Harvard / MIT OCW / IME-USP
+  originalTitle: CS50x Week 0 & Computational Thinking Foundations
+  language: Inglês (com legendas PT-BR)
+  estimatedHours: 14
+  prerequisites:
+    - Como Computadores Funcionam
+  optional: false
+---
+
+import CourseMeta from '../../../../components/CourseMeta.astro';
+import StudyChecklist from '../../../../components/StudyChecklist.astro';
+
+<CourseMeta />
+
+## 1. Por que isso importa na vida real?
+
+A maior dificuldade de quem começa a programar raramente é a sintaxe de uma linguagem. O verdadeiro obstáculo é olhar para um problema aberto, como calcular rotas, validar dados de um formulário ou organizar uma fila de pedidos, e não saber como dividi-lo em etapas pequenas que uma máquina consiga executar sem ambiguidade.
+
+O pensamento computacional treina exatamente essa habilidade: decompor um problema grande em subproblemas, reconhecer padrões repetitivos, abstrair detalhes irrelevantes e escrever algoritmos precisos. Essa base vale para qualquer linguagem que você aprender depois, de C e Python até Rust e SQL.
+
+## 2. Fonte Oficial Gratuita
+
+- <span class="bandeira-lang-tag">EN</span> [Harvard CS50x: Week 0 (Algoritmos, Pseudocódigo e Scratch)](https://cs50.harvard.edu/x/): Introdução prática à resolução de problemas, busca linear vs busca binária, condições, laços e funções visuais.
+- <span class="bandeira-lang-tag">EN</span> [MIT OCW 6.0001: Lecture 1 (What is Computation?)](https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/): Primeira aula do MIT definindo conhecimento declarativo vs imperativo e o que torna um algoritmo bem especificado.
+
+### Alternativas Gratuitas em Português (Brasil)
+
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> [Curso em Vídeo: Algoritmos e Lógica de Programação](https://www.youtube.com/playlist?list=PLHz_AreHm4dm6wYOIW20Nyg12TAjmMGT-): Curso completo em português focado em variáveis, operadores lógicos, estruturas condicionais, repetições e rotinas.
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> [IME-USP: Introdução à Ciência da Computação com Python (Módulos Iniciais)](https://www.coursera.org/learn/ciencia-computacao-python-conceitos): Curso aberto da USP (disponível na opção gratuita de ouvinte) com forte ênfase em raciocínio lógico e decomposição de problemas.
+
+## 3. Glossário Essencial EN → PT-BR
+
+| Termo em Inglês | Significado em PT-BR | Contexto prático |
+| --- | --- | --- |
+| Algorithm | Algoritmo | Sequência finita e precisa de instruções para resolver um problema a partir de entradas. |
+| Decomposition | Decomposição | Técnica de dividir um problema complexo em partes menores e independentes. |
+| Abstraction | Abstração | Focar no que uma operação faz, escondendo detalhes internos desnecessários no momento. |
+| Pseudocode | Pseudocódigo | Descrição de um algoritmo em linguagem próxima do português ou inglês, sem depender de sintaxe rígida. |
+| Control Flow | Fluxo de controle | Ordem em que instruções são executadas, alterada por condições (`if/else`) e laços (`while/for`). |
+| Edge Case | Caso de borda | Entrada incomum ou extrema (como lista vazia, zero ou número negativo) que costuma quebrar algoritmos ingênuos. |
+| Dry Run (Trace Table) | Teste de mesa | Execução manual do algoritmo linha por linha anotando o valor de cada variável em uma tabela. |
+
+## 4. Roteiro de Estudo Acompanhado
+
+Concentre-se em resolver problemas no papel antes de digitar código. O hábito de fazer teste de mesa desde o início evita horas de tentativa e erro no futuro.
+
+<StudyChecklist
+  courseId="introducao/etapa-1/pensamento-computacional"
+  items={[
+    {
+      id: 'algoritmos-e-decomposicao',
+      label: 'Compreender o conceito de algoritmo, entrada, processamento e saída',
+      note: 'Assista ao CS50 Week 0 e à Lecture 1 do MIT 6.0001 comparando busca linear e busca binária em uma lista ordenada.',
+    },
+    {
+      id: 'variaveis-expressoes-logicas',
+      label: 'Dominar variáveis, tipos básicos e operadores lógicos (E, OU, NÃO)',
+      note: 'Resolva exercícios de tabelas-verdade e avalie expressões compostas manualmente.',
+    },
+    {
+      id: 'condicionais-e-lacos',
+      label: 'Escrever fluxogramas e pseudocódigo com decisões e repetições',
+      note: 'Pratique traduzir regras do cotidiano (como cálculo de tarifas ou validação de datas) em blocos se/senão e enquanto/para.',
+    },
+    {
+      id: 'teste-de-mesa',
+      label: 'Executar testes de mesa completos para encontrar erros lógicos',
+      note: 'Pegue 3 algoritmos com laços e rastreie todas as variáveis a cada iteração, incluindo casos de borda.',
+    },
+    {
+      id: 'funcoes-e-abstracao',
+      label: 'Separar soluções em funções reutilizáveis e construir um projeto no Scratch',
+      note: 'Complete o Problem Set 0 do CS50 ou um conjunto equivalente de 5 algoritmos em pseudocódigo modularizado.',
+    },
+  ]}
+/>
+
+## 5. Desafio Prático de Validação
+
+Implemente em **pseudocódigo estruturado** (e opcionalmente em fluxograma ou Scratch) um sistema de **Simulação de Caixa Eletrônico com Contagem Mínima de Cédulas**:
+
+1. **Entrada:** Um valor inteiro positivo em reais (por exemplo, `R$ 286`) e o saldo disponível na conta.
+2. **Regras de negócio:**
+   - Rejeite valores menores ou iguais a zero, valores maiores que o saldo ou valores impossíveis de compor com as cédulas disponíveis (`R$ 100`, `R$ 50`, `R$ 20`, `R$ 10`, `R$ 5`, `R$ 2`).
+   - Calcule a combinação que entrega a menor quantidade possível de cédulas.
+   - Atualize e exiba o saldo restante.
+3. **Teste de mesa obrigatório:** Monte uma tabela de teste de mesa para pelo menos 4 cenários: um saque válido comum (`R$ 187`), um valor inválido (`R$ 3`), um valor acima do saldo e um saque exato igual ao saldo total.
+
+**Critério de conclusão:** Qualquer pessoa consegue seguir seu pseudocódigo literalmente, passo a passo, e chegar ao resultado correto em todos os 4 cenários sem precisar adivinhar regras implícitas.

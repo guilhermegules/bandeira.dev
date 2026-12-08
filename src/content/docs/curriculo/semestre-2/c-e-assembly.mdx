@@ -1,0 +1,105 @@
+---
+title: C e Assembly
+description: Guia de acompanhamento em C, Assembly x86-64, representação de dados, pilha de execução, depuração com GDB e ligação de programas.
+course:
+  track: curriculo
+  stageOrSemester: Semestre 2
+  stack:
+    - C
+    - Assembly x86-64
+    - GDB
+    - Memória Virtual
+    - Linkers
+  university: CMU / Nand2Tetris / UNIVESP
+  originalTitle: "CMU 15-213 Introduction to Computer Systems (CS:APP)"
+  language: Inglês (com legendas PT-BR)
+  estimatedHours: 65
+  prerequisites:
+    - Programação em C
+    - Algoritmos e Estruturas de Dados I
+  optional: false
+---
+
+import CourseMeta from '../../../../components/CourseMeta.astro';
+import StudyChecklist from '../../../../components/StudyChecklist.astro';
+
+<CourseMeta />
+
+## 1. Por que isso importa na vida real?
+
+Linguagens de alto nível escondem como números inteiros sofrem overflow, como chamadas de função organizam dados na pilha (stack) e por que um laço que percorre uma matriz por linhas pode ser muito mais rápido do que um que percorre por colunas. Quando você precisa investigar um vazamento de memória em produção, diagnosticar uma falha de segmentação, otimizar um serviço crítico ou entender vulnerabilidades de segurança como buffer overflow, o modelo mental de alto nível deixa de ser suficiente.
+
+Estudar C em conjunto com Assembly x86-64 constrói a ponte direta entre o código que você escreve e as instruções que o processador efetivamente executa. Você passa a compreender como compiladores traduzem estruturas de controle, como o linker resolve símbolos entre arquivos objeto e como a hierarquia de memória (registradores, caches L1/L2/L3 e RAM) determina o desempenho real de qualquer software.
+
+## 2. Fonte Oficial Gratuita
+
+- <span class="bandeira-lang-tag">EN</span> **[CMU 15-213 / CS:APP: Introduction to Computer Systems](https://csapp.cs.cmu.edu/)**: página oficial do curso da Carnegie Mellon University, com slides, laboratórios clássicos (Data Lab, Bomb Lab, Attack Lab e Malloc Lab) e materiais de apoio.
+- <span class="bandeira-lang-tag">EN</span> **[Nand2Tetris: From Nand to Tetris](https://www.nand2tetris.org/)**: projeto aberto que complementa a visão de baixo nível construindo um computador completo, da porta lógica NAND até o montador (assembler) e a máquina virtual.
+
+### Alternativas Gratuitas em Português (Brasil)
+
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> **[UNIVESP: Organização de Computadores](https://www.youtube.com/playlist?list=PLxI8Can9yAHdG-xUDj6i-HGB7IAsAU-t1)**: playlist completa de graduação cobrindo representação binária, arquitetura de instruções (ISA), registradores e organização de memória.
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> **[IME-USP: Programação em C e Ponteiros (Prof. Paulo Feofiloff)](https://www.ime.usp.br/~pf/algoritmos/)**: material aberto e didático em português sobre ponteiros, alocação dinâmica, aritmética de endereços e boas práticas em C.
+
+## 3. Glossário Essencial EN → PT-BR
+
+| Termo em Inglês | Equivalente / Explicação em PT-BR |
+| --- | --- |
+| **Stack Frame** | Quadro de pilha: bloco reservado na pilha de execução para guardar variáveis locais, registradores salvos e endereço de retorno de uma função. |
+| **Register** | Registrador: unidade de armazenamento ultrarrápida dentro da CPU usada diretamente pelas instruções Assembly (como `rax`, `rsp` e `rip`). |
+| **Endianness** | Ordenação de bytes na memória: *little-endian* armazena o byte menos significativo no menor endereço (padrão em x86-64). |
+| **Two's Complement** | Complemento de dois: representação binária padrão para números inteiros com sinal, permitindo somar positivos e negativos com o mesmo circuito. |
+| **Linker** | Ligador: ferramenta que combina arquivos objeto (`.o`) e bibliotecas, resolvendo referências de símbolos para gerar o executável final. |
+| **Cache Locality** | Localidade de cache: propriedade de programas que acessam dados próximos no espaço (localidade espacial) ou repetidamente no tempo (localidade temporal). |
+| **Segmentation Fault** | Falha de segmentação: sinal enviado pelo sistema operacional quando um processo tenta ler ou escrever em um endereço de memória não permitido. |
+
+## 4. Roteiro de Estudo Acompanhado
+
+Avance na ordem proposta abaixo, sempre compilando pequenos trechos em C com `gcc -O1 -S` para inspecionar o Assembly gerado e usando `gdb` ou `objdump` para confirmar suas hipóteses.
+
+<StudyChecklist
+  courseId="curriculo/semestre-2/c-e-assembly"
+  items={[
+    {
+      id: 'bits-e-representacao',
+      label: 'Representação de bits, inteiros e ponto flutuante (IEEE 754)',
+      note: 'Domine operações bit a bit, complemento de dois, shifts aritméticos e lógicos e limites de precisão de float/double.',
+    },
+    {
+      id: 'assembly-basico',
+      label: 'Programação em nível de máquina (Assembly x86-64)',
+      note: 'Leia instruções de movimentação, aritmética, saltos condicionais, laços e convenção de chamada de funções (System V ABI).',
+    },
+    {
+      id: 'pilha-e-depuracao',
+      label: 'Layout da pilha, ponteiros e depuração com GDB',
+      note: 'Use breakpoints, examine registradores (info registers) e inspecione a memória (x/16gx) durante a execução.',
+    },
+    {
+      id: 'hierarquia-memoria',
+      label: 'Hierarquia de memória e localidade de cache',
+      note: 'Compare o tempo de acesso entre registradores, caches e RAM, medindo o impacto do padrão de acesso em matrizes.',
+    },
+    {
+      id: 'linking-e-elf',
+      label: 'Compilação, ligação (linking) e formato ELF',
+      note: 'Inspecione tabelas de símbolos com readelf e nm, diferenciando ligação estática e dinâmica.',
+    },
+    {
+      id: 'alocacao-dinamica',
+      label: 'Alocação dinâmica de memória e gerenciadores de heap',
+      note: 'Entenda fragmentação interna e externa, listas livres explícitas e como malloc e free operam sobre o heap.',
+    },
+  ]}
+/>
+
+## 5. Desafio Prático de Validação
+
+Implemente um **mini alocador de memória em C (`my_malloc` e `my_free`)** que gerencia um bloco contíguo de memória estática (por exemplo, um vetor de 64 KB) usando cabeçalhos de bloco (headers) e uma lista livre explícita ou implícita.
+
+### Requisitos mínimos de validação
+
+1. **Alocação e alinhamento:** `my_malloc(size_t size)` deve retornar ponteiros alinhados a 8 ou 16 bytes e devolver `NULL` quando não houver espaço disponível.
+2. **Liberação e coalescência:** `my_free(void *ptr)` deve marcar o bloco como livre e fundir (coalescer) blocos livres adjacentes para reduzir fragmentação externa.
+3. **Inspeção em baixo nível:** compile o projeto com símbolos de depuração (`-g -Wall -Wextra`), inspecione o Assembly gerado de `my_malloc` com `objdump -d` e valide o estado dos cabeçalhos em memória usando `gdb`.
+4. **Suíte de testes automatizados:** escreva um programa de testes que execute alocações sequenciais, liberações fora de ordem, reutilização de blocos livres e verificação de integridade dos dados gravados em cada bloco.

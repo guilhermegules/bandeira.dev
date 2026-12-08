@@ -1,0 +1,107 @@
+---
+title: Algoritmos e Estruturas de Dados I
+description: Análise assintótica, estruturas lineares, árvores balanceadas, tabelas hash, ordenação e algoritmos fundamentais em grafos.
+course:
+  track: curriculo
+  stageOrSemester: Semestre 1
+  stack:
+    - Análise Assintótica
+    - Listas e Pilhas
+    - Árvores
+    - Hashing
+    - Ordenação
+    - Grafos
+  university: MIT OCW / Princeton / UNIVESP
+  originalTitle: MIT 6.006 Introduction to Algorithms
+  language: Inglês (com legendas PT-BR)
+  estimatedHours: 60
+  prerequisites:
+    - Introdução à CC com Python
+    - Matemática Discreta
+  optional: false
+---
+
+import CourseMeta from '../../../../components/CourseMeta.astro';
+import StudyChecklist from '../../../../components/StudyChecklist.astro';
+
+<CourseMeta />
+
+## 1. Por que isso importa na vida real?
+
+Escolher a estrutura de dados errada transforma uma operação de milissegundos em um gargalo que derruba um servidor em produção. Por trás de índices de bancos de dados, sistemas de cache, roteadores de rede, autocompletar de buscas e filas de mensagens estão exatamente as estruturas estudadas nesta disciplina.
+
+Aqui você aprende a raciocinar sobre custo de tempo e memória de forma independente de linguagem ou hardware. Ao dominar análise assintótica, hashing, árvores, ordenação e caminhos mínimos em grafos, você passa a enxergar os compromissos (trade-offs) entre leitura rápida, escrita rápida e uso de espaço.
+
+## 2. Fonte Oficial Gratuita
+
+- <span class="bandeira-lang-tag">EN</span> [MIT OCW 6.006: Introduction to Algorithms (Spring 2020)](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/): aulas gravadas, notas de aula, sessões de revisão (recitations) e listas de exercícios com gabarito.
+- <span class="bandeira-lang-tag">EN</span> [Princeton: Algorithms, 4th Edition](https://algs4.cs.princeton.edu/home/): site oficial aberto com implementações limpas, visualizações passo a passo e exercícios práticos de referência.
+
+### Alternativas Gratuitas em Português (Brasil)
+
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> [UNIVESP: Estruturas de Dados (Prof. Luciano Digiampietri)](https://www.youtube.com/playlist?list=PLxIvIAxUv03Hoq8_xs4qYSk5V9kkhqL9D): playlist universitária completa em português cobrindo listas, pilhas, filas, árvores binárias e grafos.
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> [IME-USP: Algoritmos e Estruturas de Dados (Prof. Paulo Feofiloff)](https://www.ime.usp.br/~pf/algoritmos/): livro-texto online gratuito com explicações rigorosas, invariantes e exercícios comentados.
+
+## 3. Glossário Essencial EN → PT-BR
+
+| Termo em Inglês | Equivalente em PT-BR | Contexto de Uso |
+| --- | --- | --- |
+| Asymptotic Complexity | Complexidade assintótica | Comportamento do custo de tempo ou espaço quando o tamanho da entrada tende ao infinito (`O`, `Theta`, `Omega`). |
+| Amortized Analysis | Análise amortizada | Custo médio por operação ao longo de uma sequência no pior caso (como o redimensionamento de arrays dinâmicos). |
+| Hash Table | Tabela hash (tabela de dispersão) | Estrutura que mapeia chaves a valores em tempo médio `O(1)` usando uma função hash e tratamento de colisões. |
+| Binary Search Tree (BST) | Árvore Binária de Busca | Árvore em que chaves menores ficam na subárvore esquerda e maiores na direita, permitindo buscas ordenadas. |
+| Priority Queue / Heap | Fila de prioridade / Heap | Estrutura que garante acesso rápido ao elemento mínimo ou máximo em `O(1)` e inserção/remoção em `O(log n)`. |
+| Breadth-First Search (BFS) | Busca em largura | Percurso em grafos camada por camada, usado para encontrar o menor caminho em grafos não ponderados. |
+| Depth-First Search (DFS) | Busca em profundidade | Percurso que explora um ramo até o fim antes de retroceder, base para detecção de ciclos e ordenação topológica. |
+
+## 4. Roteiro de Estudo Acompanhado
+
+<StudyChecklist
+  courseId="curriculo/semestre-1/algoritmos-1"
+  items={[
+    {
+      id: 'alg1-assintotica-sequencias',
+      label: 'Módulo 1: Análise assintótica, arrays dinâmicos e listas ligadas',
+      note: 'Compare custo de acesso por índice, inserção no início e redimensionamento amortizado.',
+    },
+    {
+      id: 'alg1-hashing-ordenacao',
+      label: 'Módulo 2: Tabelas hash, colisões e algoritmos de ordenação',
+      note: 'Implemente Merge Sort e Quick Sort do zero e analise estabilidade e pior caso.',
+    },
+    {
+      id: 'alg1-arvores-heaps',
+      label: 'Módulo 3: Árvores binárias de busca, balanceamento (AVL) e heaps binários',
+      note: 'Entenda por que uma BST degenerada vira lista ligada O(n) e como rotações preservam altura O(log n).',
+    },
+    {
+      id: 'alg1-grafos-bfs-dfs',
+      label: 'Módulo 4: Representação de grafos, BFS, DFS e ordenação topológica',
+      note: 'Compare matriz de adjacência e lista de adjacência em grafos esparsos e densos.',
+    },
+    {
+      id: 'alg1-caminhos-minimos',
+      label: 'Módulo 5: Caminhos mínimos (Dijkstra e Bellman-Ford)',
+      note: 'Entenda por que Dijkstra falha com pesos negativos e quando Bellman-Ford é necessário.',
+    },
+    {
+      id: 'alg1-desafio-final',
+      label: 'Concluir o Desafio Prático de Validação com benchmarks reproduzíveis',
+      note: 'Meça o tempo real em entradas crescentes e valide a curva esperada pela análise teórica.',
+    },
+  ]}
+/>
+
+## 5. Desafio Prático de Validação
+
+Implemente, sem usar bibliotecas prontas para as estruturas principais, um **Planejador de Rotas Urbanas** em Python ou C que integre três componentes testáveis:
+
+1. **Estruturas próprias:**
+   - Uma **Tabela Hash** com encadeamento separado e redimensionamento automático (fator de carga > 0.75) para indexar bairros/estações por nome.
+   - Uma **Fila de Prioridade (Min-Heap binário)** com suporte a `push`, `pop_min` e atualização de prioridade.
+2. **Motor de grafos:**
+   - Carregue um mapa com pelo menos 30 nós e 80 arestas ponderadas (tempo de deslocamento em minutos) a partir de um arquivo CSV ou JSON.
+   - Implemente **BFS** para menor número de baldeações e **Dijkstra** (usando seu próprio Min-Heap) para menor tempo total entre dois pontos, reconstruindo o caminho completo.
+3. **Validação e benchmark:**
+   - Escreva testes unitários verificando caminhos válidos, origem igual ao destino, nós desconectados e colisões na tabela hash.
+   - Execute um script de benchmark comparando sua ordenação (`Merge Sort` implementado por você) contra uma ordenação quadrática (`Insertion Sort`) em listas de 1.000, 5.000 e 15.000 elementos, registrando os tempos em uma tabela Markdown no `README.md` do exercício.

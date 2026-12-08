@@ -1,0 +1,101 @@
+---
+title: Rust e Programação de Sistemas
+description: Guia de acompanhamento em Rust para programação de sistemas segura, cobrindo ownership, borrow checker, lifetimes, traits, tratamento explícito de erros e concorrência sem data races.
+course:
+  track: curriculo
+  stageOrSemester: Semestre 3
+  stack:
+    - Rust
+    - Ownership
+    - Borrow Checker
+    - Lifetimes
+    - Traits
+    - Concorrência Segura
+  university: Stanford / Rust Project / Google
+  originalTitle: "Stanford CS110L Safety in Systems Programming & The Rust Book"
+  language: Inglês (com versão PT-BR oficial)
+  estimatedHours: 55
+  prerequisites:
+    - C e Assembly
+    - Arquitetura de Computadores e SO
+  optional: false
+---
+
+import CourseMeta from '../../../../components/CourseMeta.astro';
+import StudyChecklist from '../../../../components/StudyChecklist.astro';
+
+<CourseMeta />
+
+## 1. Por que isso importa na vida real?
+
+Grande parte das vulnerabilidades críticas historicamente registradas em navegadores, kernels e serviços de infraestrutura decorre de erros de segurança de memória (use-after-free, buffer overflow, ponteiros nulos) e condições de corrida entre threads. Em linguagens tradicionais de baixo nível, evitar essas falhas depende quase exclusivamente da disciplina manual de quem escreve o código.
+
+Rust resolve esse dilema sem coletor de lixo (garbage collector), movendo regras de propriedade de memória e compartilhamento seguro entre threads para o tempo de compilação. Mesmo que você não trabalhe diariamente com Rust, dominar seu modelo de ownership, tipos algébricos (`Option`, `Result`) e concorrência estruturada aprimora a forma como você projeta APIs e raciocina sobre ciclos de vida de recursos em qualquer linguagem.
+
+## 2. Fonte Oficial Gratuita
+
+- <span class="bandeira-lang-tag">EN</span> **[Stanford CS110L: Safety in Systems Programming](https://reberhardt.com/cs110l/)**: curso aberto da Stanford University focado em segurança de memória, programação de sistemas e concorrência usando Rust.
+- <span class="bandeira-lang-tag">EN</span> **[The Rust Programming Language](https://doc.rust-lang.org/book/)**: livro oficial e gratuito da comunidade Rust, com explicações progressivas, exemplos compiláveis e capítulos práticos.
+
+### Alternativas Gratuitas em Português (Brasil)
+
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> **[O Livro da Linguagem de Programação Rust em Português](https://rust-br.github.io/rust-book-pt-br/)**: tradução comunitária aberta do livro oficial de Rust para português brasileiro.
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> **[Google Comprehensive Rust em Português](https://google.github.io/comprehensive-rust/pt-BR/)**: curso aberto desenvolvido pela equipe de engenharia do Google em português, cobrindo fundamentos, memória, traits e concorrência.
+
+## 3. Glossário Essencial EN → PT-BR
+
+| Termo em Inglês | Equivalente / Explicação em PT-BR |
+| --- | --- |
+| **Ownership** | Posse: regra pela qual cada valor em Rust possui exatamente um dono, sendo liberado automaticamente quando esse dono sai de escopo (RAII). |
+| **Borrow Checker** | Verificador de empréstimos: fase do compilador que garante, em tempo de compilação, que referências não vivam mais do que os dados referenciados e que não haja mutação concorrente ilegal. |
+| **Lifetime** | Tempo de vida: anotação genérica (como `'a`) que descreve ao compilador a relação entre a validade de referências de entrada e de saída. |
+| **Trait** | Traço (ou interface comportamental): contrato que define métodos compartilhados por diferentes tipos, permitindo polimorfismo estático e dinâmico. |
+| **Zero-Cost Abstraction** | Abstração de custo zero: construções de alto nível (como iteradores e closures) que o compilador otimiza para gerar código de máquina equivalente ao escrito manualmente em baixo nível. |
+| **Smart Pointer** | Ponteiro inteligente: estrutura que encapsula um ponteiro com metadados e regras extras de posse ou contagem de referências (`Box`, `Rc`, `Arc`, `RefCell`). |
+| **Send / Sync** | Traits marcadores do compilador que indicam se um tipo pode ser transferido (`Send`) ou compartilhado por referência (`Sync`) com segurança entre threads. |
+
+## 4. Roteiro de Estudo Acompanhado
+
+Avance pelos módulos abaixo usando `cargo test`, `cargo clippy` e `cargo fmt` desde o primeiro exercício, tratando os erros do compilador como guia de projeto.
+
+<StudyChecklist
+  courseId="curriculo/semestre-3/rust"
+  items={[
+    {
+      id: 'ownership-e-borrowing',
+      label: 'Ownership, referências imutáveis/mutáveis e slices',
+      note: 'Compreenda move semantics, Copy vs. Clone e por que não é permitido misturar referência mutável com leituras simultâneas.',
+    },
+    {
+      id: 'enums-e-erros',
+      label: 'Structs, enums, pattern matching, Option e Result',
+      note: 'Substitua exceções e valores nulos por tipos explícitos e domine o operador ? para propagação limpa de erros.',
+    },
+    {
+      id: 'generics-traits-lifetimes',
+      label: 'Generics, Traits, Trait Objects e Lifetimes',
+      note: 'Diferencie despacho estático (impl Trait / generics) de despacho dinâmico (dyn Trait) e escreva anotações de lifetime quando necessário.',
+    },
+    {
+      id: 'iteradores-e-smart-pointers',
+      label: 'Iteradores, closures e ponteiros inteligentes (Box, Rc, Arc)',
+      note: 'Pratique cadeias de iteradores sem alocações desnecessárias e entenda mutabilidade interior com RefCell e Mutex.',
+    },
+    {
+      id: 'concorrencia-segura',
+      label: 'Concorrência com threads, canais (mpsc), Arc e Mutex',
+      note: 'Observe na prática como Send e Sync impedem data races em tempo de compilação.',
+    },
+  ]}
+/>
+
+## 5. Desafio Prático de Validação
+
+Desenvolva uma **ferramenta de linha de comando (CLI) concorrente em Rust para busca de padrões em múltiplos arquivos (um mini `ripgrep`)**, usando apenas a biblioteca padrão (`std`) e gerenciamento de pacotes com Cargo.
+
+### Requisitos mínimos de validação
+
+1. **Interface CLI e tratamento de erros:** receba o termo de busca, um diretório raiz e o número de threads de trabalho via argumentos, retornando mensagens de erro claras via `Result` sem usar `unwrap()` em caminhos de I/O.
+2. **Processamento concorrente seguro:** percorra diretórios recursivamente e distribua a leitura dos arquivos entre um pool fixo de threads usando canais (`std::sync::mpsc`) ou `Arc<Mutex<...>>`.
+3. **Saída estruturada:** exiba `caminho:linha:conteudo` para cada ocorrência encontrada e um resumo final com total de arquivos inspecionados e ocorrências.
+4. **Qualidade e testes:** inclua testes unitários e de integração (`cargo test`) cobrindo buscas com e sem correspondência, arquivos vazios e diretórios inexistentes, passando sem avisos em `cargo clippy`.
