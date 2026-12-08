@@ -1,0 +1,95 @@
+---
+title: Como Computadores Funcionam
+description: Entenda como eletricidade, bits, portas lógicas, CPU e memória trabalham juntos para executar qualquer programa.
+course:
+  track: introducao
+  stageOrSemester: Etapa 1
+  stack:
+    - Lógica Digital
+    - Arquitetura Básica
+    - Binário e Hexadecimal
+  university: Harvard / CrashCourse / UNIVESP
+  originalTitle: CS50 Week 0 & Crash Course Computer Science (Ep. 1 a 10)
+  language: Inglês (com legendas PT-BR)
+  estimatedHours: 12
+  prerequisites: []
+  optional: false
+---
+
+import CourseMeta from '../../../../components/CourseMeta.astro';
+import StudyChecklist from '../../../../components/StudyChecklist.astro';
+
+<CourseMeta />
+
+## 1. Por que isso importa na vida real?
+
+Quando você abre um navegador, envia uma mensagem ou executa um código em qualquer linguagem, tudo se resume a sinais elétricos manipulados em bilhões de transistores por segundo. Sem compreender essa base, erros comuns de programação parecem mágica: por que `0.1 + 0.2` não é exatamente `0.3` em ponto flutuante, por que um inteiro sofre overflow ou por que ler dados da memória RAM é ordens de grandeza mais rápido do que ler do disco.
+
+Entender como computadores representam números, texto e instruções cria um modelo mental sólido para toda a sua jornada em Computação. Mais adiante, quando você estudar ponteiros em C, sistemas operacionais ou bancos de dados, cada conceito se encaixará de forma natural porque você já saberá o que acontece por baixo dos panos.
+
+## 2. Fonte Oficial Gratuita
+
+- <span class="bandeira-lang-tag">EN</span> [Harvard CS50x: Week 0 (Scratch e Fundamentos de Representação)](https://cs50.harvard.edu/x/): Aula introdutória de Harvard sobre sistema binário, ASCII, Unicode, RGB e abstração de problemas.
+- <span class="bandeira-lang-tag">EN</span> [Crash Course Computer Science (Episódios 1 a 10)](https://www.youtube.com/playlist?list=PL8dPuuaLjXtNlUrzyH5r6jN9ulIgZBpdo): Série curta e visual que percorre transistores, portas lógicas, ALU, registradores, RAM e o ciclo de busca e execução da CPU.
+
+### Alternativas Gratuitas em Português (Brasil)
+
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> [UNIVESP: Organização de Computadores](https://www.youtube.com/playlist?list=PLxI8Can9yAHdG-xUDj6i-HGB7IAsAU-t1): Disciplina completa de graduação em português cobrindo sistemas numéricos, portas lógicas e organização de processadores.
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> [UNIVESP: Projeto de Sistemas Computacionais](https://www.youtube.com/playlist?list=PLxI8Can9yAHdMuYkWVUBeMTMsOTSxYskk): Aulas abertas que conectam circuitos digitais, memória e arquitetura de máquinas.
+
+## 3. Glossário Essencial EN → PT-BR
+
+| Termo em Inglês | Significado em PT-BR | Contexto prático |
+| --- | --- | --- |
+| Bit / Byte | Dígito binário (0 ou 1) / Grupo de 8 bits | Unidade básica de armazenamento e endereçamento na memória. |
+| Logic Gate | Porta lógica (AND, OR, NOT, XOR) | Circuito eletrônico que combina sinais binários para tomar decisões. |
+| ALU (Arithmetic Logic Unit) | Unidade Lógica e Aritmética | Bloco dentro da CPU responsável por somas, subtrações e comparações. |
+| Register | Registrador | Memória minúscula e ultrarrápida dentro da própria CPU. |
+| Clock Cycle | Ciclo de relógio | Pulso elétrico que sincroniza a execução de cada etapa de uma instrução. |
+| Fetch-Decode-Execute | Busca, Decodificação e Execução | Ciclo contínuo pelo qual a CPU lê uma instrução da RAM e a executa. |
+| Hexadecimal | Base numérica 16 (0 a 9, A a F) | Forma compacta de escrever sequências longas de bits, muito usada em endereços de memória e cores. |
+
+## 4. Roteiro de Estudo Acompanhado
+
+Assista primeiro às aulas de representação binária e circuitos básicos, fazendo conversões no papel antes de usar calculadoras. Depois, avance para o funcionamento interno da CPU e da memória.
+
+<StudyChecklist
+  courseId="introducao/etapa-1/como-computadores-funcionam"
+  items={[
+    {
+      id: 'binario-hexadecimal',
+      label: 'Dominar conversão entre decimal, binário e hexadecimal',
+      note: 'Assista ao CS50 Week 0 (primeira metade) e pratique converter números de 0 a 255 sem calculadora.',
+    },
+    {
+      id: 'representacao-dados',
+      label: 'Entender como texto (ASCII/Unicode), imagens (RGB) e som viram bits',
+      note: 'Revise a tabela ASCII e observe como um mesmo byte pode representar um número ou um caractere dependendo do contexto.',
+    },
+    {
+      id: 'portas-logicas-alu',
+      label: 'Estudar transistores, portas lógicas e somador binário (ALU)',
+      note: 'Assista aos episódios 2 a 5 do Crash Course CS ou às aulas iniciais da UNIVESP de Organização de Computadores.',
+    },
+    {
+      id: 'memoria-ram-registradores',
+      label: 'Compreender registradores, memória RAM e hierarquia de memória',
+      note: 'Assista ao episódio 6 do Crash Course CS e compare latência entre registradores, cache, RAM e SSD.',
+    },
+    {
+      id: 'ciclo-cpu',
+      label: 'Traçar passo a passo o ciclo Fetch-Decode-Execute na CPU',
+      note: 'Assista aos episódios 7 e 8 do Crash Course CS e explique em voz alta como o Program Counter avança a cada instrução.',
+    },
+  ]}
+/>
+
+## 5. Desafio Prático de Validação
+
+Antes de considerar este guia concluído, construa um **Caderno de Representação e Simulação Manual** em um arquivo Markdown ou no papel contendo três entregas verificáveis:
+
+1. **Conversão manual sem calculadora:** Converta os números decimais `42`, `127`, `192` e `255` para binário (8 bits) e hexadecimal. Em seguida, faça a soma binária de `00101101 + 00010111` mostrando os bits de transporte (carry) em cada coluna.
+2. **Decodificação ASCII:** Converta manualmente a sequência hexadecimal `42 41 4E 44 45 49 52 41` para binário e depois para texto usando uma tabela ASCII.
+3. **Simulação de circuito e CPU:** Desenhe a tabela-verdade de um meio-somador (Half Adder) usando portas `XOR` e `AND`, e escreva um resumo de 1 parágrafo explicando o que acontece em cada fase do ciclo `Fetch -> Decode -> Execute` quando a CPU executa uma soma de dois números armazenados na RAM.
+
+**Critério de conclusão:** Todas as conversões conferem ao validar em um terminal ou calculadora de programador, e você consegue explicar cada etapa sem consultar as anotações.
