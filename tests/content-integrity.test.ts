@@ -121,8 +121,8 @@ describe('content integrity integration suite', () => {
 
     const missingSlugs = slugs.filter((slug) => resolveSlugToFile(slug) === null);
 
-    expect(slugs).toHaveLength(37);
-    expect(new Set(slugs).size).toBe(37);
+    expect(slugs).toHaveLength(38);
+    expect(new Set(slugs).size).toBe(38);
     expect(missingSlugs).toEqual([]);
   });
 
