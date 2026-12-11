@@ -52,12 +52,13 @@ describe('courseSchema and sidebar configuration', () => {
     expect(portugueseResults).toEqual([false, false]);
   });
 
-  it('test_should_extract_all_37_unique_sidebar_slugs', () => {
+  it('test_should_extract_all_38_unique_sidebar_slugs', () => {
     const slugs = extractSidebarSlugs(SIDEBAR_CONFIG);
 
-    expect(slugs).toHaveLength(37);
+    expect(slugs).toHaveLength(38);
     expect(slugs).toContain('');
     expect(slugs).toContain('como-estudar');
+    expect(slugs).toContain('livros');
     expect(slugs).toContain('introducao/etapa-1/como-computadores-funcionam');
     expect(slugs).toContain('curriculo/semestre-2/c-e-assembly');
     expect(slugs).toContain('curriculo/semestre-3/sistemas-distribuidos');

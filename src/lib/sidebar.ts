@@ -17,6 +17,7 @@ export const SIDEBAR_CONFIG: SidebarGroupItem[] = [
     items: [
       { label: 'Visão Geral', slug: '' },
       { label: 'Como Estudar no Bandeira', slug: 'como-estudar' },
+      { label: 'Livros Recomendados', slug: 'livros' },
     ],
   },
   {

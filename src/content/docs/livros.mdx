@@ -1,0 +1,87 @@
+---
+title: Livros Recomendados pela Comunidade
+description: Seleção de livros técnicos muito citados em comunidades como Hacker News e Reddit para Backend, Frontend, Engenharia de Software, Aplicações Intensivas em Dados, Algoritmos e Estruturas de Dados.
+---
+
+Esta página reúne livros que aparecem com frequência em discussões de comunidades técnicas (principalmente **Hacker News** e **Reddit**: r/webdev, r/Frontend, r/cscareerquestions, r/softwarearchitecture) quando alguém pede indicações por área. Ela funciona como leitura **complementar** aos [Guias de Acompanhamento](/como-estudar/) do Bandeira e não entra no cálculo de progresso global.
+
+Todos os livros abaixo estão em inglês (<span class="bandeira-lang-tag">EN</span>). Quando existe versão aberta e gratuita feita pelo próprio autor ou editora, o link aponta para ela. Nos demais casos, o link leva à página oficial do livro.
+
+:::note
+A lista é um recorte de opiniões da comunidade, não um ranking oficial. Comunidades também debatem os livros: por exemplo, *Clean Code* é muito lido, mas costuma ser comparado com *A Philosophy of Software Design*. Use os livros como ferramentas e pondere com o contexto do seu time e do seu produto.
+:::
+
+## Backend
+
+| Livro | Autoria | Por que a comunidade recomenda | Guia relacionado no Bandeira |
+| --- | --- | --- | --- |
+| [Designing Data-Intensive Applications](https://dataintensive.net/) | Martin Kleppmann | Resposta mais citada para quem pergunta como backend e sistemas de dados funcionam por baixo dos panos. Veja a seção própria abaixo. | [Bancos de Dados Internals](/curriculo/semestre-2/bancos-de-dados-internals/) |
+| Software Architecture: The Hard Parts | Neal Ford, Mark Richards, Pramod Sadalage e Zhamak Dehghani | Foca nos trade-offs reais de arquiteturas distribuídas: granularidade de serviços, consistência de dados e quebra de monólitos. | [Arquitetura de Software](/curriculo/semestre-4/arquitetura-de-software/) |
+| Building Microservices (2ª edição) | Sam Newman | Referência para decompor monólitos, versionar APIs e implantar serviços de forma independente. | [Arquitetura de Software](/curriculo/semestre-4/arquitetura-de-software/) |
+| Web Scalability for Startup Engineers | Artur Ejsmont | Ponte pragmática entre aplicações pequenas e sistemas com milhões de usuários: cache, CDN, escalabilidade de banco e processamento assíncrono. | [Programação Concorrente e Sistemas Distribuídos](/curriculo/semestre-3/sistemas-distribuidos/) |
+| [High Performance Browser Networking](https://hpbn.co/) | Ilya Grigorik | Disponível online gratuitamente. Cobre TCP, UDP, TLS, HTTP/1.x, HTTP/2 e WebSockets do ponto de vista de latência e desempenho. | [Redes de Computadores](/curriculo/semestre-3/redes-de-computadores/) |
+
+## Frontend
+
+| Livro | Autoria | Por que a comunidade recomenda | Guia relacionado no Bandeira |
+| --- | --- | --- | --- |
+| HTML and CSS: Design and Build Websites | Jon Duckett | Muito indicado como primeiro livro de HTML e CSS por causa do layout visual e da abordagem gradual. | [Visão Geral da Etapa 4](/introducao/etapa-4/) |
+| [Resilient Web Design](https://resilientwebdesign.com/) | Jeremy Keith | Disponível gratuitamente online. Ensina a filosofia da web: sites robustos, acessíveis e que resistem a dispositivos e redes ruins. | [Visão Geral da Etapa 4](/introducao/etapa-4/) |
+| [Eloquent JavaScript](https://eloquentjavascript.net/) | Marijn Haverbeke | Disponível gratuitamente online. Une sintaxe e conceitos de computação, com exercícios e projetos no navegador. | [Introdução à CC com Python](/curriculo/semestre-1/introducao-cc-python/) (para comparar paradigmas) |
+| [You Don't Know JS Yet](https://github.com/getify/You-Dont-Know-JS) | Kyle Simpson | Série gratuita no GitHub. Aprofunda escopo, closures, protótipos e assincronia, que costumam ser pulados. | [Arquitetura de Software](/curriculo/semestre-4/arquitetura-de-software/) |
+| JavaScript: The Definitive Guide | David Flanagan | Considerado a referência de consulta da linguagem, mais útil como manual do que como leitura linear. | [Visão Geral da Etapa 4](/introducao/etapa-4/) |
+
+:::tip
+A comunidade costuma lembrar que frameworks (React, Vue, Svelte) mudam rápido demais para livros. Use livros para a linguagem, a web e a arquitetura, e use a documentação oficial e o [MDN Web Docs](https://developer.mozilla.org/) para frameworks e APIs do navegador.
+:::
+
+## Engenharia de Software
+
+| Livro | Autoria | Por que a comunidade recomenda | Guia relacionado no Bandeira |
+| --- | --- | --- | --- |
+| [The Pragmatic Programmer](https://pragprog.com/titles/tpp20/the-pragmatic-programmer-20th-anniversary-edition/) | Andrew Hunt e David Thomas | Clássico sobre mentalidade, resolução pragmática de problemas e postura profissional, independente de linguagem. | [Confiabilidade, Testes e Observabilidade](/curriculo/semestre-4/confiabilidade-testes-observabilidade/) |
+| A Philosophy of Software Design | John Ousterhout | Muito citado como contraponto moderno a *Clean Code*: define complexidade e defende módulos profundos. | [Arquitetura de Software](/curriculo/semestre-4/arquitetura-de-software/) |
+| [Refactoring](https://martinfowler.com/books/refactoring.html) | Martin Fowler | Catálogo de passos seguros para reestruturar código sem quebrar o comportamento. | [Confiabilidade, Testes e Observabilidade](/curriculo/semestre-4/confiabilidade-testes-observabilidade/) |
+| Code Complete | Steve McConnell | Visão abrangente e baseada em dados sobre construção de software, de nomes de variáveis a gestão da construção. | [Arquitetura de Software](/curriculo/semestre-4/arquitetura-de-software/) |
+| Working Effectively with Legacy Code | Michael Feathers | Estratégias concretas para colocar código legado sob testes e evoluí-lo com segurança. | [Confiabilidade, Testes e Observabilidade](/curriculo/semestre-4/confiabilidade-testes-observabilidade/) |
+| [Software Engineering at Google](https://abseil.io/resources/swe-book) | Titus Winters, Tom Manshreck e Hyrum Wright | Disponível online. Mostra como revisão de código, testes, CI/CD e documentação funcionam em bases de código de grande escala. | [Confiabilidade, Testes e Observabilidade](/curriculo/semestre-4/confiabilidade-testes-observabilidade/) |
+| [Structure and Interpretation of Computer Programs](https://mitpress.mit.edu/sites/default/files/sicp/index.html) | Harold Abelson e Gerald Jay Sussman | Disponível gratuitamente na MIT Press. Clássico para entender abstração e computação além de uma linguagem específica. | [Introdução à CC com Python](/curriculo/semestre-1/introducao-cc-python/) |
+
+## Aplicações Intensivas em Dados
+
+[Designing Data-Intensive Applications](https://dataintensive.net/) (DDIA), de Martin Kleppmann, é o livro mais recomendado nessa área. Cobre modelos de dados, motores de armazenamento (B-Trees e LSM-trees), replicação, particionamento, transações, consistência, processamento em lote e em fluxo. Depois dele, a comunidade costuma indicar:
+
+| Objetivo | Livro | Autoria | Guia relacionado no Bandeira |
+| --- | --- | --- | --- |
+| Teoria de sistemas distribuídos | Distributed Systems: Concepts and Design | George Coulouris et al. | [Programação Concorrente e Sistemas Distribuídos](/curriculo/semestre-3/sistemas-distribuidos/) |
+| Processamento de fluxo e tempo de evento | Streaming Systems | Tyler Akidau, Slava Chernyak e Reuven Lax | [Programação Concorrente e Sistemas Distribuídos](/curriculo/semestre-3/sistemas-distribuidos/) |
+| Ciclo de vida de engenharia de dados | Fundamentals of Data Engineering | Joe Reis e Matt Housley | [Engenharia de Software com IA e Cloud](/curriculo/semestre-4/engenharia-ia-e-cloud/) |
+| Modelagem dimensional e data warehouse | The Data Warehouse Toolkit | Ralph Kimball e Margy Ross | [Bancos de Dados Internals](/curriculo/semestre-2/bancos-de-dados-internals/) |
+| Prática de desenho de sistemas | System Design Interview (volumes 1 e 2) | Alex Xu | [Arquitetura de Software](/curriculo/semestre-4/arquitetura-de-software/) |
+
+Para complementar os livros, a comunidade também recomenda ler os artigos originais que deram origem a muitos sistemas modernos: Google File System, MapReduce e Raft. O curso [MIT 6.5840](/curriculo/semestre-3/sistemas-distribuidos/) listado no Bandeira usa esses artigos.
+
+## Algoritmos
+
+| Livro | Autoria | Perfil indicado pela comunidade | Guia relacionado no Bandeira |
+| --- | --- | --- | --- |
+| [Introduction to Algorithms (CLRS)](https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/) | Cormen, Leiserson, Rivest e Stein | Referência rigorosa para estudo acadêmico e consulta. Costuma ser desaconselhada como primeiro livro por exigir base em matemática discreta. | [Algoritmos e Estruturas de Dados I](/curriculo/semestre-1/algoritmos-1/) |
+| [The Algorithm Design Manual](https://www.algorist.com/) | Steven Skiena | Muito querido por quem trabalha com software: linguagem acessível, histórias de aplicação real e catálogo de problemas. | [Algoritmos e Estruturas de Dados I](/curriculo/semestre-1/algoritmos-1/) |
+| [Algorithms, 4th Edition](https://algs4.cs.princeton.edu/home/) | Robert Sedgewick e Kevin Wayne | Equilíbrio entre teoria e código (em Java) com visualizações. Base do curso de Princeton. | [Algoritmos e Estruturas de Dados I](/curriculo/semestre-1/algoritmos-1/) |
+| Algorithm Design | Jon Kleinberg e Éva Tardos | Organizado por paradigmas (guloso, divisão e conquista, programação dinâmica), preferido por alguns cursos em vez do CLRS. | [Algoritmos e Estruturas de Dados I](/curriculo/semestre-1/algoritmos-1/) |
+| Competitive Programming | Steven Halim e Felix Halim | Indicado para maratonas de programação e plataformas como Codeforces. | [Algoritmos e Estruturas de Dados I](/curriculo/semestre-1/algoritmos-1/) |
+
+## Estruturas de Dados
+
+| Livro | Autoria | Perfil indicado pela comunidade | Guia relacionado no Bandeira |
+| --- | --- | --- | --- |
+| Grokking Algorithms | Aditya Bhargava | Introdução ilustrada e gentil, com exemplos em Python, antes de livros mais densos. | [Introdução à CC com Python](/curriculo/semestre-1/introducao-cc-python/) |
+| A Common-Sense Guide to Data Structures and Algorithms | Jay Wengrow | Pensado para autodidatas e ex-alunos de bootcamp: explica Big-O e estruturas de dados com pouca matemática. | [Pensamento Computacional](/introducao/etapa-1/pensamento-computacional/) |
+| [Algorithms, 4th Edition](https://algs4.cs.princeton.edu/home/) | Robert Sedgewick e Kevin Wayne | Implementações limpas de listas, pilhas, filas, árvores balanceadas, tabelas de dispersão e grafos. | [Algoritmos e Estruturas de Dados I](/curriculo/semestre-1/algoritmos-1/) |
+| [Introduction to Algorithms (CLRS)](https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/) | Cormen, Leiserson, Rivest e Stein | Parte de estruturas de dados (heaps, árvores rubro-negras, hashing) útil como consulta depois de um primeiro contato. | [Algoritmos e Estruturas de Dados I](/curriculo/semestre-1/algoritmos-1/) |
+
+## Como usar esta lista
+
+1. **Escolha um livro por área** e não tente ler todos em paralelo.
+2. **Combine com o guia correspondente**: leia o capítulo antes ou depois da aula indicada no Bandeira.
+3. **Construa algo**: a comunidade insiste que ler sem praticar rende pouco. Use os [Desafios Práticos de Validação](/como-estudar/) de cada guia para testar o que aprendeu.
