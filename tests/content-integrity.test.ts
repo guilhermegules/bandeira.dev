@@ -12,8 +12,17 @@ const REFERENCE_GUIDE_SLUGS = [
   'introducao/etapa-1/como-computadores-funcionam',
   'introducao/etapa-1/pensamento-computacional',
   'introducao/etapa-2/terminal-linux-windows',
+  'introducao/etapa-2/editores-e-ambiente',
+  'introducao/etapa-2/expressoes-regulares-e-texto',
   'introducao/etapa-3/git-github',
   'introducao/etapa-3/programacao-em-c',
+  'introducao/etapa-3/depuracao-e-testes',
+  'introducao/etapa-4/fundamentos-web-html-css-http',
+  'introducao/etapa-4/introducao-redes-e-apis',
+  'introducao/etapa-4/bancos-de-dados-sql',
+  'introducao/etapa-5/especificacao-e-arquitetura',
+  'introducao/etapa-5/implementacao-testes-e-revisao',
+  'introducao/etapa-5/publicacao-documentacao-e-portfolio',
   'curriculo/semestre-1/introducao-cc-python',
   'curriculo/semestre-1/matematica-discreta',
   'curriculo/semestre-1/algoritmos-1',
@@ -121,8 +130,8 @@ describe('content integrity integration suite', () => {
 
     const missingSlugs = slugs.filter((slug) => resolveSlugToFile(slug) === null);
 
-    expect(slugs).toHaveLength(38);
-    expect(new Set(slugs).size).toBe(38);
+    expect(slugs).toHaveLength(47);
+    expect(new Set(slugs).size).toBe(47);
     expect(missingSlugs).toEqual([]);
   });
 
@@ -167,7 +176,7 @@ describe('content integrity integration suite', () => {
 
     expect(invalidCourses).toEqual([]);
     expect(forbiddenCourseFiles).toEqual([]);
-    expect(mandatoryIntroducao).toHaveLength(5);
+    expect(mandatoryIntroducao).toHaveLength(14);
     expect(mandatoryCurriculo).toHaveLength(12);
     expect(optionalCurriculo).toEqual(['curriculo/opcionais/calculo-1.mdx']);
   });
@@ -229,7 +238,7 @@ describe('content integrity integration suite', () => {
       }
     }
 
-    expect(allGuideSlugs).toHaveLength(18);
+    expect(allGuideSlugs).toHaveLength(27);
     expect(violations).toEqual([]);
   });
 

@@ -44,6 +44,14 @@ export const SIDEBAR_CONFIG: SidebarGroupItem[] = [
             label: 'Terminal Linux e Windows',
             slug: 'introducao/etapa-2/terminal-linux-windows',
           },
+          {
+            label: 'Editores de Código e Ambiente de Desenvolvimento',
+            slug: 'introducao/etapa-2/editores-e-ambiente',
+          },
+          {
+            label: 'Expressões Regulares e Ferramentas de Texto',
+            slug: 'introducao/etapa-2/expressoes-regulares-e-texto',
+          },
         ],
       },
       {
@@ -55,20 +63,46 @@ export const SIDEBAR_CONFIG: SidebarGroupItem[] = [
             label: 'Programação em C',
             slug: 'introducao/etapa-3/programacao-em-c',
           },
+          {
+            label: 'Depuração e Testes Automatizados Iniciais',
+            slug: 'introducao/etapa-3/depuracao-e-testes',
+          },
         ],
       },
       {
         label: 'Etapa 4: Web, Redes e Dados',
-        collapsed: true,
         items: [
           { label: 'Visão Geral da Etapa 4', slug: 'introducao/etapa-4' },
+          {
+            label: 'Fundamentos da Web (HTML, CSS e HTTP)',
+            slug: 'introducao/etapa-4/fundamentos-web-html-css-http',
+          },
+          {
+            label: 'Introdução a Redes e APIs',
+            slug: 'introducao/etapa-4/introducao-redes-e-apis',
+          },
+          {
+            label: 'Bancos de Dados Relacionais e SQL',
+            slug: 'introducao/etapa-4/bancos-de-dados-sql',
+          },
         ],
       },
       {
         label: 'Etapa 5: Projeto Integrador',
-        collapsed: true,
         items: [
           { label: 'Visão Geral da Etapa 5', slug: 'introducao/etapa-5' },
+          {
+            label: 'Especificação e Arquitetura do Projeto',
+            slug: 'introducao/etapa-5/especificacao-e-arquitetura',
+          },
+          {
+            label: 'Implementação, Testes e Revisão de Código',
+            slug: 'introducao/etapa-5/implementacao-testes-e-revisao',
+          },
+          {
+            label: 'Publicação, Documentação e Portfólio Técnico',
+            slug: 'introducao/etapa-5/publicacao-documentacao-e-portfolio',
+          },
         ],
       },
     ],

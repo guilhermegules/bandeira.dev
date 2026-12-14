@@ -1,0 +1,94 @@
+---
+title: Especificação e Arquitetura do Projeto
+description: Aprenda a definir escopo enxuto, requisitos funcionais, modelagem de dados, diagramas C4, ADRs e um cronograma realista antes de escrever código.
+course:
+  track: introducao
+  stageOrSemester: Etapa 5
+  stack:
+    - Escopo e Requisitos
+    - Modelagem de Dados
+    - Diagramas C4
+    - ADRs
+    - Cronograma Técnico
+  university: UFMG / C4 Model / ADR
+  originalTitle: Software Specification, Requirements & Lightweight Architecture
+  language: Português e Inglês
+  estimatedHours: 10
+  prerequisites:
+    - Bancos de Dados Relacionais e SQL
+  optional: false
+---
+
+import CourseMeta from '../../../../components/CourseMeta.astro';
+import StudyChecklist from '../../../../components/StudyChecklist.astro';
+
+<CourseMeta />
+
+## 1. Por que isso importa na vida real?
+
+A maioria dos projetos pessoais e de equipe não falha por falta de código, mas por começar a codar sem escopo claro. Quando ninguém define o que entra na primeira versão (e, principalmente, o que fica de fora), o projeto cresce sem direção, acumula retrabalho e nunca chega a ser entregue.
+
+Escrever uma **especificação curta**, desenhar o fluxo principal com **diagramas simples (C4)**, modelar as entidades do banco antes da primeira migração e registrar decisões importantes em **ADRs (Architecture Decision Records)** economiza dias de implementação e prepara você para trabalhar como engenheiro de software em times reais.
+
+## 2. Fonte Oficial Gratuita
+
+- <span class="bandeira-lang-tag">EN</span> [C4 Model for Visualising Software Architecture](https://c4model.com/): Guia oficial de Simon Brown para documentar arquitetura de software em níveis progressivos (Contexto, Contêineres, Componentes e Código).
+- <span class="bandeira-lang-tag">EN</span> [Architecture Decision Records (ADR)](https://adr.github.io/): Repositório aberto com exemplos, modelos e boas práticas para registrar decisões técnicas e seus trade-offs no próprio código.
+
+### Alternativas Gratuitas em Português (Brasil)
+
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> [UFMG: Engenharia de Software Moderna, Capítulo 3: Requisitos (Prof. Marco Tulio Valente)](https://engsoftmoderna.info/cap3.html): Capítulo aberto em português sobre requisitos funcionais, requisitos não funcionais, histórias de usuário e priorização de MVP.
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> [UFMG: Engenharia de Software Moderna, Capítulo 7: Arquitetura](https://engsoftmoderna.info/cap7.html): Material gratuito em português sobre padrões arquiteturais (camadas, MVC, cliente-servidor e APIs) e organização de módulos.
+
+## 3. Glossário Essencial EN → PT-BR
+
+| Termo em Inglês | Significado em PT-BR | Contexto prático |
+| --- | --- | --- |
+| MVP (Minimum Viable Product) | Produto Mínimo Viável | Menor versão funcional do projeto que resolve o problema central de ponta a ponta sem recursos supérfluos. |
+| Functional Requirement | Requisito funcional | Comportamento concreto que o sistema deve executar (por exemplo, "o usuário pode cadastrar e filtrar tarefas"). |
+| Non-Functional Requirement | Requisito não funcional | Restrições de qualidade como desempenho, segurança, acessibilidade, disponibilidade e facilidade de manutenção. |
+| Scope Creep | Aumento descontrolado de escopo | Adição contínua de ideias novas no meio da execução que atrasa ou impede a conclusão do projeto. |
+| ADR (Architecture Decision Record) | Registro de Decisão Arquitetural | Documento curto versionado em Markdown explicando contexto, decisão tomada e consequências de uma escolha técnica. |
+| Data Model / ERD | Modelo de dados / DER | Representação das tabelas, atributos e relacionamentos do banco antes de escrever as consultas SQL. |
+| Milestone | Marco de entrega | Ponto verificável do cronograma com entregáveis concretos (por exemplo, "API rodando com banco local"). |
+
+## 4. Roteiro de Estudo Acompanhado
+
+Mantenha a especificação curta e viva (1 a 2 páginas em Markdown). O objetivo não é burocracia, mas clareza suficiente para dividir o trabalho em tarefas pequenas e testáveis.
+
+<StudyChecklist
+  courseId="introducao/etapa-5/especificacao-e-arquitetura"
+  items={[
+    {
+      id: 'definir-problema-e-escopo',
+      label: 'Escrever o problema, o público-alvo, o MVP e a lista explícita de "Fora de Escopo"',
+      note: 'Leia o Capítulo 3 de Engenharia de Software Moderna (UFMG) e liste no máximo 5 requisitos funcionais para a v1.',
+    },
+    {
+      id: 'modelagem-dados-e-contratos',
+      label: 'Desenhar o modelo relacional (tabelas e chaves) e os contratos de entrada/saída',
+      note: 'Defina cada tabela, restrição de integridade e os endpoints ou comandos CLI que manipulam esses dados.',
+    },
+    {
+      id: 'diagrama-arquitetura-c4',
+      label: 'Criar um diagrama simples de Contexto e Contêineres (C4) em Mermaid',
+      note: 'Mostre como cliente, aplicação, banco de dados e eventuais APIs externas conversam entre si.',
+    },
+    {
+      id: 'registrar-adrs-e-cronograma',
+      label: 'Registrar pelo menos 2 ADRs e quebrar o projeto em marcos semanais (Issues)',
+      note: 'Documente escolhas como linguagem, banco de dados (SQLite vs PostgreSQL) e estratégia de deploy.',
+    },
+  ]}
+/>
+
+## 5. Desafio Prático de Validação
+
+Crie a pasta `docs/` do seu **Projeto Integrador** contendo a especificação completa antes de iniciar a codificação:
+
+1. **`docs/SPEC.md`:** Defina objetivo do projeto, 4 a 6 requisitos funcionais numerados, 3 requisitos não funcionais, uma seção explícita **Fora de Escopo da v1** e o diagrama de arquitetura em Mermaid.
+2. **`docs/DATA_MODEL.md`:** Descreva todas as tabelas, colunas, tipos, chaves primárias/estrangeiras e exemplos de fluxos principais (criação, leitura, atualização e remoção).
+3. **`docs/adr/001-stack-e-banco.md`:** Escreva um ADR explicando por que escolheu a stack e o banco de dados adotados, listando pelo menos uma alternativa descartada e o motivo.
+4. **Plano de execução:** Quebre a entrega em 6 a 10 tarefas pequenas e sequenciais (em Issues no GitHub ou em `docs/ROADMAP.md`) com critério claro de conclusão para cada uma.
+
+**Critério de conclusão:** Outra pessoa técnica consegue ler `docs/SPEC.md` e `docs/DATA_MODEL.md` em menos de 10 minutos e entender exatamente o que será construído, como os dados se relacionam e qual é a ordem de implementação.

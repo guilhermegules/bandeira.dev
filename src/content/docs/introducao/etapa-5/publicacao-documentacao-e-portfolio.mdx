@@ -1,0 +1,98 @@
+---
+title: Publicação, Documentação e Portfólio Técnico
+description: Publique seu projeto online, escreva um README técnico objetivo seguindo o modelo Diátaxis e monte uma demonstração reproduzível para portfólio.
+course:
+  track: introducao
+  stageOrSemester: Etapa 5
+  stack:
+    - Deploy (Estático e Nuvem)
+    - Variáveis de Ambiente
+    - Documentação Técnica (README)
+    - Diátaxis
+    - Portfólio Reproduzível
+  university: GitHub / Diátaxis / The Twelve-Factor App
+  originalTitle: Deployment, Technical Documentation & Portfolio Delivery
+  language: Inglês e Português
+  estimatedHours: 10
+  prerequisites:
+    - Implementação, Testes e Revisão de Código
+  optional: false
+---
+
+import CourseMeta from '../../../../components/CourseMeta.astro';
+import StudyChecklist from '../../../../components/StudyChecklist.astro';
+
+<CourseMeta />
+
+## 1. Por que isso importa na vida real?
+
+Um projeto excelente que "só roda na minha máquina" e não explica como instalar, configurar ou testar tem quase zero impacto para usuários, recrutadores ou outros desenvolvedores. Saber **publicar** uma aplicação com segurança (sem vazar chaves secretas) e **documentar** como qualquer pessoa pode reproduzi-la em minutos é o que transforma código de estudo em entrega de engenharia.
+
+Uma boa documentação técnica também serve como vitrine do seu raciocínio: mostrar o problema resolvido, as decisões arquiteturais (ADRs), os resultados dos testes e um link funcionando no ar demonstra maturidade prática muito acima de listar tecnologias no currículo.
+
+## 2. Fonte Oficial Gratuita
+
+- <span class="bandeira-lang-tag">EN</span> [Diátaxis: A Systematic Approach to Technical Documentation](https://diataxis.fr/): Framework aberto de referência que divide documentação técnica em quatro quadrantes claros: Tutoriais, Guias Práticos (How-to), Referência e Explicação.
+- <span class="bandeira-lang-tag">EN</span> [GitHub Pages: Official Documentation](https://pages.github.com/): Guia oficial gratuito para publicar sites estáticos e documentação diretamente de um repositório GitHub com HTTPS automático.
+
+### Alternativas Gratuitas em Português (Brasil)
+
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> [GitHub Docs em Português: Sobre arquivos README](https://docs.github.com/pt/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes): Guia oficial em português sobre como estruturar um `README.md` claro, útil e acessível na página inicial do repositório.
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> [The Twelve-Factor App em Português](https://12factor.net/pt_br/): Referência concisa em português sobre configuração via variáveis de ambiente, paridade entre desenvolvimento e produção e logs em aplicações publicadas.
+
+## 3. Glossário Essencial EN → PT-BR
+
+| Termo em Inglês | Significado em PT-BR | Contexto prático |
+| --- | --- | --- |
+| Deploy (Deployment) | Implantação / Publicação | Processo de empacotar e colocar a aplicação em execução em um ambiente acessível (como GitHub Pages, Netlify, Fly.io ou Render). |
+| Environment Variables (`.env`) | Variáveis de ambiente | Forma segura de injetar senhas, URLs de banco e chaves de API fora do código-fonte versionado. |
+| `.env.example` | Modelo de configuração | Arquivo versionado com os nomes das variáveis necessárias (sem valores secretos) para que qualquer pessoa consiga rodar o projeto localmente. |
+| Reproducible Setup | Ambiente reproduzível | Conjunto claro de comandos e versões de runtime que garante que o projeto suba do zero em outra máquina sem passos ocultos. |
+| Release / Tag (`v1.0.0`) | Versão publicada | Marco imutável no Git identificando uma versão estável entregue com notas de lançamento (changelog). |
+| Smoke Test | Teste de fumaça | Verificação rápida logo após o deploy confirmando que a aplicação no ar responde corretamente nas rotas principais. |
+| Technical README | Documentação inicial do repositório | Porta de entrada do projeto explicando propósito, arquitetura, como rodar, como testar e link da demonstração ao vivo. |
+
+## 4. Roteiro de Estudo Acompanhado
+
+Teste sempre o seu `README.md` clonando o repositório em uma pasta limpa temporária e seguindo exatamente os comandos escritos por você. Se algum passo falhar ou depender de memória, corrija a documentação.
+
+<StudyChecklist
+  courseId="introducao/etapa-5/publicacao-documentacao-e-portfolio"
+  items={[
+    {
+      id: 'configuracao-e-segredos-limpos',
+      label: 'Separar configurações com .env.example e confirmar que nenhum segredo está no Git',
+      note: 'Revise .gitignore e histórico de commits para garantir que credenciais nunca sejam versionadas.',
+    },
+    {
+      id: 'deploy-em-producao',
+      label: 'Publicar o projeto em ambiente acessível (GitHub Pages, Netlify, Render ou similar)',
+      note: 'Execute um smoke test na URL pública validando os fluxos principais e o comportamento em caso de erro.',
+    },
+    {
+      id: 'readme-tecnico-completo',
+      label: 'Escrever um README técnico cobrindo contexto, arquitetura, setup, testes e decisões',
+      note: 'Adicione captura de tela ou GIF curto da aplicação funcionando e links diretos para docs/SPEC.md e ADRs.',
+    },
+    {
+      id: 'tag-v1-e-reproducao-limpa',
+      label: 'Validar o setup em clone limpo e publicar a tag v1.0.0 no GitHub',
+      note: 'Anote no README o que você faria diferente na v2 como reflexão técnica de encerramento.',
+    },
+  ]}
+/>
+
+## 5. Desafio Prático de Validação
+
+Finalize e publique a **versão `v1.0.0` do seu Projeto Integrador** pronta para portfólio técnico:
+
+1. **Deploy público e verificável:** Publique a aplicação (ou site + documentação, no caso de ferramentas CLI) com HTTPS ativo e teste todos os fluxos principais em produção.
+2. **`README.md` de nível profissional:** Estruture o README contendo:
+   - Resumo objetivo do problema resolvido e link para a demonstração no ar;
+   - Diagrama ou resumo de arquitetura apontando para `docs/SPEC.md` e `docs/adr/`;
+   - Passo a passo exato de instalação, `.env.example`, execução local e execução dos testes;
+   - Seção **Lições Aprendidas e Próximos Passos** resumindo os principais trade-offs técnicos.
+3. **Teste de reprodutibilidade:** Clone o repositório em um diretório novo (`/tmp/teste-clone` ou equivalente), siga apenas as instruções do `README.md` e confirme que o build e os testes passam sem ajustes manuais extras.
+4. **Release oficial:** Crie a tag `v1.0.0` no Git e publique uma Release no GitHub resumindo o que foi entregue.
+
+**Critério de conclusão:** Qualquer pessoa consegue acessar a demonstração online, ler a documentação em poucos minutos e rodar o projeto + suíte de testes localmente do zero seguindo apenas o `README.md`.

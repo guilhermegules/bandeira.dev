@@ -1,0 +1,98 @@
+---
+title: Bancos de Dados Relacionais e SQL
+description: Aprenda modelagem relacional, chaves primárias e estrangeiras, consultas SQL com filtros, agregações, junções (JOIN), índices e integridade de dados.
+course:
+  track: introducao
+  stageOrSemester: Etapa 4
+  stack:
+    - Modelagem Relacional
+    - SQL (SELECT, JOIN, GROUP BY)
+    - Chaves e Integridade
+    - Índices Básicos
+    - SQLite / PostgreSQL
+  university: Harvard CS50 SQL / PostgreSQL / UNIVESP
+  originalTitle: CS50's Introduction to Databases with SQL
+  language: Inglês (com alternativas gratuitas em PT-BR)
+  estimatedHours: 18
+  prerequisites:
+    - Programação em C
+  optional: false
+---
+
+import CourseMeta from '../../../../components/CourseMeta.astro';
+import StudyChecklist from '../../../../components/StudyChecklist.astro';
+
+<CourseMeta />
+
+## 1. Por que isso importa na vida real?
+
+Variáveis na memória desaparecem assim que o programa encerra. Para guardar usuários, pedidos, transações financeiras e históricos de forma consistente, sistemas reais dependem de **bancos de dados relacionais** (como PostgreSQL, SQLite e MySQL) consultados via **SQL**.
+
+Saber modelar tabelas sem duplicação desnecessária, proteger dados com **restrições de integridade** (`PRIMARY KEY`, `FOREIGN KEY`, `UNIQUE`, `NOT NULL`), escrever consultas com **`JOIN`** e **`GROUP BY`** e entender quando criar um **índice** prepara você tanto para construir aplicações reais quanto para aprofundar em [Bancos de Dados Internals](/curriculo/semestre-2/bancos-de-dados-internals/) no Currículo de Computação.
+
+## 2. Fonte Oficial Gratuita
+
+- <span class="bandeira-lang-tag">EN</span> [Harvard CS50 SQL: Introduction to Databases with SQL](https://cs50.harvard.edu/sql/): Curso completo e gratuito de Harvard cobrindo consultas, modelagem, escrita de dados, views, índices e otimização com SQLite e PostgreSQL.
+- <span class="bandeira-lang-tag">EN</span> [SQLBolt: Interactive SQL Lessons](https://sqlbolt.com/): Lições interativas curtas no navegador para praticar `SELECT`, `WHERE`, `JOIN`, agregações e alteração de tabelas com correção imediata.
+- <span class="bandeira-lang-tag">EN</span> [PostgreSQL Official Tutorial](https://www.postgresql.org/docs/current/tutorial.html): Tutorial oficial do PostgreSQL apresentando criação de tabelas, chaves estrangeiras, agregações e transações.
+
+### Alternativas Gratuitas em Português (Brasil)
+
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> [UNIVESP: Bancos de Dados (Playlist de Graduação)](https://www.youtube.com/playlist?list=PLxI8Can9yAHeHQr2McJ01e-ANyh3K0Lfq): Disciplina universitária gratuita em português cobrindo modelo entidade-relacionamento, modelo relacional, normalização e SQL.
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> [Curso em Vídeo: Banco de Dados MySQL](https://www.youtube.com/playlist?list=PLHz_AreHm4dkBs-795Dsgvau_ekxg8g1r): Playlist introdutória em português focada em criação de bancos, DDL, DML, chaves estrangeiras e consultas `SELECT` com `JOIN`.
+
+## 3. Glossário Essencial EN → PT-BR
+
+| Termo em Inglês | Significado em PT-BR | Contexto prático |
+| --- | --- | --- |
+| Primary Key (`PK`) | Chave primária | Coluna (ou conjunto de colunas) que identifica unicamente cada linha de uma tabela e nunca pode ser nula. |
+| Foreign Key (`FK`) | Chave estrangeira | Coluna que referencia a chave primária de outra tabela, garantindo integridade referencial entre registros relacionados. |
+| Normalization | Normalização | Processo de organizar tabelas para reduzir redundância e evitar anomalias de inserção, atualização e exclusão. |
+| `JOIN` (`INNER`, `LEFT`) | Junção de tabelas | Operação SQL que combina linhas de duas ou mais tabelas com base em uma condição de relacionamento. |
+| Aggregation (`GROUP BY`, `HAVING`) | Agregação | Agrupamento de registros para calcular contagens, somas, médias, mínimos e máximos por categoria. |
+| Index | Índice | Estrutura auxiliar (geralmente B-Tree) que acelera buscas e junções sem precisar varrer a tabela inteira. |
+| Transaction (`BEGIN`, `COMMIT`, `ROLLBACK`) | Transação | Conjunto de operações executadas como uma unidade indivisível: ou todas são aplicadas ou nenhuma é confirmada. |
+
+## 4. Roteiro de Estudo Acompanhado
+
+Instale o **SQLite** (ou **PostgreSQL**) localmente para executar seus próprios scripts `.sql` no terminal além de resolver os exercícios interativos no navegador.
+
+<StudyChecklist
+  courseId="introducao/etapa-4/bancos-de-dados-sql"
+  items={[
+    {
+      id: 'consultas-basicas-sqlbolt',
+      label: 'Completar as lições de SELECT, WHERE, ORDER BY e LIMIT no SQLBolt',
+      note: 'Pratique filtros compostos (AND, OR, IN, BETWEEN, LIKE) e tratamento correto de valores NULL (IS NULL).',
+    },
+    {
+      id: 'joins-e-agregacoes',
+      label: 'Dominar INNER JOIN, LEFT JOIN, GROUP BY e HAVING',
+      note: 'Entenda a diferença prática entre filtrar antes da agregação (WHERE) e depois da agregação (HAVING).',
+    },
+    {
+      id: 'modelagem-e-integridade',
+      label: 'Modelar um esquema relacional com PRIMARY KEY, FOREIGN KEY, UNIQUE e CHECK',
+      note: 'Assista às semanas iniciais do CS50 SQL e represente relacionamentos 1:N e N:N (tabela associativa).',
+    },
+    {
+      id: 'indices-e-plano-execucao',
+      label: 'Criar índices e inspecionar o plano de execução com EXPLAIN QUERY PLAN',
+      note: 'Compare uma busca por coluna sem índice (SCAN) com a mesma busca após CREATE INDEX (SEARCH).',
+    },
+  ]}
+/>
+
+## 5. Desafio Prático de Validação
+
+Modele e consulte um **Banco de Dados de Biblioteca** em SQLite ou PostgreSQL (`schema.sql`, `seed.sql` e `queries.sql`):
+
+1. **Esquema com integridade (`schema.sql`):** Crie as tabelas `autores`, `livros`, `leitores` e `emprestimos`, definindo `PRIMARY KEY`, `FOREIGN KEY`, `NOT NULL`, `UNIQUE` no e-mail do leitor e uma restrição `CHECK` impedindo que a data de devolução seja anterior à data do empréstimo.
+2. **Carga inicial (`seed.sql`):** Popule pelo menos 5 autores, 10 livros, 5 leitores e 12 empréstimos (incluindo empréstimos em aberto e devolvidos).
+3. **Consultas analíticas (`queries.sql`):** Escreva consultas SQL para:
+   - Listar todos os livros emprestados no momento com nome do leitor e nome do autor (`JOIN`);
+   - Contar quantos empréstimos cada autor teve, ordenando do mais emprestado para o menos emprestado (`GROUP BY` + `ORDER BY`);
+   - Identificar leitores que nunca fizeram empréstimos (`LEFT JOIN` + `IS NULL`).
+4. **Otimização básica:** Adicione um índice na coluna de chave estrangeira mais consultada e compare a saída de `EXPLAIN QUERY PLAN` (SQLite) ou `EXPLAIN` (PostgreSQL) antes e depois do índice.
+
+**Critério de conclusão:** Os três scripts executam do zero sem erro em um banco limpo, inserções inválidas (como e-mail duplicado ou livro inexistente) são rejeitadas pelas constraints e todas as consultas retornam os resultados esperados.

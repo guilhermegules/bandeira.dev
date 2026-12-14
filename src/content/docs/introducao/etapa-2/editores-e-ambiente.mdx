@@ -1,0 +1,104 @@
+---
+title: Editores de Código e Ambiente de Desenvolvimento
+description: Configure um ambiente de desenvolvimento produtivo com VS Code, Zed e Neovim, dominando extensões, LSP, linters, formatadores e depuração passo a passo.
+course:
+  track: introducao
+  stageOrSemester: Etapa 2
+  stack:
+    - VS Code
+    - Zed
+    - Neovim
+    - Extensões e LSP
+    - Linter e Formatador
+    - Depuração (Debugger)
+  university: MIT CSAIL / VS Code / Zed / Neovim
+  originalTitle: The Missing Semester of Your CS Education (Editors & Debugging)
+  language: Inglês (com documentação e guias PT-BR)
+  estimatedHours: 12
+  prerequisites:
+    - Terminal Linux e Windows
+  optional: false
+---
+
+import CourseMeta from '../../../../components/CourseMeta.astro';
+import StudyChecklist from '../../../../components/StudyChecklist.astro';
+
+<CourseMeta />
+
+## 1. Por que isso importa na vida real?
+
+Quem programa passa milhares de horas dentro do editor de código. Usar o editor apenas como um bloco de notas simples, sem atalhos, sem análise estática e sem depurador, desperdiça tempo em erros triviais de sintaxe, formatação manual e `print` espalhado pelo código inteiro.
+
+Configurar bem o ambiente de desenvolvimento, seja no **VS Code**, no **Zed** (editor open-source escrito em Rust focado em alto desempenho) ou no **Neovim**, transforma a velocidade e a segurança com que você lê e altera bases de código reais. Com **LSP** (autocompletar semântico e ir para definição), **linters** (detecção automática de bugs e más práticas), **formatadores** e um **debugger** com breakpoints, você passa a investigar problemas com precisão cirúrgica.
+
+## 2. Fonte Oficial Gratuita
+
+- <span class="bandeira-lang-tag">EN</span> [MIT CSAIL: The Missing Semester (Lecture 3: Editors - Vim)](https://missing.csail.mit.edu/2020/editors/): Aula prática do MIT explicando a filosofia da edição modal (operadores, movimentos e objetos de texto) e por que vale dominar o editor pelo teclado.
+- <span class="bandeira-lang-tag">EN</span> [Visual Studio Code: Official Debugging Documentation](https://code.visualstudio.com/docs/editor/debugging): Guia oficial da Microsoft sobre breakpoints, inspeção de variáveis, call stack, watch expressions e configuração do arquivo `launch.json`.
+- <span class="bandeira-lang-tag">EN</span> [Visual Studio Code: Extension Marketplace](https://code.visualstudio.com/docs/editor/extension-marketplace): Documentação oficial para buscar, instalar, gerenciar e recomendar extensões por projeto.
+- <span class="bandeira-lang-tag">EN</span> [Zed Editor Official Documentation](https://zed.dev/docs/): Documentação oficial do Zed cobrindo configuração em JSON, suporte nativo a LSP e Tree-sitter, modo Vim, extensões e depuração integrada.
+- <span class="bandeira-lang-tag">EN</span> [Neovim Official Documentation](https://neovim.io/doc/): Documentação oficial do Neovim cobrindo edição modal, configuração em Lua, suporte nativo a LSP e guia de início rápido (`:Tutor`).
+
+### Alternativas Gratuitas em Português (Brasil)
+
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> [Wikipédia: Visual Studio Code](https://pt.wikipedia.org/wiki/Visual_Studio_Code): Visão geral em português sobre a arquitetura do VS Code, suporte a linguagens, extensões e integração com Git e terminal.
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> [Wikipédia: Vim e Edição Modal](https://pt.wikipedia.org/wiki/Vim): Referência introdutória em português sobre o editor Vim, seus modos de operação e sua influência em ferramentas modernas como o Neovim.
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> [Guia Foca Linux: Editores de Texto no Terminal](https://guiafoca.org/): Material brasileiro gratuito cobrindo o uso de editores em linha de comando em ambientes Linux e servidores remotos.
+
+## 3. Glossário Essencial EN → PT-BR
+
+| Termo em Inglês | Significado em PT-BR | Contexto prático |
+| --- | --- | --- |
+| LSP (Language Server Protocol) | Protocolo de Servidor de Linguagem | Padrão que permite a qualquer editor (VS Code, Zed, Neovim) oferecer autocompletar, diagnósticos e "ir para definição" sem reimplementar cada linguagem. |
+| Linter | Analisador estático de código | Ferramenta (como ESLint, Ruff ou Clang-Tidy) que aponta bugs potenciais, variáveis não usadas e violações de estilo antes mesmo de rodar o programa. |
+| Formatter | Formatador automático | Ferramenta (como Prettier, Black ou `rustfmt`) que padroniza indentação, aspas e quebras de linha ao salvar o arquivo. |
+| Breakpoint | Ponto de parada | Marcação em uma linha de código onde o depurador pausa a execução para você inspecionar memória e variáveis em tempo real. |
+| Call Stack | Pilha de chamadas | Lista das funções ativas no momento da pausa do debugger, mostrando o caminho exato que levou até aquele ponto. |
+| Modal Editing | Edição modal | Paradigma do Vim/Neovim que separa modos distintos (Normal, Insert, Visual, Command) para navegar e transformar texto sem tirar as mãos do teclado. |
+| Workspace Settings | Configurações do projeto | Arquivo (como `.vscode/settings.json` ou `.editorconfig`) versionado no repositório para que todo o time use as mesmas regras de formatação e lint. |
+
+## 4. Roteiro de Estudo Acompanhado
+
+Não tente decorar cem atalhos de uma vez. Escolha um editor principal (VS Code ou Zed são os caminhos mais diretos no início) e aprenda o básico de Vim/Neovim para nunca travar em um servidor remoto via SSH.
+
+<StudyChecklist
+  courseId="introducao/etapa-2/editores-e-ambiente"
+  items={[
+    {
+      id: 'vscode-navegacao-atalhos',
+      label: 'Dominar a Command Palette, busca rápida de arquivos e terminal integrado no VS Code ou Zed',
+      note: 'Pratique abrir arquivos sem o mouse (Ctrl+P), buscar símbolos e alternar entre editor e terminal integrado.',
+    },
+    {
+      id: 'extensoes-linter-formatter',
+      label: 'Configurar LSP, linter e formatador automático ao salvar (format on save)',
+      note: 'Configure um projeto simples (Python com Ruff ou JS/TS com ESLint + Prettier) e valide erros em tempo real.',
+    },
+    {
+      id: 'depuracao-breakpoints',
+      label: 'Usar o depurador com breakpoints, Step Over, Step Into e inspeção de variáveis',
+      note: 'Siga o guia oficial de Debugging do VS Code e substitua prints temporários por inspeção na Call Stack.',
+    },
+    {
+      id: 'edicao-modal-vim-neovim',
+      label: 'Concluir o tutorial interativo vimtutor ou :Tutor no Neovim',
+      note: 'Assista à Lecture 3 do MIT Missing Semester e pratique navegação (h/j/k/l, w/b), modos e operadores (d, c, y).',
+    },
+    {
+      id: 'ambiente-reprodutivel',
+      label: 'Versionar configurações de projeto com .editorconfig e .vscode/extensions.json',
+      note: 'Garanta que qualquer pessoa que clonar seu repositório receba as mesmas regras de indentação e extensões recomendadas.',
+    },
+  ]}
+/>
+
+## 5. Desafio Prático de Validação
+
+Configure um **Mini-Ambiente Profissional Reprodutível** em um projeto local (Python ou JavaScript/TypeScript):
+
+1. **Padronização do projeto:** Crie um repositório `lab-ambiente` contendo um arquivo `.editorconfig`, um arquivo `.vscode/settings.json` (com formatação automática ao salvar) e um `.vscode/extensions.json` recomendando o linter/formatador da linguagem escolhida.
+2. **Qualidade automatizada:** Escreva um pequeno script com pelo menos 3 problemas propositais (uma variável não usada, indentação inconsistente e uma função com erro lógico em um laço). Verifique o linter acusando os avisos e o formatador corrigindo o estilo automaticamente ao salvar.
+3. **Depuração real sem `print`:** Configure um arquivo `.vscode/launch.json`, adicione um breakpoint dentro do laço com erro lógico, execute o depurador passo a passo (Step Over / Watch) e registre no `README.md` qual variável assumiu o valor inesperado e como você corrigiu o bug.
+4. **Sobrevivência no terminal:** Abra o `README.md` pelo terminal usando `vim` ou `nvim`, adicione uma seção "Atalhos que mais usei" usando apenas o teclado (modos Normal e Insert) e salve com `:wq`.
+
+**Critério de conclusão:** O projeto não apresenta nenhum aviso do linter, formata automaticamente ao salvar e você consegue reproduzir a sessão de depuração passo a passo usando apenas o debugger configurado.

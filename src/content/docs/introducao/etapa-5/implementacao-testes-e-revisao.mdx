@@ -1,0 +1,95 @@
+---
+title: Implementação, Testes e Revisão de Código
+description: Desenvolva seu projeto de forma incremental com branches curtas, testes automatizados, integração contínua e revisão rigorosa via Pull Requests.
+course:
+  track: introducao
+  stageOrSemester: Etapa 5
+  stack:
+    - Desenvolvimento Incremental
+    - Testes Automatizados
+    - Pull Requests
+    - Code Review
+    - Integração Contínua (CI)
+  university: Google Engineering Practices / UFMG / GitHub
+  originalTitle: Incremental Delivery, Testing & Code Review Practices
+  language: Inglês e Português
+  estimatedHours: 16
+  prerequisites:
+    - Especificação e Arquitetura do Projeto
+    - Depuração e Testes Automatizados Iniciais
+  optional: false
+---
+
+import CourseMeta from '../../../../components/CourseMeta.astro';
+import StudyChecklist from '../../../../components/StudyChecklist.astro';
+
+<CourseMeta />
+
+## 1. Por que isso importa na vida real?
+
+Trabalhar semanas em uma única branch gigante e despejar 2.000 linhas em um commit chamado `final` torna impossível revisar o código, rastrear quando um bug entrou ou reverter uma mudança problemática. Em times profissionais, software evolui em **fatias verticais pequenas**, cada uma entregue via **Pull Request** com testes automatizados rodando em **CI**.
+
+Praticar esse fluxo no seu Projeto Integrador, mesmo trabalhando sozinho (fazendo autorrevisão nos seus próprios PRs), cria memória muscular para engenharia colaborativa: código legível, histórico limpo de commits e confiança para refatorar sem medo de regressões.
+
+## 2. Fonte Oficial Gratuita
+
+- <span class="bandeira-lang-tag">EN</span> [Google Engineering Practices: Code Review Developer Guide](https://google.github.io/eng-practices/review/): Guia público do Google com critérios objetivos para escrever CLs/PRs pequenos, claros e fáceis de revisar, além de como dar feedback construtivo.
+- <span class="bandeira-lang-tag">EN</span> [GitHub Docs: About Pull Requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests): Documentação oficial do GitHub sobre branches, Pull Requests, comentários de revisão e verificações de status.
+
+### Alternativas Gratuitas em Português (Brasil)
+
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> [UFMG: Engenharia de Software Moderna, Capítulo 8: Testes (Prof. Marco Tulio Valente)](https://engsoftmoderna.info/cap8.html): Referência aberta em português cobrindo testes de unidade, dublês de teste, cobertura, testes de integração e automação.
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> [GitHub Docs em Português: Sobre Pull Requests](https://docs.github.com/pt/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests): Guia oficial traduzido sobre abertura, revisão e merge seguro de Pull Requests.
+
+## 3. Glossário Essencial EN → PT-BR
+
+| Termo em Inglês | Significado em PT-BR | Contexto prático |
+| --- | --- | --- |
+| Vertical Slice | Fatia vertical | Entrega pequena que atravessa todas as camadas (interface, lógica e banco) entregando valor real ao usuário. |
+| Pull Request (PR) | Solicitação de integração | Proposta formal de merge de uma branch contendo descrição, diff revisável e resultado dos testes automatizados. |
+| Code Review | Revisão de código | Inspeção técnica das alterações antes do merge para verificar clareza, corretude, casos de borda e aderência ao escopo. |
+| Continuous Integration (CI) | Integração contínua | Automação (como GitHub Actions) que executa lint, build e testes a cada push ou Pull Request aberto. |
+| Test Coverage | Cobertura de testes | Porcentagem de linhas ou ramos do código exercitados pela suíte automatizada, útil como sinal (não como meta cega). |
+| Integration Test | Teste de integração | Teste que valida a comunicação real entre componentes, como a camada de API conversando com o banco de dados. |
+| Self-Review | Autorrevisão | Hábito de ler o próprio diff completo no GitHub antes de pedir revisão ou fazer merge, eliminando código morto e logs esquecidos. |
+
+## 4. Roteiro de Estudo Acompanhado
+
+Divida a implementação do seu Projeto Integrador em PRs pequenos (idealmente abaixo de 300 linhas alteradas por PR). Nunca misture refatoração pesada com funcionalidade nova no mesmo Pull Request.
+
+<StudyChecklist
+  courseId="introducao/etapa-5/implementacao-testes-e-revisao"
+  items={[
+    {
+      id: 'setup-ci-e-lint',
+      label: 'Configurar workflow de CI (GitHub Actions) rodando linter e testes em todo Pull Request',
+      note: 'Garanta que nenhum PR possa ser integrado com testes quebrados ou erros de formatação.',
+    },
+    {
+      id: 'fatias-verticais-incremental',
+      label: 'Implementar o MVP em pelo menos 3 Pull Requests pequenos e focados',
+      note: 'Exemplo: PR 1 (esquema e camada de dados), PR 2 (regras de negócio e rotas/CLI), PR 3 (interface e polimento).',
+    },
+    {
+      id: 'testes-unidade-e-integracao',
+      label: 'Cobrir regras críticas com testes de unidade e pelo menos um fluxo ponta a ponta',
+      note: 'Inclua casos de sucesso, entradas inválidas e erros esperados usando o padrão AAA.',
+    },
+    {
+      id: 'autorrevisao-e-merge-limpo',
+      label: 'Realizar autorrevisão linha a linha usando o guia do Google antes de cada merge',
+      note: 'Verifique nomes claros, ausência de segredos hardcoded, tratamento de erro e descrição completa no PR.',
+    },
+  ]}
+/>
+
+## 5. Desafio Prático de Validação
+
+Execute o ciclo completo de **Implementação Incremental e Revisão** no repositório do seu Projeto Integrador:
+
+1. **Automação de qualidade:** Adicione um workflow `.github/workflows/ci.yml` que instale dependências, rode o linter e execute toda a suíte de testes automaticamente a cada push e Pull Request.
+2. **Entregas em PRs pequenos:** Construa as funcionalidades definidas em `docs/SPEC.md` em pelo menos **3 Pull Requests distintos**, cada um com título claro, descrição explicando *o que mudou*, *por quê* e *como testar*.
+3. **Cobertura útil:** Garanta testes automatizados cobrindo todas as regras de negócio principais e pelo menos um teste de integração validando a persistência real de dados.
+4. **Checklist de revisão:** Em cada PR, faça uma autorrevisão comentando pelo menos 1 ponto de melhoria encontrado por você mesmo (simplificação, caso de borda ou clareza) e corrija em um novo commit antes do merge.
+
+**Critério de conclusão:** A branch `main` contém apenas histórico limpo vindo de Pull Requests revisados, com o badge/status do CI verde em 100% dos commits recentes.

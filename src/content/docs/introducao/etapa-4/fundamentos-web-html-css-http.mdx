@@ -1,0 +1,94 @@
+---
+title: Fundamentos da Web (HTML, CSS e HTTP)
+description: Entenda como a web funciona de ponta a ponta com HTML semântico, layout CSS moderno (Flexbox e Grid) e o ciclo requisição e resposta do protocolo HTTP.
+course:
+  track: introducao
+  stageOrSemester: Etapa 4
+  stack:
+    - HTML Semântico
+    - CSS Flexbox e Grid
+    - Acessibilidade (a11y)
+    - HTTP Request/Response
+    - DevTools
+  university: MDN / Harvard CS50W / Curso em Vídeo
+  originalTitle: MDN Learn Web Development & CS50W Foundations
+  language: Inglês (com documentação e aulas em PT-BR)
+  estimatedHours: 16
+  prerequisites:
+    - Git e GitHub
+  optional: false
+---
+
+import CourseMeta from '../../../../components/CourseMeta.astro';
+import StudyChecklist from '../../../../components/StudyChecklist.astro';
+
+<CourseMeta />
+
+## 1. Por que isso importa na vida real?
+
+Mesmo que seu foco futuro seja backend, infraestrutura ou sistemas distribuídos, quase todo produto de software hoje entrega interfaces ou serviços sobre a web. Entender como o navegador solicita um documento via **HTTP**, interpreta a árvore **DOM** a partir do **HTML** e calcula o layout com **CSS** elimina o mistério por trás de frameworks modernos.
+
+Escrever **HTML semântico** melhora acessibilidade (leitores de tela e navegação por teclado), SEO e manutenibilidade. Dominar **Flexbox** e **CSS Grid** permite montar layouts responsivos sem gambiarras, e inspecionar requisições na aba **Network** do navegador (DevTools) é uma das habilidades mais úteis no diagnóstico diário de bugs.
+
+## 2. Fonte Oficial Gratuita
+
+- <span class="bandeira-lang-tag">EN</span> [MDN Web Docs: Learn Web Development](https://developer.mozilla.org/en-US/docs/Learn_web_development): Trilha oficial da Mozilla cobrindo estruturação em HTML, estilização e layout em CSS, acessibilidade e fundamentos da web.
+- <span class="bandeira-lang-tag">EN</span> [Harvard CS50W: Web Programming with Python and JavaScript (Lecture 0: HTML & CSS)](https://cs50.harvard.edu/web/): Aula aberta de Harvard apresentando HTML, CSS, responsividade e o modelo de documentos do navegador.
+- <span class="bandeira-lang-tag">EN</span> [MDN Web Docs: HTTP Overview](https://developer.mozilla.org/en-US/docs/Web/HTTP): Referência técnica sobre o protocolo HTTP, cabeçalhos, métodos e ciclo requisição e resposta.
+
+### Alternativas Gratuitas em Português (Brasil)
+
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> [Curso em Vídeo: HTML5 e CSS3 (Módulo 1)](https://www.youtube.com/playlist?list=PLHz_AreHm4dkZ9-atkcmcBaMZdmLHft8n): Playlist gratuita em português ensinando passo a passo a construção de páginas web, semântica e estilização.
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> [MDN Web Docs em Português: HTML](https://developer.mozilla.org/pt-BR/docs/Web/HTML): Documentação oficial em português com guia de elementos semânticos, formulários e boas práticas.
+
+## 3. Glossário Essencial EN → PT-BR
+
+| Termo em Inglês | Significado em PT-BR | Contexto prático |
+| --- | --- | --- |
+| Semantic HTML | HTML semântico | Uso de tags que descrevem o significado do conteúdo (`<header>`, `<main>`, `<nav>`, `<article>`) em vez de apenas `<div>`. |
+| DOM (Document Object Model) | Modelo de Objeto de Documento | Representação em árvore do HTML construída pelo navegador na memória. |
+| Box Model | Modelo de caixa | Regra do CSS que define o tamanho de cada elemento somando conteúdo, `padding`, `border` e `margin`. |
+| Flexbox / CSS Grid | Layout flexível e em grade | Sistemas modernos de layout do CSS para alinhar elementos em uma dimensão (Flexbox) ou em linhas e colunas (Grid). |
+| Responsive Design | Design responsivo | Técnica com media queries e unidades fluidas para adaptar a interface a celulares, tablets e desktops. |
+| Request / Response Cycle | Ciclo requisição e resposta | Fluxo em que o cliente (navegador) envia uma requisição HTTP e o servidor devolve status, cabeçalhos e corpo (HTML, CSS, imagens). |
+| DevTools | Ferramentas de desenvolvedor | Painel nativo do navegador para inspecionar DOM, estilos aplicados, console e tráfego de rede. |
+
+## 4. Roteiro de Estudo Acompanhado
+
+Evite pular direto para frameworks CSS ou JavaScript antes de conseguir montar uma página limpa e responsiva usando apenas HTML e CSS puros.
+
+<StudyChecklist
+  courseId="introducao/etapa-4/fundamentos-web-html-css-http"
+  items={[
+    {
+      id: 'html-semantico-formularios',
+      label: 'Estruturar páginas com HTML semântico, links, tabelas e formulários acessíveis',
+      note: 'Use <header>, <nav>, <main>, <section>, <article>, <footer> e associe sempre <label> aos campos de <input>.',
+    },
+    {
+      id: 'css-box-model-cascata',
+      label: 'Dominar seletores, especificidade, cascata e Box Model (box-sizing: border-box)',
+      note: 'Inspecione elementos no DevTools para ver exatamente margin, border e padding aplicados.',
+    },
+    {
+      id: 'css-flexbox-grid-responsivo',
+      label: 'Construir layouts responsivos com Flexbox, CSS Grid e media queries',
+      note: 'Teste sua página em larguras mobile (375px) e desktop (1280px) usando o modo responsivo do navegador.',
+    },
+    {
+      id: 'ciclo-http-devtools',
+      label: 'Inspecionar requisições e respostas HTTP na aba Network do DevTools',
+      note: 'Observe método (GET/POST), código de status, Content-Type, cache e ordem de carregamento de HTML e CSS.',
+    },
+  ]}
+/>
+
+## 5. Desafio Prático de Validação
+
+Construa um **Portfólio de Estudos Estático e Responsivo** usando apenas HTML semântico e CSS puro (sem frameworks):
+
+1. **Estrutura semântica:** Crie `index.html` com `<header>`, `<nav>`, `<main>` (contendo uma grade de projetos e uma tabela de disciplinas estudadas), um formulário de contato acessível e `<footer>`.
+2. **Layout moderno:** Estilize em `styles.css` usando `box-sizing: border-box`, variáveis CSS (`:root`), Flexbox na barra de navegação e CSS Grid nos cartões de projeto, adaptando de 1 coluna no celular para 3 colunas no desktop.
+3. **Inspeção HTTP local:** Sirva a pasta localmente (por exemplo, `python3 -m http.server 8000`), abra a aba **Network** do DevTools e verifique os cabeçalhos de requisição e resposta (`GET /`, `GET /styles.css`, status `200 OK` e `Content-Type`).
+
+**Critério de conclusão:** A página funciona sem rolagem horizontal em telas de `375px` e `1280px`, navega corretamente pelo teclado (`Tab`) e carrega todos os recursos com status `200` sem erros no console.

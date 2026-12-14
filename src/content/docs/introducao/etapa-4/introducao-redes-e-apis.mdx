@@ -1,0 +1,93 @@
+---
+title: Introdução a Redes e APIs
+description: Entenda na prática como funcionam DNS, TCP/IP, JSON, APIs REST e códigos de status HTTP usando curl e ferramentas de linha de comando.
+course:
+  track: introducao
+  stageOrSemester: Etapa 4
+  stack:
+    - DNS e TCP/IP
+    - HTTP e Status Codes
+    - JSON
+    - APIs REST
+    - curl
+  university: MDN / HPBN / UNIVESP
+  originalTitle: HTTP, Networking & REST API Foundations
+  language: Inglês (com alternativas oficiais em PT-BR)
+  estimatedHours: 14
+  prerequisites:
+    - Fundamentos da Web (HTML, CSS e HTTP)
+  optional: false
+---
+
+import CourseMeta from '../../../../components/CourseMeta.astro';
+import StudyChecklist from '../../../../components/StudyChecklist.astro';
+
+<CourseMeta />
+
+## 1. Por que isso importa na vida real?
+
+Aplicações modernas raramente vivem isoladas em uma única máquina. Um aplicativo móvel conversa com um backend em nuvem, que consulta um gateway de pagamento, envia eventos para uma fila e autentica usuários em outro serviço. Tudo isso acontece por meio de **redes TCP/IP**, resolução de nomes **DNS** e **APIs HTTP/REST** trocando dados em **JSON**.
+
+Saber testar uma API diretamente pelo terminal com `curl`, interpretar a diferença entre um erro `400`, `401`, `403`, `404` e `500` e entender o caminho de um pacote até o servidor evita horas de diagnóstico equivocado no dia a dia de engenharia.
+
+## 2. Fonte Oficial Gratuita
+
+- <span class="bandeira-lang-tag">EN</span> [MDN Web Docs: HTTP Protocol & Status Codes](https://developer.mozilla.org/en-US/docs/Web/HTTP): Documentação técnica de referência sobre métodos HTTP (`GET`, `POST`, `PUT`, `PATCH`, `DELETE`), cabeçalhos, CORS e famílias de códigos de status.
+- <span class="bandeira-lang-tag">EN</span> [High Performance Browser Networking (Ilya Grigorik)](https://hpbn.co/): Livro online gratuito cobrindo fundamentos práticos de TCP, TLS, DNS e HTTP sob a ótica de latência e confiabilidade.
+
+### Alternativas Gratuitas em Português (Brasil)
+
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> [MDN Web Docs em Português: Guia de HTTP](https://developer.mozilla.org/pt-BR/docs/Web/HTTP): Referência completa em português sobre mensagens HTTP, autenticação, cache, sessões e códigos de resposta.
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> [UNIVESP: Redes de Computadores (Aulas Iniciais)](https://www.youtube.com/playlist?list=PLxI8Can9yAHc-_dZ6nsfoon08i2-4OvEk): Playlist universitária gratuita em português apresentando modelo em camadas, DNS, IP e camada de transporte.
+
+## 3. Glossário Essencial EN → PT-BR
+
+| Termo em Inglês | Significado em PT-BR | Contexto prático |
+| --- | --- | --- |
+| DNS (Domain Name System) | Sistema de Nomes de Domínio | Traduz nomes legíveis (como `bandeira.dev`) em endereços IP para que o cliente encontre o servidor. |
+| TCP/IP | Pilha de protocolos da Internet | Conjunto de regras que divide dados em pacotes, roteia pela rede (IP) e garante entrega ordenada e confiável (TCP). |
+| JSON (JavaScript Object Notation) | Notação de Objetos JavaScript | Formato textual leve de chave e valor usado como padrão na troca de dados entre APIs web. |
+| REST (Representational State Transfer) | Estilo arquitetural REST | Convenção para APIs HTTP baseada em recursos (URLs), verbos HTTP (`GET`, `POST`, `PUT`, `DELETE`) e comunicação sem estado (stateless). |
+| HTTP Status Code | Código de status HTTP | Número de 3 dígitos que resume o resultado da requisição: `2xx` sucesso, `3xx` redirecionamento, `4xx` erro do cliente e `5xx` erro do servidor. |
+| Header (HTTP) | Cabeçalho HTTP | Metadados enviados na requisição ou resposta, como `Content-Type`, `Authorization` e `Cache-Control`. |
+| Idempotency | Idempotência | Propriedade de uma operação poder ser repetida várias vezes produzindo o mesmo estado final (como `GET`, `PUT` e `DELETE`). |
+
+## 4. Roteiro de Estudo Acompanhado
+
+Pratique cada conceito usando o terminal (`curl -i`, `nslookup`/`dig`, `ping`). Ver os cabeçalhos reais trafegando em texto puro fixa o conteúdo muito melhor do que decorar definições.
+
+<StudyChecklist
+  courseId="introducao/etapa-4/introducao-redes-e-apis"
+  items={[
+    {
+      id: 'dns-ip-portas',
+      label: 'Entender resolução DNS, endereços IPv4/IPv6, localhost e portas TCP',
+      note: 'Use nslookup ou dig no terminal para inspecionar registros A, AAAA e CNAME de um domínio público.',
+    },
+    {
+      id: 'verbos-cabecalhos-http',
+      label: 'Dominar métodos HTTP (GET, POST, PUT, PATCH, DELETE) e cabeçalhos essenciais',
+      note: 'Execute requisições com curl -i e inspecione Content-Type, Accept, User-Agent e Location.',
+    },
+    {
+      id: 'status-codes-http',
+      label: 'Distinguir corretamente as famílias de status HTTP (2xx, 3xx, 4xx e 5xx)',
+      note: 'Saiba quando retornar 200 vs 201 vs 204, e 400 vs 401 vs 403 vs 404 vs 409.',
+    },
+    {
+      id: 'json-e-rest-na-pratica',
+      label: 'Consumir e modelar contratos de APIs REST em JSON',
+      note: 'Combine curl com jq (ou Python -m json.tool) para consultar uma API pública e filtrar campos JSON.',
+    },
+  ]}
+/>
+
+## 5. Desafio Prático de Validação
+
+Construa um **Dossiê Prático de Inspeção de Rede e Consumo de API** via linha de comando:
+
+1. **Resolução DNS e rota:** Use `nslookup` (ou `dig`) para consultar os registros DNS de dois domínios públicos e anote o IP retornado e o tempo de resposta.
+2. **Inspeção HTTP com `curl`:** Execute requisições `curl -i` contra uma API pública aberta (como a API pública do GitHub `https://api.github.com/users/octocat`) e documente os cabeçalhos `status`, `content-type`, `etag` e `x-ratelimit-remaining`.
+3. **Contrato REST em JSON:** Projete em um arquivo `contrato-api.md` os endpoints REST de um sistema simples de tarefas (`/tasks`), especificando método HTTP, URL, corpo JSON de entrada, corpo JSON de saída e códigos de status esperados para sucesso (`200`/`201`/`204`) e erros (`400`, `404`).
+
+**Critério de conclusão:** Os comandos `curl` executam sem erro, a saída JSON é validada e o contrato REST segue consistentemente a semântica dos verbos e códigos de status HTTP.

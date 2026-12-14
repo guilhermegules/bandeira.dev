@@ -1,0 +1,100 @@
+---
+title: Expressões Regulares e Ferramentas de Texto
+description: Use expressões regulares (Regex), grep, sed e awk para buscar padrões em código, limpar dados e investigar arquivos de log em segundos no terminal.
+course:
+  track: introducao
+  stageOrSemester: Etapa 2
+  stack:
+    - Regex
+    - grep / ripgrep
+    - sed
+    - awk
+    - Análise de Logs
+  university: MIT CSAIL / RegexOne / MDN
+  originalTitle: The Missing Semester of Your CS Education (Data Wrangling)
+  language: Inglês (com guia clássico em PT-BR)
+  estimatedHours: 12
+  prerequisites:
+    - Terminal Linux e Windows
+  optional: false
+---
+
+import CourseMeta from '../../../../components/CourseMeta.astro';
+import StudyChecklist from '../../../../components/StudyChecklist.astro';
+
+<CourseMeta />
+
+## 1. Por que isso importa na vida real?
+
+Grande parte do trabalho diário em engenharia de software envolve lidar com grandes volumes de texto: arquivos de log de produção com milhões de linhas, relatórios CSV despadronizados, arquivos de configuração e bases de código com centenas de módulos. Abrir esses arquivos manualmente para buscar ou substituir valores um por um simplesmente não escala.
+
+Dominar **expressões regulares (Regex)** combinadas com ferramentas clássicas de linha de comando como **`grep`**, **`sed`** e **`awk`** (além de alternativas modernas como `ripgrep`) permite filtrar incidentes em produção em segundos, extrair métricas de logs sem escrever um programa completo e realizar refatorações precisas em dezenas de arquivos.
+
+## 2. Fonte Oficial Gratuita
+
+- <span class="bandeira-lang-tag">EN</span> [MIT CSAIL: The Missing Semester (Lecture 4: Data Wrangling)](https://missing.csail.mit.edu/2020/data-wrangling/): Aula prática do MIT mostrando como combinar `sed`, `awk`, `grep`, `sort`, `uniq` e expressões regulares em pipelines reais de análise de logs.
+- <span class="bandeira-lang-tag">EN</span> [RegexOne: Interactive Regular Expressions Tutorial](https://regexone.com/): Lições interativas curtas no navegador para praticar metacaracteres, quantificadores, grupos de captura e âncoras com validação imediata.
+- <span class="bandeira-lang-tag">EN</span> [Regex101: Online Regex Tester and Debugger](https://regex101.com/): Depurador interativo em tempo real que explica cada token da expressão regular, destaca capturas e permite testar em motores PCRE, Python, Go e JavaScript.
+
+### Alternativas Gratuitas em Português (Brasil)
+
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> [Aurélio Jargas: Expressões Regulares (Guia de Consulta Rápida Online)](https://aurelio.net/regex/guia/): Versão online gratuita e completa da referência brasileira clássica sobre Regex, com explicações didáticas passo a passo.
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> [MDN Web Docs em Português: Expressões Regulares](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide/Regular_expressions): Guia técnico completo em português com tabelas de classes de caracteres, asserções, grupos e exemplos práticos.
+
+## 3. Glossário Essencial EN → PT-BR
+
+| Termo em Inglês | Significado em PT-BR | Contexto prático |
+| --- | --- | --- |
+| Regular Expression (Regex) | Expressão regular | Linguagem concisa para descrever padrões de texto usada em buscas, validações e substituições. |
+| Metacharacter | Metacaractere | Símbolo com significado especial na Regex (como `.`, `^`, `$`, `*`, `+`, `?`, `[]`), diferente de um caractere literal. |
+| Anchor (`^`, `$`) | Âncora | Marca o início (`^`) ou o fim (`$`) de uma linha ou string sem consumir caracteres. |
+| Quantifier (`*`, `+`, `?`, `{n,m}`) | Quantificador | Define quantas repetições de um padrão são aceitas (zero ou mais, uma ou mais, opcional ou intervalo exato). |
+| Capture Group (`(...)`) | Grupo de captura | Agrupa parte do padrão para aplicar quantificadores ou reutilizar o trecho capturado em substituições (`\1`, `$1`). |
+| Greedy vs Lazy | Guloso vs Preguiçoso | Comportamento do quantificador de casar o máximo possível de caracteres (`.*`) ou o mínimo possível (`.*?`). |
+| Stream Editor (`sed`) | Editor de fluxo | Ferramenta Unix que aplica transformações e substituições linha a linha em um fluxo de texto sem abrir o arquivo interativamente. |
+
+## 4. Roteiro de Estudo Acompanhado
+
+Teste cada expressão regular no **Regex101** antes de rodá-la no terminal em arquivos reais. Em substituições com `sed`, valide primeiro a saída na tela antes de usar edição in-place (`-i`).
+
+<StudyChecklist
+  courseId="introducao/etapa-2/expressoes-regulares-e-texto"
+  items={[
+    {
+      id: 'regex-fundamentos-interativos',
+      label: 'Completar as lições essenciais do RegexOne (literais, classes, quantificadores e grupos)',
+      note: 'Entenda a diferença entre [a-z], \d, \w, âncoras (^ e $) e grupos de captura.',
+    },
+    {
+      id: 'regex-depuracao-regex101',
+      label: 'Depurar padrões reais de datas, IPs e rotas HTTP no Regex101',
+      note: 'Observe o painel Explanation para verificar backtracking excessivo e comportamento greedy vs lazy.',
+    },
+    {
+      id: 'busca-eficiente-grep',
+      label: 'Dominar grep (ou ripgrep) para busca recursiva em código e logs',
+      note: 'Pratique flags essenciais: -E (extended regex), -i (case-insensitive), -n (número da linha), -v (inverter) e -C (contexto).',
+    },
+    {
+      id: 'transformacao-sed',
+      label: 'Aplicar substituições e limpeza de texto com sed',
+      note: 'Pratique comandos s/padrao/substituicao/g, extração de intervalos de linhas e limpeza de espaços extras.',
+    },
+    {
+      id: 'extracao-colunas-awk',
+      label: 'Extrair colunas, filtrar condições e somar métricas com awk',
+      note: 'Assista à Lecture 4 do MIT Missing Semester e pratique separar colunas por delimitador (-F) e agregar contagens.',
+    },
+  ]}
+/>
+
+## 5. Desafio Prático de Validação
+
+Construa um **Pipeline de Investigação de Logs de Servidor** usando apenas ferramentas de texto (`grep`, `sed`, `awk`, `sort`, `uniq`) e expressões regulares:
+
+1. **Massa de dados:** Crie um arquivo `servidor.log` com pelo menos 30 linhas no formato `[2026-03-10 14:22:01] LEVEL IP METHOD /rota STATUS tempo_ms` (por exemplo: `[2026-03-10 14:22:01] ERROR 192.168.0.12 POST /api/checkout 500 412ms`), variando níveis (`INFO`, `WARN`, `ERROR`), IPs, rotas, códigos HTTP e tempos de resposta.
+2. **Busca com `grep -E`:** Escreva um comando que localize apenas as linhas com status `5xx` (`500`, `502`, `503`) exibindo o número da linha e 1 linha de contexto antes e depois.
+3. **Limpeza com `sed`:** Escreva um comando que mascare os últimos dois octetos de todos os endereços IPv4 no log (por exemplo, `192.168.0.12` virando `192.168.x.x`) e salve em `servidor-anonimizado.log`.
+4. **Agregação com `awk`:** Escreva um comando que filtre apenas requisições com tempo acima de `300ms`, calcule a média de tempo de resposta por rota e imprima o resultado ordenado do mais lento para o mais rápido.
+
+**Critério de conclusão:** Os três comandos rodam sem erro no terminal (Bash/WSL ou Git Bash), o arquivo `servidor-anonimizado.log` não contém nenhum IP completo exposto e o relatório final de latência bate com a conferência manual dos dados.

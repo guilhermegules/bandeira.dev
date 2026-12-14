@@ -1,0 +1,100 @@
+---
+title: Depuração e Testes Automatizados Iniciais
+description: Aprenda a investigar falhas com depuradores (GDB/LLDB), sanitizers e Valgrind, escrever asserções e criar testes automatizados para evitar regressões.
+course:
+  track: introducao
+  stageOrSemester: Etapa 3
+  stack:
+    - GDB / LLDB
+    - Valgrind e Sanitizers
+    - Asserções (assert)
+    - Testes de Unidade
+    - Prevenção de Regressões
+  university: MIT CSAIL / UFMG / GNU
+  originalTitle: The Missing Semester of Your CS Education (Debugging & Profiling)
+  language: Inglês (com livro aberto em PT-BR)
+  estimatedHours: 14
+  prerequisites:
+    - Programação em C
+  optional: false
+---
+
+import CourseMeta from '../../../../components/CourseMeta.astro';
+import StudyChecklist from '../../../../components/StudyChecklist.astro';
+
+<CourseMeta />
+
+## 1. Por que isso importa na vida real?
+
+Escrever código que "parece funcionar" na primeira tentativa é fácil. O desafio real da engenharia de software começa quando uma mudança pequena quebra silenciosamente uma funcionalidade antiga, ou quando um programa em C falha com `Segmentation fault` sem explicar onde nem por quê.
+
+Aprender **depuração sistemática** (com `gdb`, `lldb`, `AddressSanitizer` e `Valgrind`) e **testes automatizados** desde a base muda completamente o seu ritmo de trabalho. Em vez de chutar correções no escuro, você reproduz o defeito de forma determinística, inspeciona o estado exato da memória e trava o bug com um teste de regressão para que ele nunca volte.
+
+## 2. Fonte Oficial Gratuita
+
+- <span class="bandeira-lang-tag">EN</span> [MIT CSAIL: The Missing Semester (Lecture 7: Debugging and Profiling)](https://missing.csail.mit.edu/2020/debugging-profiling/): Aula prática do MIT sobre logging estruturado, depuradores interativos (`gdb`/`pdb`), análise estática e diagnóstico de falhas.
+- <span class="bandeira-lang-tag">EN</span> [GNU GDB Official Documentation](https://www.sourceware.org/gdb/documentation/): Documentação oficial do GNU Debugger cobrindo compilação com símbolos (`-g`), breakpoints, watchpoints e inspeção de backtrace.
+- <span class="bandeira-lang-tag">EN</span> [Valgrind Quick Start Guide](https://valgrind.org/docs/manual/quick-start.html): Guia oficial introdutório para detectar vazamentos de memória, leituras inválidas e ponteiros não inicializados em programas C.
+
+### Alternativas Gratuitas em Português (Brasil)
+
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> [UFMG: Engenharia de Software Moderna, Capítulo 8: Testes (Prof. Marco Tulio Valente)](https://engsoftmoderna.info/cap8.html): Capítulo completo e gratuito em português explicando testes de unidade, estrutura AAA (Arrange, Act, Assert), cobertura e prevenção de regressões.
+- <span class="bandeira-lang-tag bandeira-lang-tag--pt">PT-BR</span> [Wikipédia: Depuração (Computação)](https://pt.wikipedia.org/wiki/Depura%C3%A7%C3%A3o): Visão geral em português sobre o processo de depuração, ferramentas de diagnóstico e técnicas para isolar defeitos em programas.
+
+## 3. Glossário Essencial EN → PT-BR
+
+| Termo em Inglês | Significado em PT-BR | Contexto prático |
+| --- | --- | --- |
+| Assertion (`assert`) | Asserção | Verificação explícita no código que interrompe a execução imediatamente se uma condição esperada for falsa. |
+| Backtrace (Stack Trace) | Rastreamento de pilha | Sequência de chamadas de função até o ponto exato da falha ou breakpoint, exibida com `bt` no GDB. |
+| Regression | Regressão | Bug que reaparece em uma funcionalidade que já funcionava após uma alteração nova no código. |
+| Unit Test | Teste de unidade | Teste automatizado rápido que valida uma função ou módulo isolado com entradas conhecidas e casos de borda. |
+| AAA Pattern (Arrange, Act, Assert) | Padrão Preparar, Agir, Verificar | Estrutura clara de teste: prepara os dados, executa a função testada e verifica o resultado esperado. |
+| Sanitizer (`ASan` / `UBSan`) | Instrumentação de memória e comportamento indefinido | Flags do compilador (`-fsanitize=address,undefined`) que detectam estouramento de buffer e uso após `free` em tempo de execução. |
+| Watchpoint | Ponto de observação | Interrupção no depurador disparada automaticamente quando o valor de uma variável ou endereço de memória muda. |
+
+## 4. Roteiro de Estudo Acompanhado
+
+Sempre que encontrar um bug nos seus exercícios de C ou Python, resista à tentação de adivinhar a causa. Formule uma hipótese, verifique no depurador e escreva um teste automatizado antes de corrigir.
+
+<StudyChecklist
+  courseId="introducao/etapa-3/depuracao-e-testes"
+  items={[
+    {
+      id: 'compilacao-simbolos-warnings',
+      label: 'Compilar sempre com símbolos de depuração (-g) e avisos rigorosos (-Wall -Wextra)',
+      note: 'Configure seus comandos de compilação para nunca ignorar warnings do GCC ou Clang.',
+    },
+    {
+      id: 'sessao-gdb-lldb',
+      label: 'Inspecionar variáveis, breakpoints e backtrace no GDB ou LLDB',
+      note: 'Assista à Lecture 7 do MIT Missing Semester e pratique os comandos break, run, next, step, print e bt.',
+    },
+    {
+      id: 'memoria-valgrind-asan',
+      label: 'Detectar vazamentos e acessos inválidos com Valgrind e AddressSanitizer',
+      note: 'Compile um programa com -fsanitize=address e rode valgrind --leak-check=full para comparar os relatórios.',
+    },
+    {
+      id: 'assercao-e-testes-aaa',
+      label: 'Escrever testes de unidade usando assert.h em C e o padrão AAA',
+      note: 'Leia o Capítulo 8 de Engenharia de Software Moderna (UFMG) e teste casos normais, vazios e de borda.',
+    },
+    {
+      id: 'teste-de-regressao',
+      label: 'Aplicar o ciclo de regressão: reproduzir o bug com teste falhando, corrigir e validar',
+      note: 'Garanta que sua suíte de testes rode em um único comando no terminal e retorne código 0 apenas quando tudo passar.',
+    },
+  ]}
+/>
+
+## 5. Desafio Prático de Validação
+
+Construa uma pequena **Biblioteca de Estatísticas em C com Suíte de Testes e Validação de Memória** (`stats.h`, `stats.c` e `test_stats.c`):
+
+1. **Implementação:** Escreva funções em `stats.c` para calcular `media`, `minimo`, `maximo` e `mediana` de um vetor dinâmico de números (`double *`), tratando explicitamente vetor vazio (`n == 0`) e ponteiro nulo (`NULL`).
+2. **Suíte de testes automatizados:** Crie `test_stats.c` usando `<assert.h>` no padrão AAA cobrindo pelo menos 6 cenários: vetor comum, vetor com um elemento, valores negativos, vetor com tamanho par vs ímpar na mediana, vetor vazio e ponteiro `NULL`.
+3. **Caça a um bug real com debugger:** Introduza propositalmente um erro off-by-one (acesso ao índice `n`) em uma das funções, compile com `-g -fsanitize=address`, capture o relatório do sanitizer e inspecione a linha exata no `gdb` com `bt`.
+4. **Regressão zerada:** Corrija o bug, rode a suíte de testes compilada com `-Wall -Wextra -Werror -fsanitize=address,undefined` (e opcionalmente `valgrind --leak-check=full`) e confirme zero erros e zero vazamentos.
+
+**Critério de conclusão:** Um único comando de compilação e execução roda todos os testes em `test_stats.c`, termina com código de saída `0` e passa limpo sob `AddressSanitizer` e `UBSan`.
